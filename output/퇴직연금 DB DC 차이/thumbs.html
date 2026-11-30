@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css"></head><body>
+
+<template id="bg1svg">
+<svg class="bg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#0f2240"/>
+  <!-- 낮은 회색 기둥 vs 높은 초록 기둥 + 동전 -->
+  <g transform="translate(0,0)">
+    <rect x="600" y="780" width="160" height="300" rx="14" fill="#5c6b80"/>
+    <rect x="800" y="470" width="160" height="610" rx="14" fill="#12b886"/>
+    <g fill="#ffd43b"><ellipse cx="880" cy="440" rx="70" ry="22"/><ellipse cx="880" cy="410" rx="70" ry="22" fill="#fcc419"/><ellipse cx="880" cy="380" rx="70" ry="22"/></g>
+    <ellipse cx="680" cy="755" rx="70" ry="22" fill="#adb5bd"/>
+  </g>
+  <path d="M520 900 C640 820 760 640 980 300" stroke="#63e6be" stroke-width="10" fill="none" stroke-dasharray="4 22" stroke-linecap="round" opacity=".6"/>
+  <circle cx="120" cy="120" r="200" fill="#12b886" opacity=".08"/>
+</svg></template>
+
+<template id="bg2svg">
+<svg class="bg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#e6fcf5"/>
+  <!-- 시소: 한쪽은 동전 더미, 한쪽은 저금통 -->
+  <polygon points="540,900 480,1000 600,1000" fill="#13294b"/>
+  <g transform="rotate(-9 540 900)">
+    <rect x="140" y="885" width="800" height="26" rx="13" fill="#13294b"/>
+    <g fill="#fab005"><ellipse cx="260" cy="870" rx="70" ry="20"/><ellipse cx="260" cy="845" rx="70" ry="20" fill="#ffd43b"/><ellipse cx="260" cy="820" rx="70" ry="20"/><ellipse cx="260" cy="795" rx="70" ry="20" fill="#ffd43b"/></g>
+    <g transform="translate(800,800)"><ellipse rx="100" ry="78" fill="#ff8787"/><circle cx="70" cy="-30" r="10" fill="#13294b"/><rect x="-30" y="-82" width="60" height="12" rx="6" fill="#c92a2a"/><rect x="-60" y="60" width="26" height="40" rx="8" fill="#ff8787"/><rect x="30" y="60" width="26" height="40" rx="8" fill="#ff8787"/></g>
+  </g>
+  <circle cx="980" cy="120" r="160" fill="#96f2d7" opacity=".5"/>
+</svg></template>
+
+<template id="bg3svg">
+<svg class="bg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#1b2b26"/>
+  <!-- 갈림길 -->
+  <path d="M540 1080 L540 820 Q540 740 400 660 L240 560" stroke="#495057" stroke-width="120" fill="none" stroke-linecap="round"/>
+  <path d="M540 1080 L540 820 Q540 740 680 660 L840 560" stroke="#495057" stroke-width="120" fill="none" stroke-linecap="round"/>
+  <path d="M540 1060 L540 830 Q540 760 410 680 L260 590" stroke="#adb5bd" stroke-width="8" fill="none" stroke-dasharray="30 26"/>
+  <path d="M540 1060 L540 830 Q540 760 670 680 L820 590" stroke="#63e6be" stroke-width="8" fill="none" stroke-dasharray="30 26"/>
+  <circle cx="540" cy="900" r="34" fill="#ffd43b"/>
+  <circle cx="900" cy="160" r="90" fill="#ffd43b" opacity=".18"/>
+</svg></template>
+
+<div class="canvas" data-out="bg1.png" id="b1"></div>
+<div class="canvas" data-out="bg2.png" id="b2"></div>
+<div class="canvas" data-out="bg3.png" id="b3"></div>
+
+<!-- 숫자형 -->
+<div class="canvas" data-out="thumb1.png" id="t1">
+  <div class="copy" style="top:120px;right:auto;color:#fff">
+    <span class="tag" style="background:#12b886;color:#fff">퇴직연금 DB DC</span>
+    <div class="headline" style="font-size:128px;margin-top:30px;white-space:nowrap;line-height:1.05">3.53<span style="font-size:90px;color:#8ea6c8"> vs </span><span style="color:#63e6be">8.47</span></div>
+    <div class="sub" style="font-size:56px;margin-top:22px;color:#dbe4ff">2025년 진짜 성적표(%)</div>
+  </div>
+</div>
+
+<!-- 질문·반전형 -->
+<div class="canvas" data-out="thumb2.png" id="t2" data-wm="dark">
+  <div class="copy" style="top:110px;right:auto;color:#13294b">
+    <div class="headline" style="font-size:150px;white-space:nowrap;line-height:1.1">DC면<br><span class="hl" style="background:#e8590c;color:#fff">다 번다?</span></div>
+    <div style="margin-top:34px"><span class="tag" style="background:#13294b;color:#fff;font-size:46px">절반은 2%대에 멈췄다</span></div>
+  </div>
+</div>
+
+<!-- 감정·상황형 -->
+<div class="canvas" data-out="thumb3.png" id="t3">
+  <div class="copy" style="top:120px;right:auto;color:#fff;text-align:left">
+    <div class="sub" style="font-size:52px;color:#63e6be;white-space:nowrap">퇴직연금 갈림길에서</div>
+    <div class="headline" style="font-size:160px;margin-top:14px;white-space:nowrap;line-height:1.1">망설여지면</div>
+    <div style="margin-top:26px"><span class="tag" style="background:#ffd43b;color:#1b2b26;font-size:44px">DB에 남아도 괜찮아요</span></div>
+  </div>
+</div>
+
+<script>
+const put=(id,tpl)=>document.getElementById(id).insertAdjacentHTML('afterbegin',document.getElementById(tpl).innerHTML);
+put('b1','bg1svg');put('b2','bg2svg');put('b3','bg3svg');
+put('t1','bg1svg');put('t2','bg2svg');put('t3','bg3svg');
+</script>
+<script src="../../tools/watermark.js"></script>
+</body></html>

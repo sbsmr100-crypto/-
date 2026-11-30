@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.fig{width:1080px;height:1080px;background:#fff;color:#13294b;position:relative;font-family:'Noto Sans KR',sans-serif;letter-spacing:-.03em;box-sizing:border-box;padding:80px;overflow:hidden}
+.t{font-family:'Black Han Sans','Noto Sans KR';font-size:72px;line-height:1.15}
+.src{position:absolute;left:80px;right:80px;bottom:70px;font-size:23px;color:#8a94a6;border-top:2px solid #e9edf3;padding-top:16px}
+.acc{color:#0ca678}.warn{color:#e8590c}
+.card{border-radius:24px;padding:34px 36px;box-sizing:border-box}
+.hand{font-family:'Gaegu',cursive;letter-spacing:0}
+</style></head><body>
+
+<!-- 1. 공식 비교 -->
+<div class="fig" data-out="fig1_formula.png" style="background:#f4f7fb">
+  <div class="t">정해진 게 다르다<br><span class="acc">받을 돈 vs 넣을 돈</span></div>
+  <div style="position:absolute;left:80px;right:80px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card" style="background:#13294b;color:#fff;height:470px">
+      <div style="font-size:30px;color:#a5d8ff;font-weight:700">DB형 · 확정급여</div>
+      <div style="font-size:40px;font-weight:900;margin:18px 0 26px;line-height:1.35">30일분 평균임금<br>× 근속연수</div>
+      <div style="font-size:27px;line-height:1.6;color:#dbe4ff">운용은 회사가<br>손익도 회사 몫</div>
+      <div style="position:absolute;bottom:0;margin-bottom:0"></div>
+      <div style="margin-top:44px;background:#fff;color:#13294b;border-radius:14px;padding:14px 20px;font-size:29px;font-weight:900">움직이는 변수 = 임금상승률</div>
+    </div>
+    <div class="card" style="background:#fff;border:4px solid #12b886;height:470px">
+      <div style="font-size:30px;color:#0ca678;font-weight:700">DC형 · 확정기여</div>
+      <div style="font-size:40px;font-weight:900;margin:18px 0 26px;line-height:1.35;white-space:nowrap;letter-spacing:-.06em">임금총액 1/12 이상<br>+ 내 운용수익</div>
+      <div style="font-size:27px;line-height:1.6;color:#495057">운용은 내가<br>손익도 내 몫</div>
+      <div style="margin-top:44px;background:#12b886;color:#fff;border-radius:14px;padding:14px 20px;font-size:29px;font-weight:900">움직이는 변수 = 내 수익률</div>
+    </div>
+  </div>
+  <div class="src">평균임금 = 퇴직 전 3개월 임금총액 ÷ 그 기간 일수 · 출처: 근로자퇴직급여 보장법(2026.11 기준)</div>
+</div>
+
+<!-- 2. 2025 수익률 + 원리금보장 비중 -->
+<div class="fig" data-out="fig2_return2025.png">
+  <div class="t">2025년 수익률<br><span class="acc">DC가 2.4배</span>, 그런데</div>
+  <svg width="920" height="400" style="position:absolute;left:80px;top:290px" font-family="Noto Sans KR"><g transform="translate(0,50)">
+    <!-- 0%=300, 1%p=28px -->
+    <line x1="0" y1="300" x2="920" y2="300" stroke="#dee2e6" stroke-width="3"/>
+    <g text-anchor="middle" font-weight="900">
+      <rect x="90" y="201" width="170" height="99" rx="12" fill="#adb5bd"/><text x="175" y="185" font-size="44" fill="#495057">3.53%</text><text x="175" y="335" font-size="30" fill="#495057" font-weight="700">DB</text>
+      <rect x="375" y="63" width="170" height="237" rx="12" fill="#12b886"/><text x="460" y="47" font-size="44" fill="#0ca678">8.47%</text><text x="460" y="335" font-size="30" fill="#495057" font-weight="700">DC</text>
+      <rect x="660" y="36" width="170" height="264" rx="12" fill="#38d9a9"/><text x="745" y="22" font-size="44" fill="#0ca678">9.44%</text><text x="745" y="335" font-size="30" fill="#495057" font-weight="700">IRP</text>
+    </g></g>
+  </svg>
+  <div style="position:absolute;left:80px;right:80px;top:720px">
+    <div style="font-size:30px;font-weight:900;margin-bottom:16px">적립금 중 원리금보장형(예금·보험) 비중</div>
+    <div style="display:grid;gap:12px;font-size:25px;font-weight:700">
+      <div style="display:flex;align-items:center;gap:16px"><span style="width:60px">DB</span><div style="flex:1;background:#f1f3f5;border-radius:10px;height:38px"><div style="width:91.9%;height:100%;background:#adb5bd;border-radius:10px"></div></div><span style="width:90px;text-align:right">91.9%</span></div>
+      <div style="display:flex;align-items:center;gap:16px"><span style="width:60px">DC</span><div style="flex:1;background:#f1f3f5;border-radius:10px;height:38px"><div style="width:67%;height:100%;background:#e8590c;border-radius:10px"></div></div><span style="width:90px;text-align:right;color:#e8590c">67.0%</span></div>
+    </div>
+    <div style="font-size:27px;font-weight:700;margin-top:18px;color:#e8590c">→ DC·IRP 가입자 절반 가까이는 수익률 2%대</div>
+  </div>
+  <div class="src">2025년 연간 · 출처: 고용노동부·금융감독원 「2025년 퇴직연금 투자 백서」(2026.5.20 발표)</div>
+</div>
+
+<!-- 3. 내 계산 메모 (손글씨형) -->
+<div class="fig" data-out="fig3_mycalc.png" style="background:#fff9db;background-image:repeating-linear-gradient(#fff9db 0 58px,#f1e3a0 58px 60px)">
+  <div style="position:absolute;left:70px;top:0;bottom:0;width:4px;background:#ffa8a8"></div>
+  <div class="hand" style="position:absolute;left:110px;top:60px;font-size:68px;font-weight:700;color:#212529">2024년 4월, 내 계산 메모</div>
+  <div class="hand" style="position:absolute;left:110px;top:150px;font-size:38px;color:#343a40;line-height:1.55">
+    · 남은 근속 28년 / DB: 퇴직 직전 월 1,500만 × 28 ≈ <b>4.2억</b><br>
+    · DC: 매년 800만 고정(박하게!) 으로 굴리면?
+  </div>
+  <svg id="calc" width="900" height="560" style="position:absolute;left:110px;top:300px" font-family="Gaegu"></svg>
+  <div class="hand" style="position:absolute;left:110px;bottom:60px;font-size:30px;color:#868e96">단순 계산(세금·수수료 제외, 연말 적립 가정) · 2026.11 다시 계산</div>
+</div>
+
+<!-- 4. O/X -->
+<div class="fig" data-out="fig4_ox.png" style="background:#13294b;color:#fff">
+  <div class="t">다들 헷갈리는 것<br><span style="color:#63e6be">O / X</span></div>
+  <div style="position:absolute;left:80px;right:80px;top:320px;display:grid;gap:18px">
+    <div class="card" style="background:#1c3a66;display:flex;gap:28px;align-items:center;padding:26px 32px"><div style="font:900 64px 'Black Han Sans';color:#ff8787;width:70px">X</div><div><div style="font-size:34px;font-weight:900">DB도 집 살 때 꺼낼 수 있다</div><div style="font-size:25px;color:#a5d8ff;margin-top:6px">DB는 재직 중 중도인출 불가 · 담보대출만</div></div></div>
+    <div class="card" style="background:#1c3a66;display:flex;gap:28px;align-items:center;padding:26px 32px"><div style="font:900 64px 'Black Han Sans';color:#ff8787;width:70px">X</div><div><div style="font-size:34px;font-weight:900">DC는 연봉의 딱 8%</div><div style="font-size:25px;color:#a5d8ff;margin-top:6px">연간 임금총액의 1/12(약 8.33%) 이상</div></div></div>
+    <div class="card" style="background:#1c3a66;display:flex;gap:28px;align-items:center;padding:26px 32px"><div style="font:900 64px 'Black Han Sans';color:#63e6be;width:70px">O</div><div><div style="font-size:34px;font-weight:900">DC는 주택 구입 시 인출 가능</div><div style="font-size:25px;color:#a5d8ff;margin-top:6px">무주택자 주택구입·6개월 이상 요양 등 법정 사유</div></div></div>
+    <div class="card" style="background:#fff;color:#13294b;display:flex;gap:28px;align-items:center;padding:26px 32px"><div style="font:900 64px 'Black Han Sans';color:#e03131;width:70px">X</div><div><div style="font-size:34px;font-weight:900">DC로 바꿨다가 DB로 되돌리기</div><div style="font-size:25px;color:#495057;margin-top:6px">옮긴 적립금은 DB로 이전 불가 · 단방향</div></div></div>
+  </div>
+  <div class="src" style="color:#8ea6c8;border-color:#2b4a7a">출처: 근로자퇴직급여 보장법·시행령, 고용노동부 행정해석, 금감원 통합연금포털(2026.11 기준)</div>
+</div>
+
+<!-- 5. 순서도 -->
+<div class="fig" data-out="fig5_flow.png" style="background:#f4f7fb">
+  <div class="t">DB냐 DC냐,<br><span class="acc">질문 두 개면 된다</span></div>
+  <div style="position:absolute;left:80px;right:80px;top:320px;font-size:30px;font-weight:700">
+    <div class="card" style="background:#13294b;color:#fff;text-align:center;padding:26px">Q1. 내 월급, 퇴직까지 꾸준히 오르나?</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px">
+      <div style="text-align:center;color:#868e96">예 ↓</div><div style="text-align:center;color:#868e96">아니오·임금피크 ↓</div>
+      <div class="card" style="background:#fff;border:3px solid #13294b;text-align:center;padding:24px;line-height:1.45">Q2. 그 상승률보다<br>높게 오래 굴릴 자신?</div>
+      <div class="card" style="background:#12b886;color:#fff;text-align:center;padding:24px;line-height:1.45;display:flex;align-items:center;justify-content:center"><span style="font-size:36px;font-weight:900">DC 쪽이 유리</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-column:1">
+        <div class="card" style="background:#12b886;color:#fff;text-align:center;padding:18px;font-size:27px">있다 →<br><b>DC 검토</b></div>
+        <div class="card" style="background:#adb5bd;color:#fff;text-align:center;padding:18px;font-size:27px">글쎄 →<br><b>DB 유지</b></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:80px;right:80px;top:850px;font-size:26px;color:#495057;font-weight:700">※ DC로 바꾸면 되돌릴 수 없으니 Q2는 보수적으로</div>
+  <div class="src">개인 판단 예시 · 투자 권유 아님 · 출처: 근로자퇴직급여 보장법, 고용노동부 행정해석</div>
+</div>
+
+<script>
+// 내 계산 메모 그래프: DC 적립 누적(연말 800만 적립) vs DB 4.2억
+(function(){
+  const s=document.getElementById('calc'),W=860,H=480,X=(n)=>40+n/28*(W-60),Y=(v)=>H-(v/110000)*(H-30);
+  const fv=(r,n)=>800*(Math.pow(1+r,n)-1)/r;
+  let g=`<line x1="40" y1="${H}" x2="${W}" y2="${H}" stroke="#495057" stroke-width="3"/>`;
+  g+=`<line x1="40" y1="${Y(42000)}" x2="${W}" y2="${Y(42000)}" stroke="#13294b" stroke-width="4" stroke-dasharray="14 10"/>`;
+  g+=`<text x="44" y="${Y(42000)-14}" font-size="34" fill="#13294b" font-weight="700">DB 4.2억 - - -</text>`;
+  [[0.10,'#e03131','연 10% → 28년 뒤 '],[0.043,'#0ca678','연 4.3% → '],[0.0353,'#868e96','연 3.53% → ']].forEach(([r,c,l],i)=>{
+    let d='';for(let n=0;n<=28;n++)d+=(n?'L':'M')+X(n)+' '+Y(fv(r,n));
+    g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+    const v=fv(r,28);g+=`<rect x="44" y="${10+i*46}" width="40" height="8" rx="4" fill="${c}" transform="translate(0,14)"/><text x="96" y="${36+i*46}" font-size="32" fill="${c}" font-weight="700">${l}${(v/10000).toFixed(1)}억${r==0.043?' (본전)':''}</text>`;
+  });
+  const n0=Math.log(1+42000*0.1/800)/Math.log(1.1);
+  g+=`<circle cx="${X(n0)}" cy="${Y(42000)}" r="26" fill="none" stroke="#e03131" stroke-width="5"/>`;
+  g+=`<text x="${X(n0)-30}" y="${Y(42000)-50}" text-anchor="end" font-size="40" fill="#e03131" font-weight="700" dy="-20">약 19년 뒤(51세) 역전!</text>`;
+  g+=`<text x="40" y="${H+40}" font-size="28" fill="#495057">지금</text><text x="${W}" y="${H+40}" text-anchor="end" font-size="28" fill="#495057">28년 뒤</text>`;
+  s.innerHTML=g;
+})();
+</script>
+<script src="../../tools/watermark.js"></script>
+</body></html>

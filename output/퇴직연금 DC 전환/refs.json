@@ -1,0 +1,639 @@
+{
+ "keyword": "퇴직연금 DC 전환",
+ "search": [
+  {
+   "url": "https://blog.naver.com/stockfarmer1019/224492988867",
+   "blogId": "stockfarmer1019",
+   "title": "퇴직연금 DC형 전환과 개인 추가납입, 세액공제·건보료 방어법",
+   "date": "2026. 11. 26. 13:27",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 4659,
+   "chars_ws": 6003,
+   "paras": 104,
+   "avg_para": 56.6,
+   "images": 5,
+   "quotes": 10,
+   "tables": 1,
+   "videos": 0,
+   "links": 0,
+   "headings": [
+    "📌 이번 주 절세 리포트 3줄 핵심 요약 • DC형 전환 기준: 향후 예상 임금상승률보다 미국 대표지수 ET",
+    "1. 직장인 퇴직연금(DC형) 전환 및 세액공제 핵심 지표 ※ 출처: 국세청 홈택스(소득세법 제59조의3 연",
+    "💡 \"퇴직연금 DC형은 회사가 넣어주는 퇴직적립금뿐만 아니라, 내 개인 자금을 추가 납입해 세액공제와 과세이",
+    "2. 퇴직연금 유형별 비교 스코어카드 및 10년 절세 시뮬레이션 ※ 출처: 법제처 국가법령정보센터 근로자퇴직",
+    "💡 \"DC형 계좌는 회사 부담금에 대한 운용관리수수료를 회사가 내주므로, 장기 보유 시 수수료와 세금을 동시",
+    "3. DC형 퇴직연금 위험자산 70% 한도 돌파 3단계 실행 공식 ※ 출처: 기획재정부 근로자퇴직급여 보장법",
+    "💡 \"DC형 계좌는 위험자산 70% 규제가 있지만, 나머지 안전자산 30%에 미국 채권혼합형이나 TDF ET",
+    "4. 퇴직연금 DC형 능동 운용 및 건보료 방어 4대 체크포인트 ※ 출처: 금융감독원 통합연금포털, 고용노동"
+   ],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "퇴직연금DC형",
+    "DB형DC형차이",
+    "DC형개인추가납입",
+    "퇴직연금ETF",
+    "연말정산세액공제",
+    "세액공제900만원",
+    "IRP",
+    "연금저축펀드",
+    "위험자산70",
+    "안전자산30",
+    "건강보험료",
+    "과세이연",
+    "직장인절세",
+    "주식장기투자"
+   ],
+   "likes": null,
+   "comments": 1,
+   "intro": "📌 이번 주 절세 리포트 3줄 핵심 요약 / • DC형 전환 기준:향후 예상 임금상승률보다 미국 대표지수 ETF의 장기 복리 수익률이 높을 것으로 판단된다면 확정급여형(DB)에서 확정기여형(DC)으로 전환해 직접 운용하는 것이 유리함 / ​ / • 개인 추가납입 공제:별도의 IRP 계좌를 만들지 않더라도 회사 퇴직연금 DC형 계좌에 개인 자금을 추가 납입하면 연금저축과 합산해 최대 900만 원까지 13.2~16.5% 세액공제 환급을 받을 수 있음",
+   "blog": {
+    "name": "Stock farmer의 투자 일기",
+    "dir": "비즈니스·경제",
+    "subscribers": 73,
+    "day_visitors": 6,
+    "total_visitors": 1866,
+    "official": false
+   },
+   "posting": {
+    "per_day": 3.3,
+    "top_categories": [
+     [
+      "투자마인드",
+      10
+     ],
+     [
+      "긍정 확언",
+      8
+     ],
+     [
+      "투자 공부 ",
+      7
+     ]
+    ],
+    "avg_likes_recent": 0.7
+   }
+  },
+  {
+   "url": "https://blog.naver.com/salary_numbers/224480885595",
+   "blogId": "salary_numbers",
+   "title": "퇴직연금DC형 전환, 한 번 바꾸면 DB로 못 돌아갑니다 (수익률 39배 차이)",
+   "date": "2026. 11. 17. 18:42",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 1835,
+   "chars_ws": 2314,
+   "paras": 80,
+   "avg_para": 20.2,
+   "images": 4,
+   "quotes": 2,
+   "tables": 0,
+   "videos": 0,
+   "links": 4,
+   "headings": [
+    "같은 DC인데, 누가 굴리느냐에 따라 수익률이 39배 차이 납니다.",
+    "DC는 수익률을 고르는 게 아니라, 책임을 내가 지겠다고 고르는 겁니다."
+   ],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "퇴직연금DC형",
+    "퇴직연금",
+    "dbdc차이",
+    "퇴직연금dc",
+    "dc형퇴직연금",
+    "퇴직연금수익률",
+    "퇴직금",
+    "노후준비",
+    "숫자읽는직장인"
+   ],
+   "likes": null,
+   "comments": 6,
+   "intro": "퇴직금을 DC로 바꿔서 ETF에 넣어야 하나, 요즘 고민하는 분들 많으실 겁니다. / 주변에서 \"DC로 돌려서 몇십 % 벌었다\"는 얘기를 들으면 가만히 두는 게 손해 같기도 합니다. / 그런데 DC는 한 번 바꾸면 다시 DB로 돌아갈 수 없습니다. / ​",
+   "blog": {
+    "name": "숫자 읽는 직장인",
+    "dir": "비즈니스·경제",
+    "subscribers": 375,
+    "day_visitors": 19,
+    "total_visitors": 4650,
+    "official": false
+   },
+   "posting": {
+    "per_day": 1.6,
+    "top_categories": [
+     [
+      "출근길 경제신문",
+      25
+     ],
+     [
+      "월급 숫자로 보기",
+      3
+     ],
+     [
+      "숫자 밖의 일상",
+      2
+     ]
+    ],
+    "avg_likes_recent": 14.7
+   }
+  },
+  {
+   "url": "https://blog.naver.com/3min_daily_info/224482078931",
+   "blogId": "3min_daily_info",
+   "title": "\"괜히 바꿨나…\" 퇴직연금 DC 전환 손실, 5천만원 옮겼으면 두 달 새 535만원",
+   "date": "2026. 11. 18. 22:00",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 3969,
+   "chars_ws": 5126,
+   "paras": 92,
+   "avg_para": 52.0,
+   "images": 13,
+   "quotes": 1,
+   "tables": 0,
+   "videos": 0,
+   "links": 2,
+   "headings": [
+    "1월부터 있던 돈은 아직 14% 플러스지만, 6월에 들어온 돈은 마이너스예요"
+   ],
+   "kw_count": 9,
+   "kw_in_title_front": false,
+   "tags": [
+    "퇴직연금DC전환",
+    "퇴직연금DC전환손실",
+    "퇴직연금dc전환방법",
+    "퇴직연금DC전환입금시기",
+    "퇴직연금dbdc전환",
+    "퇴직연금dc전환시기",
+    "퇴직연금DBDC차이",
+    "DC형전환",
+    "퇴직연금수익률"
+   ],
+   "likes": null,
+   "comments": 0,
+   "intro": "올해 6월, 코스피가 사상 최고치를 향해 달리던 때였어요. 회사 인사팀에 \"퇴직연금 DC형으로 바꿔 주세요\" 신청서를 낸 직장인이 두 달 동안14만9,710명이었어요. / 1년 전 같은 두 달보다 세 배 가까이 많은 숫자예요. 회사가 굴려 주는 DB형은 연 3%대인데, 남들은 주식형으로 50%를 벌었다는 이야기가 들리던 때였죠. / 그리고 7~8월, 코스피는 18.1% 빠졌어요. 4~6월에 갈아탄 사람들의 두 달 수익률은 -10%를 넘었고요. / \"괜히 바꿨나, 다시 DB로 돌아갈 수 있나?\" 요즘 지식인에 줄줄이 올라오는 질문이에",
+   "blog": {
+    "name": "3분쓸모 | 몰라서 놓치는 생활정보·재테크",
+    "dir": "비즈니스·경제",
+    "subscribers": 1068,
+    "day_visitors": 370,
+    "total_visitors": 77271,
+    "official": false
+   },
+   "posting": {
+    "per_day": 15.7,
+    "top_categories": [
+     [
+      "3분 생활정보",
+      18
+     ],
+     [
+      "3분 재테크",
+      12
+     ]
+    ],
+    "avg_likes_recent": 28.8
+   }
+  },
+  {
+   "url": "https://blog.naver.com/andichoi/224496778334",
+   "blogId": "andichoi",
+   "title": "퇴직연금 DB형 DC형 전환, 임금피크제 앞두면 314만 원 차이",
+   "date": "21시간 전",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 2573,
+   "chars_ws": 3383,
+   "paras": 49,
+   "avg_para": 68.1,
+   "images": 0,
+   "quotes": 0,
+   "tables": 1,
+   "videos": 2,
+   "links": 0,
+   "headings": [],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "노후연금",
+    "퇴직연금",
+    "연금",
+    "은퇴준비",
+    "DB형",
+    "DC형",
+    "임금피크제",
+    "퇴직금",
+    "연금소득",
+    "건강보험료"
+   ],
+   "likes": 2,
+   "comments": 0,
+   "intro": "임금피크제를 앞두고 DB형 퇴직연금을 DC형으로 바꾸면 퇴직급여가 얼마나 달라질까요. 미래에셋 투자와연금TV(2026년 11월 27일)의 예시에서는 20년 근속, 56세 적용, 연 3.5% 원리금 보장형을 가정했을 때 DB 유지는 약 2,266만 원, DC 전환은 2,580만 원으로 약 314만 원 차이가 났습니다. / 다만 이 숫자는 영상 속 가정에서 나온 값입니다. 내 회사의 임금 하락폭과 운용 방식에 따라 결과가 달라지므로, 40~60대가 확인할 항목을 중심으로 정리했습니다. 기준일은 2026년 11월 29일이며 개인 자문이 ",
+   "blog": {
+    "name": "케미어",
+    "dir": "비즈니스·경제",
+    "subscribers": 1271,
+    "day_visitors": 16,
+    "total_visitors": 118539,
+    "official": false
+   },
+   "posting": {
+    "per_day": 2.1,
+    "top_categories": [
+     [
+      "기업분석",
+      16
+     ],
+     [
+      "연금 이야기",
+      13
+     ],
+     [
+      "퀀트리포트",
+      1
+     ]
+    ],
+    "avg_likes_recent": 2.5
+   }
+  },
+  {
+   "url": "https://blog.naver.com/joonconomy/224481713972",
+   "blogId": "joonconomy",
+   "title": "퇴직연금 DB에서 DC 전환 언제 해야 할까? 임금 상승률과 수익률 손익분기점 분석",
+   "date": "2026. 11. 19. 4:00",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 5007,
+   "chars_ws": 6598,
+   "paras": 126,
+   "avg_para": 46.6,
+   "images": 5,
+   "quotes": 1,
+   "tables": 1,
+   "videos": 0,
+   "links": 5,
+   "headings": [
+    "DB형과 DC형 퇴직연금의 기본 산정 방식 차이",
+    "상황별 시뮬레이션으로 본 DB형과 DC형 유불리 비교",
+    "DB형에서 DC형으로 전환하기 전 반드시 확인할 규약과 한계",
+    "자주 묻는 질문",
+    "놓치면 후회하는 글 TOP 5"
+   ],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "퇴직연금",
+    "퇴직연금DB형",
+    "퇴직연금DC형",
+    "DB형DC형차이",
+    "퇴직연금전환",
+    "확정급여형",
+    "확정기여형",
+    "임금피크제퇴직금",
+    "퇴직금계산",
+    "평균임금계산",
+    "퇴직연금수익률",
+    "퇴직연금중도인출",
+    "퇴직연금운용",
+    "승진퇴직금",
+    "이직퇴직금",
+    "직장인재테크",
+    "노후준비",
+    "연금관리",
+    "퇴직급여",
+    "금융상식"
+   ],
+   "likes": null,
+   "comments": 1,
+   "intro": "퇴직연금 DB에서 DC 전환 언제 해야 할까? 임금 상승률과 수익률 손익분기점 분석 / 같은 회사 동료가 퇴직연금을 직접 굴려 수익을 냈다는 이야기를 들으면 계좌를 옮겨야 할지 고민이 생깁니다. 하지만 이 질문에 답하려면 동료의 계좌 수익률보다 본인의 급여 명세서와 앞으로의 임금 흐름을 먼저 확인해야 합니다. / ​ / 다음 승진으로 월급이 크게 오를 사람과 내년부터 임금피크제를 적용받을 사람은 같은 날 같은 회사에서 전환 신청서를 받더라도 유리한 선택이 정반대로 갈립니다.",
+   "blog": {
+    "name": "주노스 라이프로그",
+    "dir": "비즈니스·경제",
+    "subscribers": 158,
+    "day_visitors": 259,
+    "total_visitors": 60111,
+    "official": false
+   },
+   "posting": {
+    "per_day": 6.9,
+    "top_categories": [
+     [
+      "경제",
+      29
+     ],
+     [
+      "사회 이슈",
+      1
+     ]
+    ],
+    "avg_likes_recent": 0.3
+   }
+  },
+  {
+   "url": "https://blog.naver.com/doki778/224484719114",
+   "blogId": "doki778",
+   "title": "임금피크제 적용 전 퇴직연금 DB형에서 DC형으로 전환해야 하는 이유｜퇴직금 손해 막는 골든타임 총정리",
+   "date": "2026. 11. 20. 14:06",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 1763,
+   "chars_ws": 2316,
+   "paras": 42,
+   "avg_para": 54.6,
+   "images": 4,
+   "quotes": 0,
+   "tables": 0,
+   "videos": 0,
+   "links": 0,
+   "headings": [],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "임금피크제퇴직연금",
+    "DB형DC형전환",
+    "퇴직연금전환골든타임",
+    "임금피크제퇴직금",
+    "확정급여형확정기여형",
+    "퇴직금손해방지",
+    "은퇴준비",
+    "중장년재테크",
+    "DC형퇴직연금운용",
+    "퇴직연금정산"
+   ],
+   "likes": null,
+   "comments": 0,
+   "intro": "정년을 앞두고 임금피크제 적용 시기가 다가오는 직장인이라면 반드시 점검해야 할 재테크 핵심 과제가 바로 '퇴직연금 제도 전환'입니다. / ​ / 평생 성실하게 일하며 쌓아온 퇴직금이 임금피크제 도입 단 몇 년 만에 수천만 원씩 줄어들 수 있다는 사실을 모른 채 지나치는 경우가 적지 않은데요. 임금피크제가 시작되기 직전이 왜 퇴직연금 DB형(확정급여형)에서 DC형(확정기여형)으로 갈아타야 하는 결정적 '골든타임'인지, 구체적인 계산 구조와 전환 시 주의사항을 알기 쉽게 정리해 드립니다. / 1. 임금피크제 적용 시 DB형 퇴직금이 줄",
+   "blog": {
+    "name": "멋쟁이부자님의 블로그",
+    "dir": "비즈니스·경제",
+    "subscribers": 204,
+    "day_visitors": 88,
+    "total_visitors": 69319,
+    "official": false
+   },
+   "posting": {
+    "per_day": 7.6,
+    "top_categories": [
+     [
+      "비지니스.경제.복지",
+      28
+     ],
+     [
+      "방송,연예인",
+      2
+     ]
+    ],
+    "avg_likes_recent": 0.4
+   }
+  },
+  {
+   "url": "https://blog.naver.com/won21net/224484511826",
+   "blogId": "won21net",
+   "title": "퇴직연금 DB형 DC형 전환, 되돌릴 수 없는 선택의 기준",
+   "date": "2026. 11. 20. 11:17",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 2544,
+   "chars_ws": 3313,
+   "paras": 145,
+   "avg_para": 22.0,
+   "images": 1,
+   "quotes": 1,
+   "tables": 3,
+   "videos": 0,
+   "links": 0,
+   "headings": [
+    "DB형은 월급이 오른 만큼, DC형은 굴린 만큼 받는다"
+   ],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "퇴직연금",
+    "DB형DC형차이",
+    "DC형전환",
+    "퇴직연금전환",
+    "임금피크제",
+    "퇴직연금수익률",
+    "확정기여형"
+   ],
+   "likes": 1,
+   "comments": 1,
+   "intro": "퇴직연금을 DB형에서 DC형으로 바꾸면 정말 더 받을까요? / 올해 증시가 뜨거울 때 많은 직장인이 이 질문에 '그렇다'고 답하고 갈아탔습니다. / ​ / 그런데 6월 고점 뒤 지수가 40% 넘게 내려가자 후회한다는 이야기가 나와요.",
+   "blog": {
+    "name": "완벽한 미완성",
+    "dir": "",
+    "subscribers": 13,
+    "day_visitors": 1,
+    "total_visitors": 7255,
+    "official": false
+   },
+   "posting": {
+    "per_day": 1.1,
+    "top_categories": [
+     [
+      "IT·AI 활용",
+      12
+     ],
+     [
+      "돈 되는 정보",
+      9
+     ],
+     [
+      "생활 가이드",
+      9
+     ]
+    ],
+    "avg_likes_recent": 0.1
+   }
+  },
+  {
+   "url": "https://blog.naver.com/dohee5001/224481638518",
+   "blogId": "dohee5001",
+   "title": "임금피크제 월급 깎인 뒤 바꾸면 늦어요! 퇴직금 지키는 DB→DC 전환",
+   "date": "2026. 11. 18. 10:30",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 2514,
+   "chars_ws": 3326,
+   "paras": 70,
+   "avg_para": 46.8,
+   "images": 4,
+   "quotes": 0,
+   "tables": 2,
+   "videos": 0,
+   "links": 0,
+   "headings": [
+    "1. DB형 그대로 두면 손실은?",
+    "2. DC형 갈아타기, 자격과 타이밍은?",
+    "3. 중간정산보다 유리한 이유는?",
+    "4. 임금피크제 퇴직연금 선택지를 알기 쉽게 정리",
+    "5. 인사팀에 확인할 수칙은?",
+    "맺음말"
+   ],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "임금피크제퇴직연금전환",
+    "퇴직연금db형dc형",
+    "임금피크제퇴직연금계산",
+    "퇴직연금dc형전환",
+    "임금피크제중간정산",
+    "퇴직연금전환과세이연",
+    "임금피크제퇴직금차이",
+    "퇴직연금디폴트옵션정기예금",
+    "직장인임금피크제",
+    "퇴직연금db형에서dc형전환",
+    "임금피크제급여삭감",
+    "근로자퇴직연금",
+    "생활경제"
+   ],
+   "likes": 7,
+   "comments": 1,
+   "intro": "오늘의 주제 / 임금피크제 퇴직연금 선택 / ​ / \"내년 1월부터 임금피크제 들어가신다면서요? 인사팀에서 퇴직연금 DB형을 DC형으로 바꿀지 신청하라고 안내문이 왔는데 투자 같은 거 잘 모르니까 원래 있던 DB형으로 놔두는 게 낫겠지?\"",
+   "blog": {
+    "name": "르마언니의 주부재테크",
+    "dir": "비즈니스·경제",
+    "subscribers": 578,
+    "day_visitors": 32,
+    "total_visitors": 99752,
+    "official": false
+   },
+   "posting": {
+    "per_day": 3.9,
+    "top_categories": [
+     [
+      "주부의 재테크",
+      30
+     ]
+    ],
+    "avg_likes_recent": 5.1
+   }
+  },
+  {
+   "url": "https://blog.naver.com/know_dic/224490118116",
+   "blogId": "know_dic",
+   "title": "2026 퇴직금 DB형 vs DC형 차이점 총정리! 전환 황금 타이밍 · 임금상승률 비교 & 퇴직연금 수령 퇴직소득세 절감 꿀팁 🔥",
+   "date": "2026. 11. 24. 16:27",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 3152,
+   "chars_ws": 4223,
+   "paras": 424,
+   "avg_para": 9.0,
+   "images": 7,
+   "quotes": 5,
+   "tables": 0,
+   "videos": 0,
+   "links": 0,
+   "headings": [
+    "3줄 요약! 바쁘면 이것만 먼저 봐요~ 💡",
+    "한 눈에 보는 퇴직금 DB형 vs DC형 핵심 차이 🔍",
+    "놓치면 수천만 원 손해 보는 'DB ➡️ DC 전환 황금 타이밍' 4가지 ⏰",
+    "퇴직 시 '퇴직소득세 30~40% 감면' 받는 연금 수령 치트키 🧮",
+    "DC형 퇴직연금 계좌 직접 굴릴 때 주의사항 3가지 ⚠️"
+   ],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "퇴직연금DBDC차이",
+    "퇴직금DB형DC형",
+    "퇴직연금전환",
+    "DB형DC형전환시기",
+    "퇴직소득세절감",
+    "퇴직연금수령방법",
+    "IRP퇴직금수령",
+    "임금피크제퇴직금",
+    "직장인재테크",
+    "아는척사전"
+   ],
+   "likes": 2,
+   "comments": 0,
+   "intro": "출처 : pexels / ​ / 어서와요! / 월요일 오후 업무 마무리할 무렵,",
+   "blog": {
+    "name": "아는척 사전",
+    "dir": "패션·미용",
+    "subscribers": 9,
+    "day_visitors": 12,
+    "total_visitors": 3547,
+    "official": false
+   },
+   "posting": {
+    "per_day": 1.2,
+    "top_categories": [
+     [
+      "언니의 쏠쏠한 지갑",
+      30
+     ]
+    ],
+    "avg_likes_recent": 3.5
+   }
+  },
+  {
+   "url": "https://blog.naver.com/ssljob_editor/224481136234",
+   "blogId": "ssljob_editor",
+   "title": "퇴직연금 DB형 /  DC형 전환 계산기, 계산해 보야할 사항 총정리.",
+   "date": "2026. 11. 17. 22:22",
+   "mate": false,
+   "feedmaker": false,
+   "chars": 3042,
+   "chars_ws": 4019,
+   "paras": 88,
+   "avg_para": 40.7,
+   "images": 3,
+   "quotes": 16,
+   "tables": 0,
+   "videos": 0,
+   "links": 1,
+   "headings": [
+    "내용부터 보시고, 글 중간에 있는 계산기로 내 퇴직 연금 계산해 보세요.",
+    "목차 DB형과 DC형은 누가 운용 책임을 지는가? 무엇을 숫자로 비교해야 하는가? 최근 수익률이 크게 떨어졌",
+    "DB형과 DC형은 누가 운용 책임을 지는가?",
+    "무엇을 숫자로 비교해야 하는가?",
+    "사례 ① 월급은 매년 4% 오르는데, 투자수익률은 3%라면?",
+    "사례 ② 임금은 2%씩 오르지만, 투자수익률이 5%라면?",
+    "사례 ③ 임금상승률과 투자수익률이 모두 3%라면?",
+    "그렇다면 무엇을 확인해야 할까요?"
+   ],
+   "kw_count": 0,
+   "kw_in_title_front": false,
+   "tags": [
+    "퇴직연금",
+    "DB형",
+    "DC형",
+    "퇴직연금전환",
+    "노후준비"
+   ],
+   "likes": null,
+   "comments": 0,
+   "intro": "​ / 내용부터 보시고, 글 중간에 있는 계산기로 / 내 퇴직 연금 계산해 보세요. / ​",
+   "blog": {
+    "name": "요쓸잡 | 요즘 쓸모있는 잡학",
+    "dir": "비즈니스·경제",
+    "subscribers": 39,
+    "day_visitors": 36,
+    "total_visitors": 11016,
+    "official": false
+   },
+   "posting": {
+    "per_day": 3.2,
+    "top_categories": [
+     [
+      "오늘의 이슈",
+      17
+     ],
+     [
+      "생활 I 정책",
+      7
+     ],
+     [
+      "돈 I 지원금 I 세금",
+      6
+     ]
+    ],
+    "avg_likes_recent": 0.8
+   }
+  }
+ ],
+ "home": []
+}

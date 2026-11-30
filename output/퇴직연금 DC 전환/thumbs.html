@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css"></head><body>
+
+<template id="bg1svg">
+<svg class="bg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#f76707"/>
+  <!-- 한 방향으로 몰려가는 사람들 -->
+  <g fill="#ffd8a8" opacity=".9">
+    <g id="p"><circle cx="0" cy="-70" r="26"/><path d="M-26 -38 L26 -38 L34 40 L14 40 L10 110 L-12 110 L-14 40 L-34 40 Z"/></g>
+  </g>
+  <g fill="#2b2118" opacity=".85">
+    <g transform="translate(600,860)"><circle cx="0" cy="-70" r="26"/><path d="M-26 -38 L26 -38 L34 40 L14 40 L10 110 L-12 110 L-14 40 L-34 40 Z"/></g>
+    <g transform="translate(700,900)"><circle cx="0" cy="-70" r="26"/><path d="M-26 -38 L26 -38 L34 40 L14 40 L10 110 L-12 110 L-14 40 L-34 40 Z"/></g>
+    <g transform="translate(800,860)"><circle cx="0" cy="-70" r="26"/><path d="M-26 -38 L26 -38 L34 40 L14 40 L10 110 L-12 110 L-14 40 L-34 40 Z"/></g>
+    <g transform="translate(900,910)"><circle cx="0" cy="-70" r="26"/><path d="M-26 -38 L26 -38 L34 40 L14 40 L10 110 L-12 110 L-14 40 L-34 40 Z"/></g>
+    <g transform="translate(1000,870)"><circle cx="0" cy="-70" r="26"/><path d="M-26 -38 L26 -38 L34 40 L14 40 L10 110 L-12 110 L-14 40 L-34 40 Z"/></g>
+    <g transform="translate(650,1010) scale(.8)"><circle cx="0" cy="-70" r="26"/><path d="M-26 -38 L26 -38 L34 40 L14 40 L10 110 L-12 110 L-14 40 L-34 40 Z"/></g>
+    <g transform="translate(850,1020) scale(.8)"><circle cx="0" cy="-70" r="26"/><path d="M-26 -38 L26 -38 L34 40 L14 40 L10 110 L-12 110 L-14 40 L-34 40 Z"/></g>
+  </g>
+  <path d="M480 760 L1040 760 M1000 720 L1040 760 L1000 800" stroke="#fff8ef" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></template>
+
+<template id="bg2svg">
+<svg class="bg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#2b2118"/>
+  <!-- 봉우리 차트 + 깃발 -->
+  <path d="M0 1000 L180 940 L320 900 L460 820 L600 640 L700 560 L780 760 L880 820 L1080 860 L1080 1080 L0 1080 Z" fill="#3d3026"/>
+  <path d="M0 1000 L180 940 L320 900 L460 820 L600 640 L700 560 L780 760 L880 820 L1080 860" stroke="#ffa94d" stroke-width="12" fill="none" stroke-linejoin="round"/>
+  <path d="M780 760 L880 820 L1080 860" stroke="#ff6b6b" stroke-width="12" fill="none" stroke-linejoin="round"/>
+  <line x1="700" y1="560" x2="700" y2="430" stroke="#fff8ef" stroke-width="8"/>
+  <path d="M700 430 L800 460 L700 490 Z" fill="#ff6b6b"/>
+  <circle cx="700" cy="560" r="16" fill="#fff8ef"/>
+</svg></template>
+
+<template id="bg3svg">
+<svg class="bg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#fff3bf"/>
+  <!-- 서류 + 펜 -->
+  <g transform="translate(560,560) rotate(8)">
+    <rect width="400" height="520" rx="18" fill="#fff" stroke="#2b2118" stroke-width="6"/>
+    <g fill="#dee2e6"><rect x="40" y="60" width="300" height="20" rx="10"/><rect x="40" y="110" width="260" height="20" rx="10"/><rect x="40" y="160" width="300" height="20" rx="10"/><rect x="40" y="210" width="200" height="20" rx="10"/></g>
+    <line x1="40" y1="420" x2="300" y2="420" stroke="#2b2118" stroke-width="5"/>
+  </g>
+  <g transform="translate(860,820) rotate(-40)">
+    <rect x="-18" y="-220" width="36" height="240" rx="10" fill="#f76707"/><polygon points="-18,20 18,20 0,64" fill="#2b2118"/>
+  </g>
+  <circle cx="120" cy="980" r="150" fill="#ffd43b" opacity=".6"/>
+</svg></template>
+
+<div class="canvas" data-out="bg1.png" id="b1"></div>
+<div class="canvas" data-out="bg2.png" id="b2"></div>
+<div class="canvas" data-out="bg3.png" id="b3"></div>
+
+<!-- 숫자형 -->
+<div class="canvas" data-out="thumb1.png" id="t1">
+  <div class="copy" style="top:110px;right:auto;color:#2b2118">
+    <span class="tag" style="background:#2b2118;color:#fff8ef">퇴직연금 DC 전환</span>
+    <div class="headline" style="font-size:136px;margin-top:28px;white-space:nowrap;line-height:1.05;color:#fff">14만 9,710명</div>
+    <div class="sub" style="font-size:58px;margin-top:22px;white-space:nowrap">두 달 만에 DC로 갈아탔다</div>
+  </div>
+</div>
+
+<!-- 질문·반전형 -->
+<div class="canvas" data-out="thumb2.png" id="t2">
+  <div class="copy" style="top:110px;right:auto;color:#fff8ef">
+    <div class="headline" style="font-size:150px;white-space:nowrap;line-height:1.1">하필<br><span style="color:#ffa94d">고점에?</span></div>
+    <div style="margin-top:30px"><span class="tag" style="background:#ff6b6b;color:#fff;font-size:46px">두 달 새 -10%의 진짜 이유</span></div>
+  </div>
+</div>
+
+<!-- 감정·상황형 -->
+<div class="canvas" data-out="thumb3.png" id="t3" data-wm="dark">
+  <div class="copy" style="top:120px;right:auto;color:#2b2118">
+    <div class="sub" style="font-size:54px;color:#e8590c;white-space:nowrap">DC 전환 신청서 앞에서</div>
+    <div class="headline" style="font-size:156px;margin-top:14px;white-space:nowrap;line-height:1.1">서명 전<br><span class="hl" style="background:#2b2118;color:#ffd43b">잠깐!</span></div>
+    <div style="margin-top:30px"><span class="tag" style="background:#f76707;color:#fff;font-size:44px">숫자 3개만 적어 보세요</span></div>
+  </div>
+</div>
+
+<script>
+const put=(id,tpl)=>document.getElementById(id).insertAdjacentHTML('afterbegin',document.getElementById(tpl).innerHTML);
+put('b1','bg1svg');put('b2','bg2svg');put('b3','bg3svg');
+put('t1','bg1svg');put('t2','bg2svg');put('t3','bg3svg');
+</script>
+<script src="../../tools/watermark.js"></script>
+</body></html>
