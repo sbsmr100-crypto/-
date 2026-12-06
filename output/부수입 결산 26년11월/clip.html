@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<style>.full{position:absolute;inset:0;width:1080px;height:1920px}.dk{color:#1b1b1b}</style>
+<style>
+/* 네이버 클립 세로 1080×1920. UI가 덮는 하단 ~350px·우측 버튼 영역은 비워 둔다. */
+.v { width:1080px; height:1920px; position:relative; overflow:hidden; box-sizing:border-box;
+  font-family:'Noto Sans KR',sans-serif; letter-spacing:-0.03em; }
+.bh { font-family:'Black Han Sans','Noto Sans KR',sans-serif; letter-spacing:-0.01em; }
+.abs { position:absolute; }
+.bgimg { position:absolute; left:0; width:1080px; height:1080px; }
+.redb { background:#e5322d; color:#fff; padding:0 .14em; }
+.wmv { position:absolute; right:40px; top:120px; font:900 36px 'Noto Sans KR'; letter-spacing:0; color:rgba(255,255,255,.85); }
+
+/* ── 영상 스테이지 ── */
+#stage { background:linear-gradient(180deg,#0b1622 0%,#10202f 60%,#0b1622 100%); }
+#stage .layer { position:absolute; inset:0; opacity:0; }
+.cap { position:absolute; left:80px; right:80px; top:250px; color:#fff; font-size:92px; line-height:1.18; }
+.cap .k { color:#5fa0ff; } .cap .g { color:#4ade80; } .cap .r { color:#ff6b6b; } .cap .y { color:#ffc53d; } .cap .o { color:#ff9a3d; }
+.figbox { position:absolute; left:90px; top:520px; width:900px; height:900px; overflow:hidden; border-radius:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6); }
+.figbox img, .figbox .ring { position:absolute; left:0; top:0; transform-origin:0 0; }
+.figbox img { width:1080px; height:1080px; }
+.ring { border:10px solid #ffc53d; border-radius:22px; box-sizing:border-box; box-shadow:0 0 0 9999px rgba(0,0,0,.28); }
+.sub { position:absolute; left:60px; right:60px; top:1470px; text-align:center; }
+.sub span { display:inline-block; background:rgba(0,0,0,.75); color:#fff; font:700 50px/1.35 'Noto Sans KR';
+  padding:14px 30px; border-radius:16px; }
+.sub b { color:#ffc53d; }
+#bar { position:absolute; left:0; top:0; height:10px; background:#4ade80; z-index:5; }
+</style></head><body>
+
+
+
+
+<template id="hsvg"><svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:100%;height:100%">
+  <defs>
+    <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d18"/><stop offset=".55" stop-color="#0d1b30"/><stop offset="1" stop-color="#16294a"/></linearGradient>
+    <radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0a92b"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#e8961a"/></linearGradient>
+    <filter id="hb"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#hs)"/>
+  <ellipse cx="420" cy="1500" rx="460" ry="320" fill="url(#hg)"/>
+  <g stroke="#fff" stroke-opacity=".07" stroke-width="2"><line x1="60" y1="1200" x2="1020" y2="1200"/><line x1="60" y1="1350" x2="1020" y2="1350"/><line x1="60" y1="1500" x2="1020" y2="1500"/><line x1="60" y1="1650" x2="1020" y2="1650"/></g>
+  <!-- 3개월 하락 막대 -->
+  <g><rect x="110" y="1320" width="130" height="380" rx="14" fill="#3b6fd8" opacity=".55"/><rect x="290" y="1390" width="130" height="310" rx="14" fill="#3b6fd8" opacity=".75"/><rect x="470" y="1470" width="130" height="230" rx="14" fill="#3b82f6"/></g>
+  <polyline points="120,1240 320,1320 520,1420" fill="none" stroke="#5fa0ff" stroke-width="30" stroke-opacity=".35" filter="url(#hb)"/>
+  <polyline points="120,1240 320,1320 520,1420" fill="none" stroke="#5fa0ff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 다시 위로 (12월 기대) 점선 -->
+  <path d="M540 1430 C 620 1440, 680 1360, 760 1250" fill="none" stroke="#4ade80" stroke-width="12" stroke-dasharray="4 22" stroke-linecap="round"/>
+  <polygon points="790,1210 730,1240 775,1285" fill="#4ade80"/>
+  <!-- 클립(폰) 아이콘 -->
+  <g transform="translate(800,1360) rotate(8)">
+    <rect width="190" height="330" rx="30" fill="#f4f4f4"/><rect x="14" y="24" width="162" height="270" rx="12" fill="#1b2a44"/>
+    <circle cx="95" cy="158" r="48" fill="#4ade80"/><polygon points="80,132 80,184 120,158" fill="#0d1b30"/>
+    <rect x="70" y="306" width="50" height="8" rx="4" fill="#bbb"/>
+  </g>
+  <!-- 동전 -->
+  <g fill="url(#hc)" stroke="#c98a12" stroke-width="4"><circle cx="680" cy="1620" r="34"/><circle cx="740" cy="1700" r="26"/><circle cx="640" cy="1720" r="22"/></g>
+  <rect y="1760" width="1080" height="160" fill="#000" fill-opacity=".3"/>
+</svg></template>
+<div class="v hb" data-out="bg_clip.png"></div>
+
+<!-- cover1: 질문·반전형 = 영상 첫 장면 -->
+<div class="v hb" data-out="cover1.png">
+  <div class="abs" style="left:90px;right:90px;top:200px;color:#fff">
+      <div style="font:700 48px 'Noto Sans KR';color:#9fb8d8">교대근무 직장인 · 26년 11월</div>
+      <div ><div class="bh" style="font-size:176px;line-height:1.08;margin-top:16px">부수입<br><span style="color:#ffc53d">결산</span></div>
+      <div class="bh" style="font-size:132px;line-height:1.2;margin-top:24px;color:#5fa0ff">-215만 원</div></div>
+      <div  style="transform-origin:0 50%;margin-top:30px"><span style="display:inline-block;background:#e5322d;font:900 58px 'Noto Sans KR';padding:12px 30px;border-radius:16px">3개월 연속 마이너스</span></div>
+    </div>
+</div>
+
+<!-- cover2: 숫자형 -->
+<div class="v hb" data-out="cover2.png">
+  <div class="abs" style="left:90px;right:90px;top:240px;color:#fff">
+    <div class="bh" style="font-size:120px;line-height:1.15">11월 부수입 결산</div>
+    <div style="font:700 60px 'Noto Sans KR';color:#9fb8d8;margin-top:40px">애드포스트 +4,437원</div>
+    <div class="bh" style="font-size:150px;line-height:1.1;color:#5fa0ff;margin-top:10px">-2,155,138</div>
+    <div style="display:inline-block;margin-top:30px;background:#ffc53d;color:#111;font:900 56px 'Noto Sans KR';padding:12px 30px;border-radius:16px">국내주식 손절 -7.13%</div>
+  </div>
+</div>
+
+<!-- cover3: 감정·상황형 -->
+<div class="v hb" data-out="cover3.png">
+  <div class="abs" style="left:90px;right:90px;top:240px;color:#fff">
+    <div style="font:700 62px 'Noto Sans KR';color:#ffc53d">3개월 연속 마이너스</div>
+    <div class="bh" style="font-size:156px;line-height:1.15;margin-top:20px">그래도<br><span style="color:#4ade80">포기는 없다</span></div>
+    <div style="display:inline-block;margin-top:40px;background:#e5322d;font:900 58px 'Noto Sans KR';padding:12px 30px;border-radius:16px">12월은 수익으로</div>
+  </div>
+</div>
+
+<!-- ───────── 영상 스테이지 ───────── -->
+<div class="v" id="stage">
+  <div id="bar"></div>
+  <div class="layer hb" id="hook">
+    <div class="abs" style="left:90px;right:90px;top:200px;color:#fff">
+      <div style="font:700 48px 'Noto Sans KR';color:#9fb8d8">교대근무 직장인 · 26년 11월</div>
+      <div id="h1"><div class="bh" style="font-size:176px;line-height:1.08;margin-top:16px">부수입<br><span style="color:#ffc53d">결산</span></div>
+      <div class="bh" style="font-size:132px;line-height:1.2;margin-top:24px;color:#5fa0ff">-215만 원</div></div>
+      <div id="h2" style="transform-origin:0 50%;margin-top:30px"><span style="display:inline-block;background:#e5322d;font:900 58px 'Noto Sans KR';padding:12px 30px;border-radius:16px">3개월 연속 마이너스</span></div>
+    </div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="layer" id="figs">
+    <div class="cap bh" id="cap"></div>
+    <div class="figbox"><img id="fig"><div class="ring" id="ring"></div></div>
+  </div>
+  <div class="layer" id="ask" style="background:#0b1220">
+    <div class="bh abs" style="left:0;right:0;top:700px;text-align:center;color:#fff;font-size:140px;line-height:1.25">
+      그런데<br><span style="color:#5fa0ff">주식</span>은<span id="q" style="display:inline-block;color:#ffc53d">?</span></div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="layer" id="outro" style="background:#070d18">
+    <div class="abs" style="left:90px;right:90px;top:330px;color:#fff">
+      <div style="font:700 56px 'Noto Sans KR';color:#9fb8d8">손절은 끝이 아니라</div>
+      <div class="bh" id="o1" style="font-size:124px;line-height:1.22;margin-top:24px">다시 가는<br><span style="color:#4ade80">과정</span></div>
+      <div id="o2" style="margin-top:56px;display:inline-block;background:#ffc53d;color:#111;font:900 56px 'Noto Sans KR';padding:18px 36px;border-radius:18px">👉 12월 결산도 네이버 블로그에서</div>
+      <div style="margin-top:50px;color:#8a93a0;font:500 34px/1.5 'Noto Sans KR'">자료: 애드포스트·키움 일별실현손익(2026.11)<br>투자 권유가 아닌 개인 기록입니다</div>
+    </div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="sub"><span id="sub"></span></div>
+</div>
+<script>
+const T = 39.5;
+const HK = 3.5;
+const ASK = [13.5, 15.3];
+const OUT = 34.5;
+const K = 900 / 1080;
+const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez = x=>{ x=cl(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; };
+const fin = (t,a,d=.3)=>ez((t-a)/d);
+const win = (t,a,b,d=.3)=>Math.min(fin(t,a,d), 1-fin(t,b-d,d));
+
+const FIGS = [
+  { a:3.5, b:9, src:'fig1_adpost.png',
+    caps:[[3.5,'애드포스트<br><span class="y">4,437원</span>']],
+    kf:[[3.5,1,540,540],[4.3,1,540,540],[5.3,1.35,300,560],[6.6,1.35,300,560],[7.5,1.25,880,780],[9,1.27,880,780]],
+    rings:[[5.1,6.6,40,500,220,70],[7.3,9,870,690,200,220]],
+    subs:[[3.5,6.6,'블로그 애드포스트는<br><b>4,437원</b>'],[6.6,9,'홈판은 정말<br><b>모르겠어요</b>']] },
+  { a:9, b:13.5, src:'fig2_clip.png',
+    caps:[[9,'그래서<br><span class="k">클립 크리에이터</span>']],
+    kf:[[9,1,540,540],[9.8,1,540,540],[10.8,1.15,540,700],[13.5,1.17,540,700]],
+    rings:[[10.6,13.5,150,640,800,220]],
+    subs:[[9,13.5,'그래서 보상이 확실한<br><b>클립 크리에이터</b>를 시작했습니다']] },
+  { a:15.3, b:22.5, src:'fig3_stock.png',
+    caps:[[15.3,'국내주식 손절<br><span class="k">-216만 원</span>'],[19,'지금은 반등?<br><span class="g">아쉽지 않다</span>']],
+    kf:[[15.3,1,540,540],[16.1,1,540,540],[17.1,1.2,540,620],[19,1.2,540,620],[20,1.15,540,700],[22.5,1.17,540,700]],
+    rings:[[16.9,19,100,575,900,95],[19.8,22.5,100,690,900,135]],
+    subs:[[15.3,19,'국내주식은 손절로<br>실현손익 <b>-216만 원</b>'],[19,22.5,'지금은 반등했지만<br><b>아쉽지 않습니다</b>']] },
+  { a:22.5, b:28, src:'fig4_total.png',
+    caps:[[22.5,'11월 합계<br><span class="k">-215만 5천 원</span>']],
+    kf:[[22.5,1,540,540],[23.3,1,540,540],[24.3,1.15,540,500],[25.6,1.15,540,500],[26.4,1.2,540,700],[28,1.22,540,700]],
+    rings:[[24.1,25.6,250,330,580,160],[26.2,28,250,620,580,150]],
+    subs:[[22.5,25.6,'애드포스트를 더해도'],[25.6,28,'11월 결산은<br><b>-215만 5천 원</b>']] },
+  { a:28, b:34.5, src:'fig5_plan.png',
+    caps:[[28,'12월은<br><span class="g">수익으로 마감</span>']],
+    kf:[[28,1,540,540],[28.8,1,540,540],[29.8,1.12,540,560],[34.5,1.14,540,560]],
+    rings:[[29.6,31.6,80,360,920,140],[31.6,34.5,80,496,920,276]],
+    subs:[[28,31.6,'과도한 <b>신용은 줄이고</b>'],[31.6,34.5,'트레이딩과 투자를 나눴습니다<br>12월은 <b>기필코 수익으로</b>']] },
+];
+FIGS.forEach(f=>{ const i=new Image(); i.src=f.src; });
+
+function camAt(kf,t){
+  let i=0; while(i<kf.length-1 && t>kf[i+1][0]) i++;
+  const A=kf[i], B=kf[Math.min(i+1,kf.length-1)];
+  const p = B[0]>A[0] ? ez((t-A[0])/(B[0]-A[0])) : 0;
+  return [1,2,3].map(j=>A[j]+(B[j]-A[j])*p);
+}
+function place(s,cx,cy){
+  const k=K*s, size=1080*k;
+  return {k, tx:cl(450-cx*k,900-size,0), ty:cl(450-cy*k,900-size,0)};
+}
+const $=id=>document.getElementById(id);
+
+window.renderAt = function(t){
+  $('bar').style.width = (cl(t/T)*1080)+'px';
+  let sub='';
+
+  // 훅 0~3
+  $('hook').style.opacity = 1-fin(t,HK-.25,.25);
+  $('h1').style.opacity = fin(t,.3,.25);
+  const s2 = cl((t-1.9)/.35);
+  $('h2').style.opacity = s2>0?1:0;
+  $('h2').style.transform = `scale(${s2>0 ? 1+0.25*(1-ez(s2)) : 1})`;
+  if (t<HK) sub = t<1.9 ? '11월 부수입 결산, <b>마이너스 215만 원</b>' : '<b>3개월 연속</b> 마이너스입니다';
+
+  // 그림 장면 (이어지는 장면끼리는 레이어를 유지하고 그림만 새로 올린다)
+  const f = FIGS.find(f=>t>=f.a && t<f.b) || FIGS.find(f=>t>=f.a-.3 && t<f.b+.3);
+  if (f){
+    const adjIn = FIGS.some(g=>g.b===f.a), adjOut = FIGS.some(g=>g.a===f.b);
+    $('figs').style.opacity = Math.min(adjIn?1:fin(t,f.a), adjOut?1:1-fin(t,f.b-.3));
+    if ($('fig').getAttribute('src')!==f.src) $('fig').setAttribute('src',f.src);
+    const c = [...f.caps].reverse().find(c=>t>=c[0]) || f.caps[0];
+    if ($('cap').innerHTML!==c[1]) $('cap').innerHTML=c[1];
+    const cp = fin(t,c[0],.35);
+    $('cap').style.opacity = cp; $('cap').style.transform = `translateY(${(1-cp)*40}px)`;
+    const fp = fin(t,f.a,.45);
+    $('fig').style.opacity = fp;
+    const [s,cx,cy] = camAt(f.kf,t);
+    const {k,tx,ty} = place(s,cx,cy);
+    $('fig').style.transform = `translate(${tx}px,${ty+(1-fp)*120}px) scale(${k})`;
+    const r = f.rings.find(r=>t>=r[0]-.25 && t<r[1]);
+    const R = $('ring');
+    R.style.opacity = r ? win(t,r[0],r[1],.25)*(0.75+0.25*Math.abs(Math.cos((t-r[0])*3))) : 0;
+    if (r){ R.style.width=r[4]+'px'; R.style.height=r[5]+'px';
+      R.style.transform = `translate(${tx+r[2]*k}px,${ty+r[3]*k+(1-fp)*120}px) scale(${k})`; }
+    const sb = f.subs.find(x=>t>=x[0]&&t<x[1]); if (sb) sub=sb[2];
+  } else $('figs').style.opacity = 0;
+
+  // 반전 질문
+  $('ask').style.opacity = win(t,ASK[0],ASK[1],.2);
+  const qp = cl((t-ASK[0]-.3)/.4);
+  $('q').style.transform = `scale(${1+0.7*Math.sin(qp*Math.PI)}) rotate(${12*Math.sin(qp*Math.PI*3)}deg)`;
+  if (t>=ASK[0] && t<ASK[1]) sub = '';
+
+  // 마무리
+  $('outro').style.opacity = fin(t,OUT,.35);
+  $('o1').style.opacity = fin(t,OUT+.2,.4);
+  const o2 = fin(t,OUT+1.2,.35);
+  $('o2').style.opacity = o2; $('o2').style.transform = `translateY(${(1-o2)*40}px) scale(${1+0.04*Math.sin(Math.max(0,t-OUT-1.6)*4)})`;
+  if (t>=OUT) sub = '';
+
+  $('sub').parentNode.style.top = t<HK ? '1010px' : '1470px';
+  $('sub').innerHTML = sub; $('sub').style.display = sub?'inline-block':'none';
+};
+</script>
+<script>document.querySelectorAll('.hb').forEach(el=>el.insertAdjacentHTML('afterbegin',document.getElementById('hsvg').innerHTML));renderAt(0);</script>
+<script src="../../tools/watermark.js"></script>
+<script>document.querySelectorAll('[data-out="bg_clip.png"] .wm').forEach(e=>e.remove());</script>
+</body></html>
