@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<style>
+.f{width:1080px;height:1080px;position:relative;overflow:hidden;box-sizing:border-box;font-family:'Noto Sans KR';letter-spacing:-.03em}
+.bh{font-family:'Black Han Sans','Noto Sans KR'}
+.src{position:absolute;left:70px;right:150px;bottom:28px;font:500 22px 'Noto Sans KR';color:#8a8f99}
+.ab{position:absolute}
+.row{position:absolute;left:70px;width:940px;height:112px;border-radius:20px;display:flex;align-items:center;padding:0 34px;box-sizing:border-box}
+.tag{margin-left:auto;font:900 32px 'Noto Sans KR';padding:8px 22px;border-radius:12px}
+</style></head><body>
+
+<!-- 1. 일정 -->
+<div class="f" data-out="fig1_date.png" style="background:#f4f6fb">
+  <div class="ab" style="left:70px;top:60px"><div class="bh" style="font-size:80px;line-height:1.15;color:#13223a">언제부터<br><span style="color:#1c7ed6">바뀔까?</span></div></div>
+  <div class="ab" style="left:70px;top:330px;width:420px;height:500px;background:#fff;border-radius:30px;box-shadow:0 10px 0 #dfe5f0;text-align:center;overflow:hidden">
+    <div style="background:#8a94a6;color:#fff;font:900 40px 'Noto Sans KR';padding:24px 0">발표</div>
+    <div class="bh" style="font-size:128px;color:#8a94a6;margin-top:60px;line-height:1">12.11</div>
+    <div style="font:700 36px 'Noto Sans KR';color:#8a94a6;margin-top:30px">미국 현지 · 연례 심사</div>
+  </div>
+  <div class="ab" style="left:590px;top:330px;width:420px;height:500px;background:#fff;border-radius:30px;box-shadow:0 10px 0 #dfe5f0, 0 0 0 6px #1c7ed6;text-align:center;overflow:hidden">
+    <div style="background:#1c7ed6;color:#fff;font:900 40px 'Noto Sans KR';padding:24px 0">적용</div>
+    <div class="bh" style="font-size:128px;color:#1c7ed6;margin-top:60px;line-height:1">12.21</div>
+    <div style="font:700 36px 'Noto Sans KR';color:#13223a;margin-top:30px">월요일 개장 전</div>
+  </div>
+  <div class="ab bh" style="left:490px;top:540px;width:100px;text-align:center;font-size:80px;color:#13223a">→</div>
+  <div class="ab" style="left:70px;right:70px;top:870px;text-align:center;font:700 40px 'Noto Sans KR';color:#13223a"><b style="color:#2b8a3e">5곳 IN</b> · <b style="color:#e03131">5곳 OUT</b></div>
+  <div class="src">출처: 나스닥 연례 정기변경 발표(미국 현지 2026.12.11)</div>
+</div>
+
+<!-- 2. 편입 5곳 -->
+<div class="f" data-out="fig2_in.png" style="background:#ecf8f0">
+  <div class="ab" style="left:70px;top:60px"><div class="bh" style="font-size:80px;line-height:1.15;color:#12341f">새로 들어오는<br><span style="color:#2b8a3e">5곳 IN</span></div></div>
+  <div id="inrows"></div>
+  <div class="src">출처: 나스닥 발표(2026.12.11) · 섹터는 주력 사업 기준</div>
+</div>
+
+<!-- 3. 섹터 -->
+<div class="f" data-out="fig3_sector.png" style="background:#fff">
+  <div class="ab" style="left:70px;top:60px"><div class="bh" style="font-size:80px;line-height:1.15;color:#1b1b1b">섹터로 나눠 보면<br><span style="color:#7048e8">기술주는 1곳뿐</span></div></div>
+  <div id="secrows"></div>
+  <div class="src">편입 5곳의 주력 사업 섹터 · NTL 블로그 정리</div>
+</div>
+
+<!-- 4. 편출 5곳 -->
+<div class="f" data-out="fig4_out.png" style="background:#fff1f0">
+  <div class="ab" style="left:70px;top:60px"><div class="bh" style="font-size:80px;line-height:1.15;color:#3b1210">이번에 빠지는<br><span style="color:#e03131">5곳 OUT</span></div></div>
+  <div id="outrows"></div>
+  <div class="src">출처: 나스닥 발표(2026.12.11) · 연례 심사 잔류 명단 미포함</div>
+</div>
+
+<!-- 5. AI 대비 -->
+<div class="f" data-out="fig5_ai.png" style="background:#111827">
+  <div class="ab" style="left:70px;top:60px;color:#fff"><div class="bh" style="font-size:80px;line-height:1.15">같은 AI인데<br><span style="color:#ffd43b">한 곳은 IN, 한 곳은 OUT</span></div></div>
+  <div class="ab" style="left:70px;width:440px;top:330px;height:540px;background:#14532d;border-radius:30px;text-align:center;color:#bbf7d0;box-shadow:0 0 0 6px #4ade80">
+    <div style="margin-top:44px;display:inline-block;background:#4ade80;color:#052e16;font:900 40px 'Noto Sans KR';padding:8px 28px;border-radius:12px">IN</div>
+    <div class="bh" style="font-size:96px;color:#fff;margin-top:50px">앤트로픽</div>
+    <div style="font:700 40px 'Noto Sans KR';margin-top:30px">AI 모델을 만든다</div>
+    <div style="font:500 30px 'Noto Sans KR';margin-top:14px;color:#86efac">클로드 개발사</div>
+  </div>
+  <div class="ab" style="left:570px;width:440px;top:330px;height:540px;background:#3f1d1d;border-radius:30px;text-align:center;color:#fecaca">
+    <div style="margin-top:44px;display:inline-block;background:#f87171;color:#450a0a;font:900 40px 'Noto Sans KR';padding:8px 28px;border-radius:12px">OUT</div>
+    <div class="bh" style="font-size:96px;color:#fff;margin-top:50px">코어위브</div>
+    <div style="font:700 40px 'Noto Sans KR';margin-top:30px">AI 서버를 빌려준다</div>
+    <div style="font:500 30px 'Noto Sans KR';margin-top:14px;color:#fca5a5">GPU 클라우드</div>
+  </div>
+  <div class="src" style="color:#6b7280">출처: 나스닥 발표(2026.12.11) · NTL 블로그</div>
+</div>
+
+<script>
+const C={'정보기술':['#ede7ff','#7048e8'],'경기소비재':['#fff4e6','#e8590c'],'필수소비재':['#e7f5ff','#1c7ed6'],'헬스케어':['#ffe3e3','#e03131'],'산업재':['#f1f3f5','#495057']};
+const IN=[['앤트로픽','NAT','정보기술'],['제너럴모터스','GM','경기소비재'],['힐튼','HLT','경기소비재'],['킴벌리클라크','KMB','필수소비재'],['메드라인','MDLN','헬스케어']];
+document.getElementById('inrows').innerHTML=IN.map(([n,t,s],i)=>`<div class="row" style="top:${300+i*130}px;background:#fff"><span style="font:900 30px 'Noto Sans KR';color:#2b8a3e;width:60px">${i+1}</span><span style="font:900 48px 'Noto Sans KR';color:#12341f">${n}</span><span style="font:700 30px 'Noto Sans KR';color:#8a8f99;margin-left:16px">${t}</span><span class="tag" style="background:${C[s][0]};color:${C[s][1]}">${s}</span></div>`).join('');
+const SEC=[['경기소비재',2,'GM · 힐튼'],['필수소비재',1,'킴벌리클라크'],['헬스케어',1,'메드라인'],['정보기술',1,'앤트로픽']];
+document.getElementById('secrows').innerHTML=SEC.map(([s,n,w],i)=>`<div class="row" style="top:${300+i*150}px;height:130px;background:${C[s][0]};${s=='정보기술'?'box-shadow:0 0 0 5px #7048e8':''}"><div style="width:300px"><div style="font:900 44px 'Noto Sans KR';color:${C[s][1]}">${s}</div><div style="font:700 30px 'Noto Sans KR';color:#555">${w}</div></div><div style="display:flex;gap:14px">${('<div style="width:90px;height:90px;border-radius:18px;background:'+C[s][1]+'"></div>').repeat(n)}</div><span class="bh" style="margin-left:auto;font-size:80px;color:${C[s][1]}">${n}</span></div>`).join('');
+const OUT=['알닐람 파마슈티컬스|ALNY','코어위브|CRWV','덱스콤|DXCM','마이크로칩 테크놀로지|MCHP','올드 도미니언|ODFL'];
+document.getElementById('outrows').innerHTML=OUT.map((x,i)=>{const [n,t]=x.split('|');return `<div class="row" style="top:${300+i*130}px;background:#fff;${t=='CRWV'?'box-shadow:0 0 0 5px #e03131':''}"><span style="font:900 30px 'Noto Sans KR';color:#e03131;width:60px">${i+1}</span><span style="font:900 48px 'Noto Sans KR';color:#3b1210">${n}</span><span style="font:700 30px 'Noto Sans KR';color:#8a8f99;margin-left:16px">${t}</span></div>`}).join('');
+</script>
+<script src="../../tools/watermark.js"></script>
+</body></html>
