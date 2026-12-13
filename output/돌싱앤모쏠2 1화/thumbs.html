@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<style>@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');</style></head><body data-wm-text="컨중">
+
+<!-- bg1: 수영장 물결 + 색깔 공 -->
+<template id="b1"><svg class="bg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#6cc4e8"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6">
+    <path d="M0 200 q90 -30 180 0 t180 0 t180 0 t180 0 t180 0 t180 0"/><path d="M0 420 q90 -30 180 0 t180 0 t180 0 t180 0 t180 0 t180 0"/><path d="M0 640 q90 -30 180 0 t180 0 t180 0 t180 0 t180 0 t180 0"/><path d="M0 860 q90 -30 180 0 t180 0 t180 0 t180 0 t180 0 t180 0"/></g>
+  <g><circle cx="820" cy="820" r="120" fill="#ffd43b"/><circle cx="780" cy="780" r="34" fill="#fff" opacity=".5"/>
+  <circle cx="620" cy="940" r="70" fill="#f783ac"/><circle cx="980" cy="640" r="60" fill="#f783ac"/><circle cx="960" cy="960" r="55" fill="#74c0fc" stroke="#fff" stroke-width="6"/><circle cx="520" cy="820" r="45" fill="#ffd43b"/><circle cx="150" cy="980" r="50" fill="#b197fc"/></g>
+</svg></template>
+
+<!-- bg2: 밤, 촛불, 저울 실루엣 -->
+<template id="b2"><svg class="bg" viewBox="0 0 1080 1080">
+  <defs><radialGradient id="glow" cx=".78" cy=".72" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1080" fill="#160f24"/><rect width="1080" height="1080" fill="url(#glow)"/>
+  <g fill="#fff" opacity=".5"><circle cx="100" cy="90" r="3"/><circle cx="300" cy="160" r="2"/><circle cx="520" cy="70" r="3"/><circle cx="880" cy="120" r="2"/><circle cx="1000" cy="260" r="3"/></g>
+  <g transform="translate(840,760)"><rect x="-30" y="0" width="60" height="200" rx="8" fill="#f8f0e3"/><path d="M0 -70 Q30 -20 0 0 Q-30 -20 0 -70 Z" fill="#ffb347"/><path d="M0 -40 Q12 -15 0 -2 Q-12 -15 0 -40 Z" fill="#fff3bf"/></g>
+  <g stroke="#3b2d55" stroke-width="14" fill="none" stroke-linecap="round"><line x1="560" y1="980" x2="560" y2="760"/><line x1="380" y1="790" x2="740" y2="740"/></g>
+  <path d="M330 860 Q380 900 430 860 Z" fill="#3b2d55"/><path d="M690 810 Q740 850 790 810 Z" fill="#3b2d55"/>
+</svg></template>
+
+<!-- bg3: 달리기 트랙 (첫인상 선착순) -->
+<template id="b3"><svg class="bg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#fff4e6"/>
+  <g transform="translate(540,1240)"><g fill="none" stroke-width="70"><circle r="760" stroke="#ff8a65"/><circle r="620" stroke="#ffab91"/><circle r="480" stroke="#ff8a65"/></g>
+  <g fill="none" stroke="#fff" stroke-width="6"><circle r="795"/><circle r="725"/><circle r="655"/><circle r="585"/><circle r="515"/><circle r="445"/></g></g>
+  <g fill="#e64980"><path d="M200 640 c-30 -40 -90 -10 -60 40 l60 50 l60 -50 c30 -50 -30 -80 -60 -40z"/></g>
+  <g fill="#adb5bd"><path d="M900 560 c-20 -28 -64 -8 -42 28 l42 36 l42 -36 c22 -36 -22 -56 -42 -28z"/></g>
+</svg></template>
+
+<div class="canvas" data-out="bg1.png"><svg class="bg"></svg></div>
+<div class="canvas" data-out="bg2.png"><svg class="bg"></svg></div>
+<div class="canvas" data-out="bg3.png"><svg class="bg"></svg></div>
+
+<div class="canvas" data-out="thumb1.png" data-bg="b1"><svg class="bg"></svg>
+  <div class="copy" style="top:150px">
+    <div class="tag" style="background:#fff;color:#0b7285">돌싱앤모솔2 1화</div>
+    <div style="margin-top:40px;font-family:'Black Han Sans';font-size:230px;line-height:1;color:#fff;-webkit-text-stroke:16px #0b4f6c;paint-order:stroke fill">55<span style="color:#ffd43b">:</span>45</div>
+    <div class="sub" style="margin-top:34px;display:inline-block;background:#0b4f6c;color:#fff;padding:8px 26px;border-radius:14px">1화엔 없던 숫자</div>
+  </div>
+</div>
+
+<div class="canvas" data-out="thumb2.png" data-bg="b3"><svg class="bg"></svg>
+  <div class="copy" style="top:110px;color:#2b1a12;background:rgba(255,244,230,.95);padding:36px 44px;border-radius:26px;left:70px;right:70px">
+    <div class="tag" style="background:#2b1a12;color:#fff4e6">돌싱앤모솔2 1화</div>
+    <div style="margin-top:40px;font-family:'Jua';font-size:160px;line-height:1.1">첫인상<br><span style="color:#e64980">믿어?</span></div>
+    <div class="sub" style="margin-top:24px">1화 원픽, 6회엔 남남</div>
+  </div>
+</div>
+
+<div class="canvas" data-out="thumb3.png" data-bg="b2"><svg class="bg"></svg>
+  <div class="copy" style="top:140px;color:#fff">
+    <div class="tag" style="background:#ffb347;color:#160f24">돌싱앤모솔2 1화</div>
+    <div class="headline" style="margin-top:40px;font-size:150px">진실의 밤<br><span style="color:#ffb347">D-2</span></div>
+    <div class="sub" style="margin-top:26px">1화부터 다시 보는 이유</div>
+  </div>
+</div>
+
+<script>
+const m={'bg1.png':'b1','bg2.png':'b2','bg3.png':'b3'};
+document.querySelectorAll('[data-out]').forEach(el=>{const id=el.dataset.bg||m[el.dataset.out];el.querySelector('svg.bg').outerHTML=document.getElementById(id).innerHTML;});
+</script>
+<script src="../../tools/watermark.js"></script>
+</body></html>
