@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@600;900&family=Gowun+Dodum&display=swap');
+.fig{width:1080px;height:1080px;position:relative;box-sizing:border-box;overflow:hidden;letter-spacing:-.03em}
+.serif{font-family:'Noto Serif KR',serif}
+.pen{font-family:'Nanum Pen Script',cursive;letter-spacing:0}
+.src{position:absolute;left:80px;right:80px;bottom:60px;font:500 22px 'Noto Sans KR';}
+</style></head><body>
+
+<!-- 1. 타임라인: 필름 스트립, 어두운 톤 -->
+<div class="fig" data-out="fig1_timeline.png" style="background:#15120f;color:#f3e9d8;font-family:'Gowun Dodum','Noto Sans KR'">
+  <svg width="1080" height="1080" style="position:absolute;inset:0">
+    <g fill="#2a2420"><rect x="0" y="0" width="60" height="1080"/><rect x="1020" y="0" width="60" height="1080"/></g>
+    <g fill="#15120f"><script></script></g>
+  </svg>
+  <div id="holes"></div>
+  <div class="serif" style="position:absolute;left:110px;top:80px;font-size:64px;font-weight:900;line-height:1.2">1회 54분,<br><span style="color:#f2b33d">결과부터 보여준다</span></div>
+  <div style="position:absolute;left:110px;top:290px;width:860px">
+    <div style="position:absolute;left:150px;top:10px;bottom:-610px;width:6px;background:#f2b33d55"></div>
+    <div class="tl" data-y="1970" data-c="#f2b33d" data-t="가요대전 1위 발표" data-d="엽서로 뽑힌 1위, 현영 '발루바'"></div>
+    <div class="tl" data-y="1970" data-c="#f2b33d" data-t="축하 자리 → 접대 술자리" data-d="무표정한 민자, 지키는 동구"></div>
+    <div class="tl" data-y="1970" data-c="#e8590c" data-t="뇌물 혐의 연행 · 물고문" data-d="'준 사람 이름 10명씩 적어라'"></div>
+    <div class="tl" data-y="회상" data-c="#8ec5ff" data-t="기지촌 마을 하주" data-d="민자네·동구네·재관네 세 집"></div>
+    <div class="tl" data-y="회상" data-c="#8ec5ff" data-t="3만원을 빼앗기다" data-d="오빠가 가져가고, 남은 돈은 땅에"></div>
+    <div class="tl" data-y="엔딩" data-c="#ff6b6b" data-t="교문 앞 머릿니 검사 · 삭발" data-d="재관은 통과, 민자·동구는 걸린다"></div>
+  </div>
+  <div class="src" style="color:#9c8f7c;border-top:2px solid #2e2823;padding-top:14px">넷플릭스 '천천히 강렬하게' 1회 '원스 어폰 어 타임 인 하주 (1)' 시청 정리 · 러닝타임 나무위키 기준 · 2026.12.13</div>
+</div>
+
+<!-- 2. 관계도: 한지 톤, 손그림 선 -->
+<div class="fig" data-out="fig2_family.png" style="background:#f4ecdc;color:#2b2118;font-family:'Noto Sans KR'">
+  <div class="serif" style="position:absolute;left:80px;top:70px;font-size:62px;font-weight:900">하주 사람들, 1회 기준</div>
+  <div class="pen" style="position:absolute;left:84px;top:150px;font-size:42px;color:#9a5b2a">돈 버는 사람은 사실상 민자 하나</div>
+  <svg width="1080" height="1080" style="position:absolute;inset:0" font-family="Noto Sans KR">
+    <g stroke="#7a6248" stroke-width="4" fill="none">
+      <path d="M330 320 L330 360 L130 360 L130 430"/><path d="M330 360 L330 430"/><path d="M330 360 L530 360 L530 430"/>
+      <path d="M330 540 L330 640"/>
+      <path d="M625 480 Q720 470 765 420"/><path d="M625 490 Q720 560 765 660"/>
+    </g>
+    <g stroke="#c0392b" stroke-width="5" fill="none" stroke-dasharray="12 10"><path d="M860 470 L860 610"/></g>
+    <text x="875" y="550" font-size="26" fill="#c0392b" font-weight="700">동구의 시기</text>
+  </svg>
+  <div id="nodes"></div>
+  <div style="position:absolute;left:80px;top:840px;font-size:27px;line-height:1.55;color:#5a4a3a">괄호 안은 아역 · 말순과 양자 사이 '숨긴 사연'은 이후 회차에서 드러남<br>점선은 1회에서 보인 긴장 관계</div>
+  <div class="src" style="color:#8a7a66">인물·배우: 미주중앙일보(2026.12.12), 넷플릭스 공개 정보 · 1회 시청 기준</div>
+</div>
+
+<!-- 3. 파트 구성 막대 -->
+<div class="fig" data-out="fig3_parts.png" style="background:#0f1e2e;color:#fff;font-family:'Noto Sans KR'">
+  <div style="position:absolute;left:80px;top:80px;font:900 30px 'Noto Sans KR';color:#6fb3ff;letter-spacing:.1em">22 EPISODES · 3 PARTS</div>
+  <div style="position:absolute;left:80px;top:130px;font-family:'Black Han Sans';font-size:84px;line-height:1.12">22화 중 6화는<br><span style="color:#ffd43b">아역의 시간</span></div>
+  <div id="bars" style="position:absolute;left:80px;right:80px;top:410px;display:flex;gap:6px;height:120px"></div>
+  <div style="position:absolute;left:80px;right:80px;top:545px;display:flex;font-weight:700;font-size:25px;color:#9fb6cc">
+    <div style="flex:8">파트1 · 1~8회 · 12/11 공개</div><div style="flex:7">파트2 · 9~15회 · 12/18</div><div style="flex:7">파트3 · 16~22회 · 12/25</div>
+  </div>
+  <div style="position:absolute;left:80px;top:650px;display:flex;gap:30px">
+    <div style="background:#16314d;border-radius:20px;padding:28px 34px;width:400px"><div style="font-family:'Black Han Sans';font-size:96px;color:#ffd43b">27%</div><div style="font-size:30px;font-weight:700">전체 중 유년기 비중<br><span style="color:#9fb6cc;font-weight:500">(6화 ÷ 22화)</span></div></div>
+    <div style="background:#16314d;border-radius:20px;padding:28px 34px;width:400px"><div style="font-family:'Black Han Sans';font-size:96px;color:#6fb3ff">7회</div><div style="font-size:30px;font-weight:700">송혜교·공유가<br>본격 등장하는 회차</div></div>
+  </div>
+  <div class="src" style="color:#6d859c;border-top:2px solid #1d3550;padding-top:14px">공개 일정: 넷플릭스 · 회차 구성은 리뷰·기사 종합(성인 배우는 6회 후반부터 등장한다는 리뷰도 있음) · 2026.12.13</div>
+</div>
+
+<!-- 4. 메모형: 정보기관 이름 -->
+<div class="fig" data-out="fig4_agency.png" data-wm="dark" style="background:#fffbe6;color:#222">
+  <svg width="1080" height="1080" style="position:absolute;inset:0">
+    <g stroke="#b7d4f0" stroke-width="2">${''}</g>
+  </svg>
+  <div id="lines"></div>
+  <div style="position:absolute;left:0;top:0;bottom:0;left:120px;width:3px;background:#f3a6a6"></div>
+  <div class="pen" style="position:absolute;left:160px;top:70px;font-size:96px;line-height:1">1970년에 '안기부'?</div>
+  <div class="pen" style="position:absolute;left:165px;top:180px;font-size:50px;color:#555">→ 그때 이름은 <span style="background:linear-gradient(transparent 55%,#ffe066 55%)">중앙정보부</span></div>
+  <svg width="900" height="430" style="position:absolute;left:150px;top:300px">
+    <path d="M40 210 C250 200 520 222 860 206" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g font-family="Nanum Pen Script" font-size="52" text-anchor="middle">
+      <circle cx="90" cy="210" r="16" fill="#333"/><text x="90" y="150">1961</text><text x="90" y="290" font-size="40">중앙정보부</text><text x="90" y="335" font-size="34" fill="#777">창설</text>
+      <circle cx="330" cy="212" r="22" fill="#e03131"/><text x="330" y="150" fill="#e03131">1970</text><text x="330" y="290" font-size="40" fill="#e03131">1회 오프닝</text><text x="330" y="335" font-size="34" fill="#e03131">여기!</text>
+      <circle cx="580" cy="212" r="16" fill="#333"/><text x="580" y="150">1981</text><text x="580" y="290" font-size="40">국가안전기획부</text><text x="580" y="335" font-size="34" fill="#777">= '안기부'</text>
+      <circle cx="820" cy="207" r="16" fill="#333"/><text x="820" y="150">1999</text><text x="820" y="290" font-size="40">국가정보원</text>
+    </g>
+    
+  </svg>
+  <div class="pen" style="position:absolute;left:160px;top:760px;font-size:44px;line-height:1.35;color:#333">리뷰는 거의 다 '안기부'라고 쓰지만<br>연표로 보면 11년 뒤에 생긴 이름.<br><span style="color:#e03131">→ 알고 보면 오프닝이 더 서늘해짐</span></div>
+  <div class="src" style="color:#888;font-family:'Noto Sans KR'">연혁: 국가정보원 기관 연혁(1961 중앙정보부 → 1981 국가안전기획부 → 1999 국가정보원)</div>
+</div>
+
+<!-- 5. 메모형: 3만원 -->
+<div class="fig" data-out="fig5_money.png" style="background:#e9e4da;color:#222">
+  <div style="position:absolute;left:90px;top:80px;width:900px;height:860px;background:#fff;box-shadow:0 10px 30px #0002;transform:rotate(-1.2deg)">
+    <div style="position:absolute;left:380px;top:-22px;width:150px;height:44px;background:#f6e58d99;transform:rotate(3deg)"></div>
+    <div class="pen" style="position:absolute;left:60px;top:50px;font-size:92px">민자의 3만원 장부</div>
+    <div class="pen" style="position:absolute;left:64px;top:160px;font-size:44px;color:#777">1회에서 돈이 움직인 순서</div>
+    <div class="pen" style="position:absolute;left:60px;top:240px;font-size:50px;line-height:1.5">
+      ＋ 딱지 팔기<br>＋ 비 오는 날 우산 팔기<br>＋ 약장수 무대에서 약 팔기<br>
+      <span style="border-top:4px solid #222;display:inline-block;padding-top:4px">= 꼬깃꼬깃 <b style="color:#1971c2;font-size:66px">3만원</b></span><br>
+      <span style="color:#e03131">－ 오빠 장우가 거의 다 가져감</span><br>
+      → 남은 돈은 <span style="background:linear-gradient(transparent 55%,#ffd8a8 55%)">땅 파서 묻기</span>
+    </div>
+    <svg width="220" height="200" style="position:absolute;right:30px;bottom:200px">
+      <path d="M10 120 Q110 100 210 120" stroke="#8d6e63" stroke-width="6" fill="none"/>
+      <path d="M60 120 Q110 190 160 120" fill="#bcaaa4"/>
+      <rect x="85" y="125" width="50" height="34" rx="4" fill="#fff59d" stroke="#555" stroke-width="3"/>
+      <line x1="150" y1="20" x2="120" y2="100" stroke="#555" stroke-width="6"/><path d="M110 95 L135 105 L120 125 Z" fill="#777"/>
+    </svg>
+    <div class="pen" style="position:absolute;left:60px;bottom:40px;font-size:36px;color:#777">* 그 시절 3만원의 지금 가치는 기준마다 달라 환산하지 않음</div>
+  </div>
+  <div class="src" style="color:#777">1회 장면 정리(시청 기준) · 2026.12.13</div>
+</div>
+
+<!-- 6. 반응 저울 -->
+<div class="fig" data-out="fig6_reaction.png" style="background:#fff;color:#1b1b1b;font-family:'Noto Sans KR'">
+  <div style="position:absolute;left:80px;top:80px;font-family:'Do Hyeon';font-size:80px;line-height:1.15">1회 반응,<br>저울이 <span style="color:#c2255c">흔들린다</span></div>
+  <svg width="920" height="260" style="position:absolute;left:80px;top:300px">
+    <polygon points="460,240 420,250 500,250" fill="#333"/><line x1="460" y1="60" x2="460" y2="245" stroke="#333" stroke-width="10"/>
+    <line x1="140" y1="90" x2="780" y2="40" stroke="#333" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="460" cy="65" r="16" fill="#333"/>
+    <path d="M60 150 Q140 200 220 150 Z" fill="#2b8a3e"/><line x1="140" y1="90" x2="80" y2="150" stroke="#999" stroke-width="3"/><line x1="140" y1="90" x2="200" y2="150" stroke="#999" stroke-width="3"/>
+    <path d="M700 100 Q780 150 860 100 Z" fill="#c2255c"/><line x1="780" y1="40" x2="720" y2="100" stroke="#999" stroke-width="3"/><line x1="780" y1="40" x2="840" y2="100" stroke="#999" stroke-width="3"/>
+  </svg>
+  <div style="position:absolute;left:80px;top:590px;width:440px">
+    <div style="font:900 36px 'Noto Sans KR';color:#2b8a3e;margin-bottom:16px">좋았다는 쪽</div>
+    <div style="font-size:30px;line-height:1.7">· 아역 3인방 연기<br>· 기지촌 하주 세트·의상<br>· 오랜만의 서사 빌드업<br>· "4화에선 아역들이 다 했다"</div>
+  </div>
+  <div style="position:absolute;left:560px;top:590px;width:440px">
+    <div style="font:900 36px 'Noto Sans KR';color:#c2255c;margin-bottom:16px">불편했다는 쪽</div>
+    <div style="font-size:30px;line-height:1.7">· 아역 흡연·욕설 수위<br>· 교사 삭발 등 폭력 묘사<br>· 1회 전개가 느림<br>· 성인 배우는 7회부터</div>
+  </div>
+  <div class="src" style="color:#888;border-top:2px solid #eee;padding-top:14px">출처: 뉴스스페이스 리뷰(2026.12.13), 미주중앙일보(2026.12.12), 톱스타뉴스 · 저울 기울기는 비율이 아닌 표현</div>
+</div>
+
+<script>
+// 필름 구멍
+const h=document.getElementById('holes');let s='';for(let y=20;y<1080;y+=70){s+=`<div style="position:absolute;left:18px;top:${y}px;width:24px;height:34px;border-radius:5px;background:#15120f"></div><div style="position:absolute;right:18px;top:${y}px;width:24px;height:34px;border-radius:5px;background:#15120f"></div>`}h.innerHTML=s;
+// 타임라인 항목
+document.querySelectorAll('.tl').forEach((e,i)=>{e.style.cssText=`position:absolute;left:0;top:${i*104}px;width:860px;height:96px`;
+ e.innerHTML=`<div style="position:absolute;left:0;top:18px;width:120px;text-align:right;font:900 30px 'Noto Sans KR';color:${e.dataset.c}">${e.dataset.y}</div>
+ <div style="position:absolute;left:141px;top:20px;width:24px;height:24px;border-radius:50%;background:${e.dataset.c}"></div>
+ <div style="position:absolute;left:200px;top:6px;font:700 38px 'Noto Sans KR';color:#f3e9d8">${e.dataset.t}</div>
+ <div style="position:absolute;left:200px;top:56px;font-size:27px;color:#b3a48e">${e.dataset.d}</div>`});
+// 관계도 노드
+const N=[[330,270,'말순','나문희 · 엄마','#fff'],[130,480,'장우','김정진 · 오빠','#fff'],[330,480,'양자','이하늬 · 언니','#fff'],[530,480,'민자','송혜교 (정서연)','#ffe3e3'],[330,690,'민희','(최하윤) · 양자 딸','#fff'],[860,410,'동구','공유 (이재희)','#e7f5ff'],[860,660,'재관','김정우 (최은준)','#fff9db']];
+let nh='';N.forEach(([x,y,n,d,c])=>{if(!n)return;nh+=`<div style="position:absolute;left:${x-95}px;top:${y-50}px;width:190px;padding:12px 0;text-align:center;background:${c};border:3px solid #5a4632;border-radius:16px"><div style="font:900 38px 'Noto Serif KR'">${n}</div><div style="font-size:20px;color:#6b5a48">${d}</div></div>`});
+document.getElementById('nodes').innerHTML=nh;
+// 파트 막대
+let b='';for(let i=1;i<=22;i++){const c=i<=6?'#ffd43b':i<=8?'#6fb3ff':i<=15?'#2f5d8a':'#1f4366';b+=`<div style="flex:1;background:${c};border-radius:6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font:900 22px 'Noto Sans KR';color:${i<=8?'#0f1e2e':'#9fb6cc'}">${i}</div>`;if(i==8||i==15)b+='<div style="width:14px"></div>'}
+document.getElementById('bars').innerHTML=b;
+// 공책 줄
+let l='';for(let y=60;y<1080;y+=56)l+=`<div style="position:absolute;left:0;right:0;top:${y}px;height:2px;background:#d6e6f5"></div>`;document.getElementById('lines').innerHTML=l;
+</script>
+<script src="../../tools/watermark.js"></script>
+</body></html>
