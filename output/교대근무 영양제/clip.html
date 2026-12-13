@@ -1,0 +1,207 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<style>.full{position:absolute;inset:0;width:1080px;height:1920px}.dk{color:#1b1b1b}</style>
+<style>
+/* 네이버 클립 세로 1080×1920. UI가 덮는 하단 ~350px·우측 버튼 영역은 비워 둔다. */
+.v { width:1080px; height:1920px; position:relative; overflow:hidden; box-sizing:border-box;
+  font-family:'Noto Sans KR',sans-serif; letter-spacing:-0.03em; }
+.bh { font-family:'Black Han Sans','Noto Sans KR',sans-serif; letter-spacing:-0.01em; }
+.abs { position:absolute; }
+.bgimg { position:absolute; left:0; width:1080px; height:1080px; }
+.redb { background:#e5322d; color:#fff; padding:0 .14em; }
+.wmv { position:absolute; right:40px; top:120px; font:900 36px 'Noto Sans KR'; letter-spacing:0; color:rgba(255,255,255,.85); }
+
+/* ── 영상 스테이지 ── */
+#stage { background:linear-gradient(180deg,#0b1622 0%,#10202f 60%,#0b1622 100%); }
+#stage .layer { position:absolute; inset:0; opacity:0; }
+.cap { position:absolute; left:80px; right:80px; top:250px; color:#fff; font-size:92px; line-height:1.18; }
+.cap .k { color:#5fa0ff; } .cap .g { color:#4ade80; } .cap .r { color:#ff6b6b; } .cap .y { color:#ffc53d; } .cap .o { color:#ff9a3d; }
+.figbox { position:absolute; left:90px; top:520px; width:900px; height:900px; overflow:hidden; border-radius:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6); }
+.figbox img, .figbox .ring { position:absolute; left:0; top:0; transform-origin:0 0; }
+.figbox img { width:1080px; height:1080px; }
+.ring { border:10px solid #ffc53d; border-radius:22px; box-sizing:border-box; box-shadow:0 0 0 9999px rgba(0,0,0,.28); }
+.sub { position:absolute; left:60px; right:60px; top:1470px; text-align:center; }
+.sub span { display:inline-block; background:rgba(0,0,0,.75); color:#fff; font:700 50px/1.35 'Noto Sans KR';
+  padding:14px 30px; border-radius:16px; }
+.sub b { color:#ffc53d; }
+#bar { position:absolute; left:0; top:0; height:10px; background:#4ade80; z-index:5; }
+</style></head><body>
+
+
+
+
+
+
+
+<template id="hsvg"><svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:100%;height:100%">
+  <defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f24"/><stop offset=".6" stop-color="#1b2550"/><stop offset="1" stop-color="#2a2f5e"/></linearGradient>
+  <radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd43b" stop-opacity=".22"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1920" fill="url(#hs)"/><circle cx="683" cy="348" r="3" fill="#fff" opacity="0.8"/><circle cx="118" cy="188" r="4" fill="#fff" opacity="0.3"/><circle cx="768" cy="158" r="4" fill="#fff" opacity="0.3"/><circle cx="96" cy="216" r="3" fill="#fff" opacity="0.5"/><circle cx="163" cy="532" r="2" fill="#fff" opacity="0.8"/><circle cx="889" cy="161" r="4" fill="#fff" opacity="0.3"/><circle cx="477" cy="166" r="4" fill="#fff" opacity="0.8"/><circle cx="832" cy="141" r="2" fill="#fff" opacity="0.3"/><circle cx="292" cy="633" r="3" fill="#fff" opacity="0.3"/><circle cx="261" cy="671" r="4" fill="#fff" opacity="0.8"/><circle cx="390" cy="251" r="4" fill="#fff" opacity="0.8"/><circle cx="404" cy="802" r="2" fill="#fff" opacity="0.8"/><circle cx="148" cy="162" r="4" fill="#fff" opacity="0.3"/><circle cx="1036" cy="915" r="3" fill="#fff" opacity="0.5"/><circle cx="948" cy="780" r="3" fill="#fff" opacity="0.3"/><circle cx="388" cy="539" r="2" fill="#fff" opacity="0.8"/><circle cx="634" cy="1053" r="3" fill="#fff" opacity="0.8"/><circle cx="939" cy="629" r="4" fill="#fff" opacity="0.3"/><circle cx="261" cy="1088" r="3" fill="#fff" opacity="0.3"/><circle cx="720" cy="351" r="3" fill="#fff" opacity="0.5"/><circle cx="100" cy="198" r="4" fill="#fff" opacity="0.8"/><circle cx="662" cy="736" r="4" fill="#fff" opacity="0.5"/><circle cx="1037" cy="974" r="2" fill="#fff" opacity="0.3"/><circle cx="572" cy="1010" r="4" fill="#fff" opacity="0.8"/><circle cx="153" cy="164" r="4" fill="#fff" opacity="0.8"/><circle cx="654" cy="952" r="3" fill="#fff" opacity="0.8"/><circle cx="810" cy="750" r="2" fill="#fff" opacity="0.5"/><circle cx="747" cy="384" r="4" fill="#fff" opacity="0.3"/><circle cx="1031" cy="160" r="2" fill="#fff" opacity="0.5"/><circle cx="284" cy="547" r="3" fill="#fff" opacity="0.5"/><circle cx="1036" cy="205" r="2" fill="#fff" opacity="0.5"/><circle cx="842" cy="609" r="2" fill="#fff" opacity="0.5"/><circle cx="590" cy="890" r="3" fill="#fff" opacity="0.8"/><circle cx="799" cy="512" r="2" fill="#fff" opacity="0.3"/><circle cx="380" cy="349" r="2" fill="#fff" opacity="0.8"/><circle cx="497" cy="64" r="3" fill="#fff" opacity="0.8"/><circle cx="393" cy="578" r="3" fill="#fff" opacity="0.3"/><circle cx="318" cy="898" r="4" fill="#fff" opacity="0.5"/><circle cx="672" cy="297" r="4" fill="#fff" opacity="0.8"/><circle cx="130" cy="975" r="4" fill="#fff" opacity="0.8"/>
+  <circle cx="900" cy="1100" r="260" fill="url(#hg)"/>
+  <path d="M900 980 a120 120 0 1 0 90 210 a96 96 0 1 1 -90 -210z" fill="#ffd43b" opacity=".9"/>
+  <ellipse cx="540" cy="1430" rx="560" ry="300" fill="#000" opacity=".18"/>
+  <g transform="translate(150 1300) rotate(-20)"><rect x="-110" y="-44" width="220" height="88" rx="44" fill="#ffd43b"/><path d="M-66 -44 H0 V44 H-66 A44 44 0 0 1 -66 -44Z" fill="#f59f00"/><rect x="-80" y="-30" width="120" height="14" rx="7" fill="#fff" opacity=".35"/></g><g transform="translate(420 1250) rotate(15)"><rect x="-110" y="-44" width="220" height="88" rx="44" fill="#ffa8a8"/><path d="M-66 -44 H0 V44 H-66 A44 44 0 0 1 -66 -44Z" fill="#e03131"/><rect x="-80" y="-30" width="120" height="14" rx="7" fill="#fff" opacity=".35"/></g><g transform="translate(700 1320) rotate(-35)"><rect x="-110" y="-44" width="220" height="88" rx="44" fill="#ffe066"/><path d="M-66 -44 H0 V44 H-66 A44 44 0 0 1 -66 -44Z" fill="#fab005"/><rect x="-80" y="-30" width="120" height="14" rx="7" fill="#fff" opacity=".35"/></g><g transform="translate(260 1520) rotate(30)"><rect x="-110" y="-44" width="220" height="88" rx="44" fill="#d0bfff"/><path d="M-66 -44 H0 V44 H-66 A44 44 0 0 1 -66 -44Z" fill="#7048e8"/><rect x="-80" y="-30" width="120" height="14" rx="7" fill="#fff" opacity=".35"/></g><g transform="translate(560 1500) rotate(-10)"><rect x="-110" y="-44" width="220" height="88" rx="44" fill="#a5d8ff"/><path d="M-66 -44 H0 V44 H-66 A44 44 0 0 1 -66 -44Z" fill="#1c7ed6"/><rect x="-80" y="-30" width="120" height="14" rx="7" fill="#fff" opacity=".35"/></g><g transform="translate(860 1560) rotate(20)"><rect x="-110" y="-44" width="220" height="88" rx="44" fill="#b2f2bb"/><path d="M-66 -44 H0 V44 H-66 A44 44 0 0 1 -66 -44Z" fill="#2b8a3e"/><rect x="-80" y="-30" width="120" height="14" rx="7" fill="#fff" opacity=".35"/></g>
+  <rect y="1790" width="1080" height="130" fill="#000" fill-opacity=".3"/>
+</svg></template>
+<div class="v hb" data-out="bg_clip.png"></div>
+<div class="v hb" data-out="cover1.png">
+  <div class="abs" style="left:90px;right:90px;top:200px;color:#fff">
+      <div style="font:700 52px 'Noto Sans KR';color:#aab4dd">밤낮 바뀌는 직장인</div>
+      <div ><div class="bh" style="font-size:156px;line-height:1.1;margin-top:16px">교대근무</div>
+      <div class="bh" style="font-size:156px;line-height:1.1;color:#ffd43b">10년차</div></div>
+      <div  class="bh" style="font-size:118px;line-height:1.2;margin-top:30px;transform-origin:0 50%">영양제 <span style="color:#ffd43b">6가지</span></div>
+    </div>
+</div>
+<div class="v hb" data-out="cover2.png">
+  <div class="abs" style="left:90px;right:90px;top:220px;color:#fff">
+    <div style="font:700 60px 'Noto Sans KR';color:#aab4dd">교대근무자가 매일 먹는</div>
+    <div class="bh" style="font-size:330px;line-height:1;color:#ffd43b;margin-top:20px">6알</div>
+    <div class="bh" style="font-size:104px;line-height:1.2;margin-top:10px">오메가3부터<br>실리마린까지</div>
+  </div>
+</div>
+<div class="v hb" data-out="cover3.png">
+  <div class="abs" style="left:90px;right:90px;top:240px;color:#fff">
+    <div style="font:700 60px 'Noto Sans KR';color:#ffd43b">교대근무 영양제</div>
+    <div class="bh" style="font-size:136px;line-height:1.18;margin-top:20px">체감은 없어도<br>안 먹으면<br><span style="color:#ffa8a8">찝찝해요</span></div>
+    <div style="display:inline-block;margin-top:40px;background:#7048e8;font:900 56px 'Noto Sans KR';padding:12px 30px;border-radius:16px">아프기 전에 미리</div>
+  </div>
+</div>
+<div class="v" id="stage">
+  <div id="bar"></div>
+  <div class="layer hb" id="hook">
+    <div class="abs" style="left:90px;right:90px;top:200px;color:#fff">
+      <div style="font:700 52px 'Noto Sans KR';color:#aab4dd">밤낮 바뀌는 직장인</div>
+      <div id="h1"><div class="bh" style="font-size:156px;line-height:1.1;margin-top:16px">교대근무</div>
+      <div class="bh" style="font-size:156px;line-height:1.1;color:#ffd43b">10년차</div></div>
+      <div id="h2" class="bh" style="font-size:118px;line-height:1.2;margin-top:30px;transform-origin:0 50%">영양제 <span style="color:#ffd43b">6가지</span></div>
+    </div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="layer" id="figs">
+    <div class="cap bh" id="cap"></div>
+    <div class="figbox"><img id="fig"><div class="ring" id="ring"></div></div>
+  </div>
+  <div class="layer" id="ask" style="background:#0e1330">
+    <div class="bh abs" style="left:0;right:0;top:700px;text-align:center;color:#fff;font-size:140px;line-height:1.25">
+      그런데<br><span style="color:#ffa8a8">효과 체감</span>은<span id="q" style="display:inline-block;color:#ffc53d">?</span></div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="layer" id="outro" style="background:#0a0f24">
+    <div class="abs" style="left:90px;right:90px;top:330px;color:#fff">
+      <div style="font:700 56px 'Noto Sans KR';color:#aab4dd">사람마다 다르니까</div>
+      <div class="bh" id="o1" style="font-size:118px;line-height:1.22;margin-top:24px">내 몸에 맞게<br><span style="color:#ffd43b">골라 드세요</span></div>
+      <div id="o2" style="margin-top:56px;display:inline-block;background:#ffc53d;color:#111;font:900 56px 'Noto Sans KR';padding:18px 36px;border-radius:18px">👉 제품 후기는 네이버 블로그</div>
+      <div style="margin-top:50px;color:#8a93a8;font:500 32px/1.5 'Noto Sans KR'">약 전문가가 아닌 개인 경험입니다<br>의학적 조언이 아니에요</div>
+    </div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="sub"><span id="sub"></span></div>
+</div>
+<script>
+const T = 41;
+const HK = 3.5;
+const ASK = [27.5, 29.3];
+const OUT = 36;
+const K = 900 / 1080;
+const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez = x=>{ x=cl(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; };
+const fin = (t,a,d=.3)=>ez((t-a)/d);
+const win = (t,a,b,d=.3)=>Math.min(fin(t,a,d), 1-fin(t,b-d,d));
+
+const FIGS = [
+  { a:3.5, b:10, src:'fig1_basic.png',
+    caps:[[3.5,'기본은<br><span class="y">이 두 개</span>']],
+    kf:[[3.5,1,540,540],[4.2,1,540,540],[5,1.1,540,600],[10,1.12,540,600]],
+    rings:[[4.8,6.8,70,310,440,580],[6.8,10,570,310,440,580]],
+    subs:[[3.5,6.8,'기본은 <b>오메가3</b><br>체감은 없지만 안 먹으면 찝찝해요'],[6.8,10,'<b>종합비타민</b>은<br>가성비 좋은 걸로 하루 한 알']] },
+  { a:10, b:15.5, src:'fig2_vitd.png',
+    caps:[[10,'햇빛 대신<br><span class="y">비타민D</span>']],
+    kf:[[10,1,540,540],[10.7,1,540,540],[11.5,1.1,540,600],[15.5,1.12,540,600]],
+    rings:[[11.3,13,60,290,960,380],[13,15.5,70,700,940,220]],
+    subs:[[10,13,'밤에 일하고 낮에 자니<br><b>햇빛 볼 일이 없어요</b>'],[13,15.5,'그래서 <b>비타민D와 칼슘</b>은 필수']] },
+  { a:15.5, b:21, src:'fig3_mag.png',
+    caps:[[15.5,'눈이 떨리면<br><span class="k">마그네슘</span>']],
+    kf:[[15.5,1,540,540],[16.2,1,540,540],[17,1.1,540,600],[21,1.12,540,600]],
+    rings:[[16.8,18.6,150,340,800,260],[18.6,21,150,790,820,100]],
+    subs:[[15.5,18.6,'피로가 쌓여 <b>눈이 떨릴 때</b><br>챙기는 마그네슘'],[18.6,21,'<b>함량 낮은 제품</b>도 있으니<br>꼭 확인하세요']] },
+  { a:21, b:27.5, src:'fig4_gym.png',
+    caps:[[21,'운동한다면<br><span class="g">두 개 더</span>']],
+    kf:[[21,1,540,540],[21.7,1,540,540],[22.5,1.1,540,600],[27.5,1.12,540,600]],
+    rings:[[22.3,24.4,70,310,440,580],[24.4,27.5,570,310,440,580]],
+    subs:[[21,24.4,'운동 전에는<br><b>L-아르기닌</b> 두 알'],[24.4,27.5,'단백질을 많이 먹어서<br>간 피로 예방으로 <b>실리마린</b>']] },
+  { a:29.3, b:36, src:'fig5_all.png',
+    caps:[[29.3,'솔직히<br><span class="y">잘 몰라요</span>']],
+    kf:[[29.3,1,540,540],[30,1,540,540],[30.8,1.08,540,600],[36,1.1,540,600]],
+    rings:[[30.6,33,70,300,940,520],[33,36,70,860,940,100]],
+    subs:[[29.3,33,'솔직히 <b>체감은 잘 몰라요</b><br>아프기 전에 미리 챙기는 거죠'],[33,36,'쿠팡·아이허브 비교하고<br><b>할인 때 몰아서</b> 사요']] },
+];
+FIGS.forEach(f=>{ const i=new Image(); i.src=f.src; });
+
+function camAt(kf,t){
+  let i=0; while(i<kf.length-1 && t>kf[i+1][0]) i++;
+  const A=kf[i], B=kf[Math.min(i+1,kf.length-1)];
+  const p = B[0]>A[0] ? ez((t-A[0])/(B[0]-A[0])) : 0;
+  return [1,2,3].map(j=>A[j]+(B[j]-A[j])*p);
+}
+function place(s,cx,cy){
+  const k=K*s, size=1080*k;
+  return {k, tx:cl(450-cx*k,900-size,0), ty:cl(450-cy*k,900-size,0)};
+}
+const $=id=>document.getElementById(id);
+
+window.renderAt = function(t){
+  $('bar').style.width = (cl(t/T)*1080)+'px';
+  let sub='';
+
+  // 훅 0~3
+  $('hook').style.opacity = 1-fin(t,HK-.25,.25);
+  $('h1').style.opacity = fin(t,.3,.25);
+  const s2 = cl((t-1.9)/.35);
+  $('h2').style.opacity = s2>0?1:0;
+  $('h2').style.transform = `scale(${s2>0 ? 1+0.25*(1-ez(s2)) : 1})`;
+  if (t<HK) sub = t<1.9 ? '교대근무 10년차 직장인이' : '<b>아프기 전에</b> 챙기는 영양제 6가지';
+
+  // 그림 장면 (이어지는 장면끼리는 레이어를 유지하고 그림만 새로 올린다)
+  const f = FIGS.find(f=>t>=f.a && t<f.b) || FIGS.find(f=>t>=f.a-.3 && t<f.b+.3);
+  if (f){
+    const adjIn = FIGS.some(g=>g.b===f.a), adjOut = FIGS.some(g=>g.a===f.b);
+    $('figs').style.opacity = Math.min(adjIn?1:fin(t,f.a), adjOut?1:1-fin(t,f.b-.3));
+    if ($('fig').getAttribute('src')!==f.src) $('fig').setAttribute('src',f.src);
+    const c = [...f.caps].reverse().find(c=>t>=c[0]) || f.caps[0];
+    if ($('cap').innerHTML!==c[1]) $('cap').innerHTML=c[1];
+    const cp = fin(t,c[0],.35);
+    $('cap').style.opacity = cp; $('cap').style.transform = `translateY(${(1-cp)*40}px)`;
+    const fp = fin(t,f.a,.45);
+    $('fig').style.opacity = fp;
+    const [s,cx,cy] = camAt(f.kf,t);
+    const {k,tx,ty} = place(s,cx,cy);
+    $('fig').style.transform = `translate(${tx}px,${ty+(1-fp)*120}px) scale(${k})`;
+    const r = f.rings.find(r=>t>=r[0]-.25 && t<r[1]);
+    const R = $('ring');
+    R.style.opacity = r ? win(t,r[0],r[1],.25)*(0.75+0.25*Math.abs(Math.cos((t-r[0])*3))) : 0;
+    if (r){ R.style.width=r[4]+'px'; R.style.height=r[5]+'px';
+      R.style.transform = `translate(${tx+r[2]*k}px,${ty+r[3]*k+(1-fp)*120}px) scale(${k})`; }
+    const sb = f.subs.find(x=>t>=x[0]&&t<x[1]); if (sb) sub=sb[2];
+  } else $('figs').style.opacity = 0;
+
+  // 반전 질문
+  $('ask').style.opacity = win(t,ASK[0],ASK[1],.2);
+  const qp = cl((t-ASK[0]-.3)/.4);
+  $('q').style.transform = `scale(${1+0.7*Math.sin(qp*Math.PI)}) rotate(${12*Math.sin(qp*Math.PI*3)}deg)`;
+  if (t>=ASK[0] && t<ASK[1]) sub = '';
+
+  // 마무리
+  $('outro').style.opacity = fin(t,OUT,.35);
+  $('o1').style.opacity = fin(t,OUT+.2,.4);
+  const o2 = fin(t,OUT+1.2,.35);
+  $('o2').style.opacity = o2; $('o2').style.transform = `translateY(${(1-o2)*40}px) scale(${1+0.04*Math.sin(Math.max(0,t-OUT-1.6)*4)})`;
+  if (t>=OUT) sub = '';
+
+  $('sub').parentNode.style.top = t<HK ? '1010px' : '1470px';
+  $('sub').innerHTML = sub; $('sub').style.display = sub?'inline-block':'none';
+};
+</script>
+<script>document.querySelectorAll('.hb').forEach(el=>el.insertAdjacentHTML('afterbegin',document.getElementById('hsvg').innerHTML));renderAt(0);</script>
+<script src="../../tools/watermark.js"></script>
+<script>document.querySelectorAll('[data-out="bg_clip.png"] .wm').forEach(e=>e.remove());</script>
+</body></html>
