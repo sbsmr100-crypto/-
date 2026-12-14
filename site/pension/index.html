@@ -31,7 +31,6 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 12px;font-weight:7
 .calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px}
 @media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);color:var(--ink);border-radius:16px;padding:22px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--sky)}button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 label{display:block;font-size:14px;color:var(--sub);margin-top:12px}
@@ -84,7 +83,9 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px}
 <p class="lead">내 숫자를 넣어 보세요. 지금 DB를 유지할 때와 지금 DC로 옮길 때, 퇴직 시점 퇴직금이 얼마나 차이 나는지 바로 계산합니다.</p>
 <div class="calc">
 <form class="card" id="f" autocomplete="off">
-<div class="presets" id="presets"></div>
+<label for="a" style="margin-top:0">현재 적립된 퇴직금(예상퇴직금)</label>
+<div class="row"><input type="number" id="a" min="0" step="10" placeholder="비우면 자동 계산"><span class="unit">만원</span></div>
+<p class="note" id="aHint" style="margin-top:6px"></p>
 <label for="w">현재 월평균임금(세전)</label>
 <div class="row"><input type="number" id="w" min="0" step="10"><span class="unit">만원</span></div>
 <div class="two">
@@ -105,7 +106,7 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px}
 <div><div class="legend"><span><i style="background:var(--db)"></i>DB 유지</span><span><i style="background:var(--or)"></i>DC 전환</span></div>
 <svg id="chart" role="img" aria-label="연도별 예상 퇴직금"></svg></div>
 <p class="note" id="be"></p>
-<p class="note">단순 추정입니다. DB는 퇴직 전 3개월 평균임금 × 총 근속연수, DC는 지금까지의 DB 적립분을 옮긴 뒤 매년 연간임금의 1/12을 납입하고 같은 수익률로 굴린다고 가정했습니다. 세금·수수료·상여금 반영 방식은 빠져 있습니다.</p>
+<p class="note">단순 추정입니다. 출발점은 입력한 현재 퇴직금입니다. DB는 그 금액을 근속연수로 나눈 1년치 금액이 임금상승률만큼 오른다고 보고 × 총 근속연수로, DC는 현재 퇴직금을 옮긴 뒤 매년 연간임금의 1/12을 납입하고 같은 수익률로 굴린다고 가정했습니다. 세금·수수료·상여금 반영 방식은 빠져 있습니다.</p>
 </div>
 </div>
 </div></header>
@@ -176,27 +177,22 @@ $('qa').innerHTML=[
 ['상여금도 평균임금에 들어가나요?','정기상여 등은 평균임금에 포함될 수 있어 DB 퇴직금에 영향을 줍니다. 회사 산정 기준을 확인하세요. 계산기에서는 월평균임금에 반영해 넣으면 됩니다.']
 ].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
-const presets=[
-['사회초년생',{w:300,p:2,n:28,g:4,r:5,pk:0,pc:0}],
-['40대 과장',{w:550,p:15,n:15,g:3,r:4,pk:0,pc:0}],
-['임금피크 앞둔 50대',{w:750,p:25,n:5,g:1,r:3.5,pk:4,pc:20}]
-];
-$('presets').innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
-const ids=['w','p','n','g','r','pk','pc'];
-const set=v=>ids.forEach(k=>$(k).value=v[k]);
+const ids=['a','w','p','n','g','r','pk','pc'];
+const set=v=>ids.forEach(k=>$(k).value=v[k]??'');
 let saved=null;try{saved=JSON.parse(localStorage.getItem('pension-calc'))}catch(e){}
-set(saved||presets[1][1]);
+set(saved||{a:'',w:550,p:5,n:25,g:3,r:4,pk:0,pc:0});
 
 const won=m=>{const v=Math.round(m);return v>=10000?(v/10000).toFixed(2).replace(/\.?0+$/,'')+'억원':v.toLocaleString('ko-KR')+'만원'};
 const num=k=>{const v=parseFloat($(k).value);return isFinite(v)?v:0};
 
 function sim(i,r){
  const n=Math.max(1,Math.round(i.n)),g=i.g/100,pk=Math.min(i.pk,n),cut=i.pc/100;
- let bal=i.w*i.p;const db=[i.w*i.p],dc=[bal];
+ const auto=i.w*i.p,a0=i.a>0?i.a:auto,base=i.p>0?a0/i.p:i.w;
+ let bal=a0;const db=[a0],dc=[a0];
  for(let k=1;k<=n;k++){
   let wk=i.w*(1+g)**k; if(k>n-pk) wk*=1-cut;
   bal=bal*(1+r)+wk;
-  db.push(wk*(i.p+k)); dc.push(bal);
+  db.push(base*wk/i.w*(i.p+k)); dc.push(bal);
  }
  return {db,dc};
 }
@@ -209,8 +205,9 @@ function breakeven(i){
 
 let cur=null;
 function calc(){
- const i={};ids.forEach(k=>i[k]=num(k));
- try{localStorage.setItem('pension-calc',JSON.stringify(i))}catch(e){}
+ const i={};ids.forEach(k=>i[k]=num(k));if(i.w<=0)i.w=1;
+ $('aHint').textContent=`퇴직연금 앱의 적립금이나 회사가 알려준 예상퇴직금을 넣으세요. 비우면 월평균임금 × 근속연수 = ${won(i.w*i.p)}로 계산합니다.`;
+ try{const o={};ids.forEach(k=>o[k]=$(k).value);localStorage.setItem('pension-calc',JSON.stringify(o))}catch(e){}
  const s=sim(i,i.r/100);cur=s;
  const a=s.db.at(-1),b=s.dc.at(-1),d=b-a;
  $('vDB').textContent=won(a);$('vDC').textContent=won(b);
@@ -225,7 +222,7 @@ function calc(){
 function draw(){
  if(!cur) return;
  const svg=$('chart'),W=svg.clientWidth||600,H=260,L=58,R=12,T=12,B=28;
- const n=cur.db.length-1,raw=Math.max(...cur.db,...cur.dc)||1,u=10**Math.floor(Math.log10(raw/4)),st=[1,2,2.5,5,10].map(m=>m*u).find(m=>m*4>=raw),max=st*4;
+ const n=cur.db.length-1,raw=Math.max(...cur.db,...cur.dc)||1,u=10**Math.floor(Math.log10(raw/4)),st=[1,1.25,1.5,2,2.5,3,4,5,10].map(m=>m*u).find(m=>m*4>=raw),max=st*4;
  const x=k=>L+(W-L-R)*k/n,y=v=>T+(H-T-B)*(1-v/max);
  const path=a=>a.map((v,k)=>(k?'L':'M')+x(k).toFixed(1)+','+y(v).toFixed(1)).join('');
  let g='';
@@ -237,7 +234,6 @@ function draw(){
 }
 $('f').addEventListener('input',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set(presets[b.dataset.i][1]);calc()}});
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
 calc();
 }
