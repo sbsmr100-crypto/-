@@ -86,9 +86,9 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px}
 <label for="a" style="margin-top:0">현재 적립된 퇴직금(예상퇴직금)</label>
 <div class="row"><input type="number" id="a" min="0" step="10" placeholder="비우면 자동 계산"><span class="unit">만원</span></div>
 <p class="note" id="aHint" style="margin-top:6px"></p>
-<label for="w">현재 월평균임금(세전)</label>
-<div class="row"><input type="number" id="w" min="0" step="10"><span class="unit">만원</span></div>
 <div class="two">
+<div><label for="w">현재 월평균임금(세전)</label><div class="row"><input type="number" id="w" min="0" step="10"><span class="unit">만원</span></div></div>
+<div><label for="cr">DC 납입률(연봉 대비)</label><div class="row"><input type="number" id="cr" min="0" step="0.1"><span class="unit">%</span></div></div>
 <div><label for="p">지금까지 근속</label><div class="row"><input type="number" id="p" min="0" max="45"><span class="unit">년</span></div></div>
 <div><label for="n">남은 근속</label><div class="row"><input type="number" id="n" min="1" max="45"><span class="unit">년</span></div></div>
 <div><label for="g">연 임금상승률</label><div class="row"><input type="number" id="g" step="0.1"><span class="unit">%</span></div></div>
@@ -105,8 +105,9 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px}
 </div>
 <div><div class="legend"><span><i style="background:var(--db)"></i>DB 유지</span><span><i style="background:var(--or)"></i>DC 전환</span></div>
 <svg id="chart" role="img" aria-label="연도별 예상 퇴직금"></svg></div>
+<p class="note" id="mo"></p>
 <p class="note" id="be"></p>
-<p class="note">단순 추정입니다. 출발점은 입력한 현재 퇴직금입니다. DB는 그 금액을 근속연수로 나눈 1년치 금액이 임금상승률만큼 오른다고 보고 × 총 근속연수로, DC는 현재 퇴직금을 옮긴 뒤 매년 연간임금의 1/12을 납입하고 같은 수익률로 굴린다고 가정했습니다. 세금·수수료·상여금 반영 방식은 빠져 있습니다.</p>
+<p class="note">단순 추정입니다. 출발점은 입력한 현재 퇴직금입니다. DB는 그 금액을 근속연수로 나눈 1년치 금액이 임금상승률만큼 오른다고 보고 × 총 근속연수로, DC는 현재 퇴직금을 옮긴 뒤 매년 그해 연봉(임금상승률 반영)의 입력한 납입률만큼 납입하고 같은 수익률로 굴린다고 가정했습니다. 세금·수수료·상여금 반영 방식은 빠져 있습니다.</p>
 </div>
 </div>
 </div></header>
@@ -177,10 +178,11 @@ $('qa').innerHTML=[
 ['상여금도 평균임금에 들어가나요?','정기상여 등은 평균임금에 포함될 수 있어 DB 퇴직금에 영향을 줍니다. 회사 산정 기준을 확인하세요. 계산기에서는 월평균임금에 반영해 넣으면 됩니다.']
 ].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
-const ids=['a','w','p','n','g','r','pk','pc'];
-const set=v=>ids.forEach(k=>$(k).value=v[k]??'');
+const ids=['a','w','cr','p','n','g','r','pk','pc'];
+const def={a:'',w:550,cr:8,p:5,n:25,g:3,r:4,pk:0,pc:0};
+const set=v=>ids.forEach(k=>$(k).value=v[k]??def[k]);
 let saved=null;try{saved=JSON.parse(localStorage.getItem('pension-calc'))}catch(e){}
-set(saved||{a:'',w:550,p:5,n:25,g:3,r:4,pk:0,pc:0});
+set(saved||def);
 
 const won=m=>{const v=Math.round(m);return v>=10000?(v/10000).toFixed(2).replace(/\.?0+$/,'')+'억원':v.toLocaleString('ko-KR')+'만원'};
 const num=k=>{const v=parseFloat($(k).value);return isFinite(v)?v:0};
@@ -188,13 +190,14 @@ const num=k=>{const v=parseFloat($(k).value);return isFinite(v)?v:0};
 function sim(i,r){
  const n=Math.max(1,Math.round(i.n)),g=i.g/100,pk=Math.min(i.pk,n),cut=i.pc/100;
  const auto=i.w*i.p,a0=i.a>0?i.a:auto,base=i.p>0?a0/i.p:i.w;
- let bal=a0;const db=[a0],dc=[a0];
+ let bal=a0;const db=[a0],dc=[a0],mo=[];
  for(let k=1;k<=n;k++){
-  let wk=i.w*(1+g)**k; if(k>n-pk) wk*=1-cut;
-  bal=bal*(1+r)+wk;
+  let wk=i.w*(1+g)**(k-1); if(k>n-pk) wk*=1-cut;
+  const m=wk*i.cr/100; mo.push(m);
+  bal=bal*(1+r)+m*12;
   db.push(base*wk/i.w*(i.p+k)); dc.push(bal);
  }
- return {db,dc};
+ return {db,dc,mo};
 }
 function breakeven(i){
  const t=sim(i,0).db.at(-1);let lo=-0.1,hi=0.3;
@@ -210,6 +213,8 @@ function calc(){
  try{const o={};ids.forEach(k=>o[k]=$(k).value);localStorage.setItem('pension-calc',JSON.stringify(o))}catch(e){}
  const s=sim(i,i.r/100);cur=s;
  const a=s.db.at(-1),b=s.dc.at(-1),d=b-a;
+ const f=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:1});
+ $('mo').textContent=`DC 납입: 연봉의 ${f(i.cr)}%를 매달 나눠 넣고, 월급이 연 ${f(i.g)}%씩 오르면 납입액도 같이 오릅니다. 1년차 월 ${f(s.mo[0])}만원(연 ${f(s.mo[0]*12)}만원) → ${s.mo.length}년차 월 ${f(s.mo.at(-1))}만원(연 ${f(s.mo.at(-1)*12)}만원).`;
  $('vDB').textContent=won(a);$('vDC').textContent=won(b);
  $('cDB').classList.toggle('win',a>=b);$('cDC').classList.toggle('win',b>a);
  $('verdict').innerHTML=Math.abs(d)<1?'두 방식의 결과가 거의 같습니다.':
