@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴직연금 DB vs DC 비교</title>
+<meta name="claude:search" content="퇴직연금 확정급여형(DB)과 확정기여형(DC)을 비교하는 한국어 사이트입니다. 월급·근속연수·임금상승률·운용수익률·임금피크를 넣으면 은퇴 시점 예상 퇴직금을 두 방식으로 계산해 그래프로 보여주고, 손익분기 수익률을 알려줍니다. 하늘색 띠 위의 계산기, 비교표, 유형별 추천, 전환 주의사항과 자주 묻는 질문으로 구성됩니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sub:light-dark(#4a5d75,#9fb4cc);
+--sky:light-dark(#4fb3e8,#13375a);--skyInk:light-dark(#0c2338,#e8f1fa);--panel:light-dark(#ffffff,#102236);
+--line:light-dark(#d9e6f1,#1f3a57);--soft:light-dark(#eef7fd,#0f2032);--or:#ff7a1a;--db:light-dark(#10223a,#8fd0f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.num,h1,h2,.big{font-family:Outfit,Pretendard,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:56px;white-space:nowrap}
+nav b{font-weight:700;margin-inline-end:auto}
+nav .scroll{display:flex;gap:16px}
+nav a{color:var(--sub);text-decoration:none;font-size:15px}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}nav .wrap{flex-wrap:wrap;height:auto;padding-block:10px}}
+header{background:var(--sky);color:var(--skyInk);padding:40px 0 48px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 12px;font-weight:700}
+.lead{font-size:17px;max-width:62ch;margin:0 0 28px}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);color:var(--ink);border-radius:16px;padding:22px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--sky)}button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--sub);margin-top:12px}
+.row{display:flex;gap:8px;align-items:center}
+input[type=number]{font:inherit;font-size:16px;width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.unit{font-size:14px;color:var(--sub);flex:none;width:3.2em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.res{display:flex;flex-direction:column;gap:18px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.vs div{border-radius:12px;padding:14px 16px;background:var(--soft)}
+.vs .win{outline:2px solid var(--or)}
+.vs small{display:block;color:var(--sub);font-size:14px}
+.big{font-size:clamp(26px,4vw,38px);font-weight:700;line-height:1.15}
+.verdict{font-size:18px;font-weight:600;margin:0}
+.verdict em{font-style:normal;color:var(--or)}
+.note{font-size:13px;color:var(--sub);margin:0}
+svg{display:block;width:100%;height:260px}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--sub)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-inline-end:6px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 8px}
+.sub{color:var(--sub);margin:0 0 24px;max-width:70ch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:14px;color:var(--sub);font-weight:600}
+tbody th{font-weight:600;width:18%}
+td.db{border-inline-start:3px solid var(--db)}td.dc{border-inline-start:3px solid var(--or)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pick{border-radius:16px;padding:22px;background:var(--soft)}
+.pick h3{margin:0 0 10px;font-size:20px}
+.pick ul{margin:0;padding-inline-start:1.2em}.pick li{margin:6px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.steps div{border-top:3px solid var(--sky);padding-top:12px}
+.steps b{display:block;margin-bottom:4px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{margin:10px 0 0;color:var(--sub)}
+footer{padding:32px 0 48px;color:var(--sub);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack th,.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start;width:auto}.stack tbody th{padding-inline-start:0;font-size:16px}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--sub);font-size:13px}td.db,td.dc{border:0}}
+@media(prefers-reduced-motion:no-preference){.vs div{transition:outline-color .2s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><b>퇴직연금 DB·DC 비교</b><div class="scroll"><a href="#calc">계산기</a><a href="#table">한눈 비교</a><a href="#who">누구에게 유리</a><a href="#switch">전환 체크</a><a href="#faq">FAQ</a></div></div></nav>
+
+<header id="calc"><div class="wrap">
+<h1>임금상승률이 운용수익률보다 높으면 DB, 낮으면 DC</h1>
+<p class="lead">내 숫자를 넣어 보세요. 지금 DB를 유지할 때와 지금 DC로 옮길 때, 퇴직 시점 퇴직금이 얼마나 차이 나는지 바로 계산합니다.</p>
+<div class="calc">
+<form class="card" id="f" autocomplete="off">
+<div class="presets" id="presets"></div>
+<label for="w">현재 월평균임금(세전)</label>
+<div class="row"><input type="number" id="w" min="0" step="10"><span class="unit">만원</span></div>
+<div class="two">
+<div><label for="p">지금까지 근속</label><div class="row"><input type="number" id="p" min="0" max="45"><span class="unit">년</span></div></div>
+<div><label for="n">남은 근속</label><div class="row"><input type="number" id="n" min="1" max="45"><span class="unit">년</span></div></div>
+<div><label for="g">연 임금상승률</label><div class="row"><input type="number" id="g" step="0.1"><span class="unit">%</span></div></div>
+<div><label for="r">DC 운용수익률</label><div class="row"><input type="number" id="r" step="0.1"><span class="unit">%</span></div></div>
+<div><label for="pk">임금피크 기간</label><div class="row"><input type="number" id="pk" min="0" max="10"><span class="unit">년</span></div></div>
+<div><label for="pc">피크 감액률</label><div class="row"><input type="number" id="pc" min="0" max="90"><span class="unit">%</span></div></div>
+</div>
+</form>
+<div class="card res" aria-live="polite">
+<p class="verdict" id="verdict"></p>
+<div class="vs">
+<div id="cDB"><small>DB 유지</small><span class="big num" id="vDB"></span></div>
+<div id="cDC"><small>지금 DC로 전환</small><span class="big num" id="vDC"></span></div>
+</div>
+<div><div class="legend"><span><i style="background:var(--db)"></i>DB 유지</span><span><i style="background:var(--or)"></i>DC 전환</span></div>
+<svg id="chart" role="img" aria-label="연도별 예상 퇴직금"></svg></div>
+<p class="note" id="be"></p>
+<p class="note">단순 추정입니다. DB는 퇴직 전 3개월 평균임금 × 총 근속연수, DC는 지금까지의 DB 적립분을 옮긴 뒤 매년 연간임금의 1/12을 납입하고 같은 수익률로 굴린다고 가정했습니다. 세금·수수료·상여금 반영 방식은 빠져 있습니다.</p>
+</div>
+</div>
+</div></header>
+
+<section id="table"><div class="wrap">
+<h2>DB는 회사가 굴리고, DC는 내가 굴립니다</h2>
+<p class="sub">받는 돈이 정해진 쪽(DB)과 넣는 돈이 정해진 쪽(DC). 나머지 차이는 대부분 여기서 나옵니다.</p>
+<table class="stack">
+<thead><tr><th>항목</th><th>DB · 확정급여형</th><th>DC · 확정기여형</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</div></section>
+
+<section id="who"><div class="wrap">
+<h2>이런 분은 이쪽이 맞습니다</h2>
+<p class="sub">정답은 한 가지 숫자로 갈립니다: 앞으로 내 월급이 오르는 속도 대 내가 낼 수 있는 운용수익률.</p>
+<div class="cols">
+<div class="pick"><h3>DB가 유리한 경우</h3><ul id="whoDB"></ul></div>
+<div class="pick" style="outline:2px solid var(--or)"><h3>DC가 유리한 경우</h3><ul id="whoDC"></ul></div>
+</div>
+</div></section>
+
+<section id="switch"><div class="wrap">
+<h2>DB에서 DC로 옮기기 전 네 가지 확인</h2>
+<p class="sub">DB→DC 전환은 가능하지만, 반대로 DC→DB로 돌아가는 길은 대부분 회사 규약상 막혀 있습니다. 한 번 옮기면 되돌리기 어렵다는 전제로 보세요.</p>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>자주 묻는 질문</h2>
+<div id="qa"></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>2026년 12월 기준 「근로자퇴직급여 보장법」의 일반 제도 설명입니다. 회사별 퇴직연금 규약과 세법 개정에 따라 달라질 수 있으니, 실제 결정 전 회사 담당 부서와 퇴직연금 사업자에 확인하세요. 투자 권유가 아닙니다.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rows=[
+['계산 방식','퇴직 직전 3개월 평균임금 × 근속연수. 받을 돈이 정해져 있음','매년 연간 임금총액의 1/12 이상을 회사가 납입 + 운용 손익'],
+['운용 주체','회사. 손실이 나도 근로자 퇴직금은 그대로','근로자 본인. 상품 선택과 손익이 모두 내 몫'],
+['유리한 상황','임금이 꾸준히·크게 오를 때, 장기근속','임금상승이 더디거나 깎일 때(임금피크), 운용에 자신 있을 때'],
+['중도인출','불가 (담보대출만 일부 가능)','법정 사유 시 가능: 무주택자 주택구입·전세보증금, 6개월 이상 요양, 파산·회생 등'],
+['추가 납입','불가','가능. IRP·연금저축과 합산 연 900만원까지 세액공제'],
+['위험자산 한도','해당 없음','적립금의 70%까지 (TDF 등 적격상품은 100%)'],
+['디폴트옵션','해당 없음','상품 미선택 시 미리 정한 상품으로 자동 운용(사전지정운용제도)'],
+['전환','DC로 전환 가능','DB로 되돌아가기는 대부분 불가']
+];
+$('tb').innerHTML=rows.map(r=>`<tr><th>${r[0]}</th><td class="db">${r[1]}</td><td class="dc">${r[2]}</td></tr>`).join('');
+
+$('whoDB').innerHTML=['호봉제·승진으로 임금상승률이 높은 회사','운용을 신경 쓸 시간이나 관심이 없음','장기근속 예정이고 임금피크제가 없음','원금 손실을 견디기 어려운 성향'].map(x=>`<li>${x}</li>`).join('');
+$('whoDC').innerHTML=['임금피크제 시작이 가까움 (시작 직전 전환이 일반적)','연봉 동결·하락 가능성, 이직이 잦은 편','장기 연 4~5% 이상 운용을 꾸준히 할 수 있음','추가 납입으로 세액공제까지 챙기고 싶음','주택구입 등 중도인출이 필요할 수 있음'].map(x=>`<li>${x}</li>`).join('');
+
+$('steps').innerHTML=[
+['전환 시점','임금이 정점일 때 옮겨야 DB 적립분이 최대가 됩니다. 임금피크 시작 직전이 보통 기준점.'],
+['회사 규약','DB·DC 동시 운영(혼합형) 여부, 전환 가능 시기와 절차를 인사팀에 확인.'],
+['운용 계획','옮긴 뒤 바로 상품을 고르지 않으면 원리금보장·디폴트옵션으로 굴러갑니다. 목표 수익률부터 정하기.'],
+['손익분기 수익률','위 계산기의 손익분기 수치보다 꾸준히 더 벌 자신이 없다면 DB 유지가 안전합니다.']
+].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
+
+$('qa').innerHTML=[
+['우리 회사가 DB인지 DC인지 어떻게 아나요?','가입한 퇴직연금 사업자(은행·증권·보험사) 앱이나 홈페이지에서 계좌 유형을 볼 수 있습니다. 회사 인사·총무팀에 물어봐도 됩니다.'],
+['DB와 DC를 섞을 수 있나요?','회사 규약이 혼합형을 허용하면 일부는 DB, 일부는 DC로 운영할 수 있습니다.'],
+['퇴직하면 돈은 어디로 가나요?','55세 이전 퇴직 시 원칙적으로 IRP 계좌로 이전됩니다. 55세 이후 연금으로 나눠 받으면 일시금보다 퇴직소득세가 30~40% 줄어듭니다(연금 수령 10년 차까지 30%, 11년 차부터 40%).'],
+['DC에서 손실이 나면 회사가 메워주나요?','아닙니다. 회사는 정해진 금액을 넣을 의무만 있고, 운용 결과는 근로자 몫입니다.'],
+['상여금도 평균임금에 들어가나요?','정기상여 등은 평균임금에 포함될 수 있어 DB 퇴직금에 영향을 줍니다. 회사 산정 기준을 확인하세요. 계산기에서는 월평균임금에 반영해 넣으면 됩니다.']
+].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+const presets=[
+['사회초년생',{w:300,p:2,n:28,g:4,r:5,pk:0,pc:0}],
+['40대 과장',{w:550,p:15,n:15,g:3,r:4,pk:0,pc:0}],
+['임금피크 앞둔 50대',{w:750,p:25,n:5,g:1,r:3.5,pk:4,pc:20}]
+];
+$('presets').innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+const ids=['w','p','n','g','r','pk','pc'];
+const set=v=>ids.forEach(k=>$(k).value=v[k]);
+let saved=null;try{saved=JSON.parse(localStorage.getItem('pension-calc'))}catch(e){}
+set(saved||presets[1][1]);
+
+const won=m=>{const v=Math.round(m);return v>=10000?(v/10000).toFixed(2).replace(/\.?0+$/,'')+'억원':v.toLocaleString('ko-KR')+'만원'};
+const num=k=>{const v=parseFloat($(k).value);return isFinite(v)?v:0};
+
+function sim(i,r){
+ const n=Math.max(1,Math.round(i.n)),g=i.g/100,pk=Math.min(i.pk,n),cut=i.pc/100;
+ let bal=i.w*i.p;const db=[i.w*i.p],dc=[bal];
+ for(let k=1;k<=n;k++){
+  let wk=i.w*(1+g)**k; if(k>n-pk) wk*=1-cut;
+  bal=bal*(1+r)+wk;
+  db.push(wk*(i.p+k)); dc.push(bal);
+ }
+ return {db,dc};
+}
+function breakeven(i){
+ const t=sim(i,0).db.at(-1);let lo=-0.1,hi=0.3;
+ if(sim(i,hi).dc.at(-1)<t) return null;
+ for(let j=0;j<60;j++){const m=(lo+hi)/2;sim(i,m).dc.at(-1)<t?lo=m:hi=m}
+ return hi;
+}
+
+let cur=null;
+function calc(){
+ const i={};ids.forEach(k=>i[k]=num(k));
+ try{localStorage.setItem('pension-calc',JSON.stringify(i))}catch(e){}
+ const s=sim(i,i.r/100);cur=s;
+ const a=s.db.at(-1),b=s.dc.at(-1),d=b-a;
+ $('vDB').textContent=won(a);$('vDC').textContent=won(b);
+ $('cDB').classList.toggle('win',a>=b);$('cDC').classList.toggle('win',b>a);
+ $('verdict').innerHTML=Math.abs(d)<1?'두 방식의 결과가 거의 같습니다.':
+  (d>0?`DC 전환이 <em>${won(d)}</em> 더 많습니다.`:`DB 유지가 <em>${won(-d)}</em> 더 많습니다.`);
+ const be=breakeven(i);
+ $('be').textContent=be==null?'이 조건에서는 DC가 연 30% 수익을 내도 DB를 넘기 어렵습니다.':
+  `손익분기: DC로 옮겨 연 ${(be*100).toFixed(1)}% 이상 꾸준히 벌어야 DB 유지보다 낫습니다.`;
+ draw();
+}
+function draw(){
+ if(!cur) return;
+ const svg=$('chart'),W=svg.clientWidth||600,H=260,L=58,R=12,T=12,B=28;
+ const n=cur.db.length-1,raw=Math.max(...cur.db,...cur.dc)||1,u=10**Math.floor(Math.log10(raw/4)),st=[1,2,2.5,5,10].map(m=>m*u).find(m=>m*4>=raw),max=st*4;
+ const x=k=>L+(W-L-R)*k/n,y=v=>T+(H-T-B)*(1-v/max);
+ const path=a=>a.map((v,k)=>(k?'L':'M')+x(k).toFixed(1)+','+y(v).toFixed(1)).join('');
+ let g='';
+ for(let t=0;t<=4;t++){const v=max*t/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${won(v)}</text>`}
+ const step=Math.max(1,Math.ceil(n/6));
+ for(let k=0;k<=n;k+=step) g+=`<text x="${x(k)}" y="${H-8}" text-anchor="${k==0?'start':k+step>n?'end':'middle'}" font-size="12" fill="var(--sub)">${k?'+'+k+'년':'지금'}</text>`;
+ g+=`<path d="${path(cur.db)}" fill="none" stroke="var(--db)" stroke-width="3"/><path d="${path(cur.dc)}" fill="none" stroke="var(--or)" stroke-width="3"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set(presets[b.dataset.i][1]);calc()}});
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+calc();
+}
+</script>
+</body>
+</html>
