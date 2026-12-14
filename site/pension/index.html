@@ -60,6 +60,15 @@ tbody th{font-weight:600;width:18%}
 td.db{border-inline-start:3px solid var(--db)}td.dc{border-inline-start:3px solid var(--or)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:720px){.pay{grid-template-columns:minmax(0,1fr)}}
+.pay>div{border-radius:16px;padding:22px;background:var(--soft)}
+.pay h3{margin:0 0 4px;font-size:20px}.pay .meta{color:var(--sub);font-size:14px;margin:0 0 14px}
+.pay dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;align-items:baseline}
+.pay dt{color:var(--sub);font-size:15px}.pay dd{margin:0;text-align:end}
+.pay dd b{font-family:Outfit,Pretendard,sans-serif;font-size:clamp(24px,3.4vw,32px)}
+.pay dd.win b{color:var(--or)}
+.pay dd small{display:block;color:var(--sub);font-size:13px}
 .pick{border-radius:16px;padding:22px;background:var(--soft)}
 .pick h3{margin:0 0 10px;font-size:20px}
 .pick ul{margin:0;padding-inline-start:1.2em}.pick li{margin:6px 0}
@@ -76,7 +85,7 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><b>퇴직연금 DB·DC 비교</b><div class="scroll"><a href="#calc">계산기</a><a href="#table">한눈 비교</a><a href="#who">누구에게 유리</a><a href="#switch">전환 체크</a><a href="#faq">FAQ</a></div></div></nav>
+<nav><div class="wrap"><b>퇴직연금 DB·DC 비교</b><div class="scroll"><a href="#calc">계산기</a><a href="#payout">월 수령액</a><a href="#table">한눈 비교</a><a href="#who">누구에게 유리</a><a href="#switch">전환 체크</a><a href="#faq">FAQ</a></div></div></nav>
 
 <header id="calc"><div class="wrap">
 <h1>임금상승률이 운용수익률보다 높으면 DB, 낮으면 DC</h1>
@@ -95,6 +104,8 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px}
 <div><label for="r">DC 운용수익률</label><div class="row"><input type="number" id="r" step="0.1"><span class="unit">%</span></div></div>
 <div><label for="pk">임금피크 기간</label><div class="row"><input type="number" id="pk" min="0" max="10"><span class="unit">년</span></div></div>
 <div><label for="pc">피크 감액률</label><div class="row"><input type="number" id="pc" min="0" max="90"><span class="unit">%</span></div></div>
+<div><label for="age">현재 나이</label><div class="row"><input type="number" id="age" min="15" max="80"><span class="unit">세</span></div></div>
+<div><label for="pr">퇴직 후 운용수익률</label><div class="row"><input type="number" id="pr" step="0.1"><span class="unit">%</span></div></div>
 </div>
 </form>
 <div class="card res" aria-live="polite">
@@ -111,6 +122,13 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px}
 </div>
 </div>
 </div></header>
+
+<section id="payout"><div class="wrap">
+<h2 id="pTitle">90세까지 나눠 받으면 매달 얼마?</h2>
+<p class="sub" id="pSub"></p>
+<div class="pay" id="pay"></div>
+<p class="note" id="pNote" style="margin-top:14px"></p>
+</div></section>
 
 <section id="table"><div class="wrap">
 <h2>DB는 회사가 굴리고, DC는 내가 굴립니다</h2>
@@ -179,8 +197,8 @@ $('qa').innerHTML=[
 ].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
 const CR=8;
-const ids=['a','w','p','n','g','r','pk','pc'];
-const def={a:'',w:550,p:5,n:25,g:3,r:4,pk:0,pc:0};
+const ids=['a','w','p','n','g','r','pk','pc','age','pr'];
+const def={a:'',w:550,p:5,n:25,g:3,r:4,pk:0,pc:0,age:35,pr:3};
 const set=v=>ids.forEach(k=>$(k).value=v[k]??def[k]);
 let saved=null;try{saved=JSON.parse(localStorage.getItem('pension-calc'))}catch(e){}
 set(saved||def);
@@ -208,6 +226,19 @@ function breakeven(i){
 }
 
 let cur=null;
+const END=90;
+function pmt(bal,ret,yrs){const m=yrs*12;if(m<=0)return 0;const q=(1+ret)**(1/12)-1;return q?bal*q/(1-(1+q)**-m):bal/m}
+function payout(i,dbT,dcT){
+ const ra=Math.round(i.age+i.n),pr=i.pr/100,f=v=>Math.round(v).toLocaleString('ko-KR');
+ $('pSub').textContent=`${Math.round(i.age)}세인 지금부터 ${Math.round(i.n)}년 더 일하면 ${ra}세에 퇴직합니다. 퇴직금을 IRP로 옮겨 연 ${i.pr}%로 굴리면서, 수령 시작 나이부터 ${END}세까지 매달 같은 금액을 받는다고 계산했습니다.`;
+ $('pay').innerHTML=[65,70].map(st=>{
+  if(st<ra) return `<div><h3>${st}세부터 ${END}세까지</h3><p class="meta">${ra}세 퇴직이라 ${st}세에 시작할 수 없습니다. 퇴직 나이를 확인해 주세요.</p></div>`;
+  const yrs=END-st,gr=(1+pr)**(st-ra),x=dbT*gr,y=dcT*gr,mx=pmt(x,pr,yrs),my=pmt(y,pr,yrs);
+  const cell=(nm,bal,m,w)=>`<dt>${nm}</dt><dd${w?' class="win"':''}><b>월 ${f(m)}만원</b><small>시작 시 잔액 ${won(bal)} · 총 ${won(m*yrs*12)}</small></dd>`;
+  return `<div><h3>${st}세부터 ${END}세까지</h3><p class="meta">${yrs}년, ${yrs*12}개월 수령${st>ra?` · 퇴직 후 ${st-ra}년 거치`:''}</p><dl>${cell('DB 유지',x,mx,mx>=my)}${cell('DC 전환',y,my,my>mx)}</dl></div>`;
+ }).join('');
+ $('pNote').textContent='세전 금액입니다. 연금으로 받으면 퇴직소득세가 일시금보다 30%(11년 차부터 40%) 줄어들지만, 여기서는 세금·수수료를 빼지 않았습니다. 물가상승도 반영하지 않은 명목 금액입니다.';
+}
 function calc(){
  const i={};ids.forEach(k=>i[k]=num(k));if(i.w<=0)i.w=1;
  $('aHint').textContent=`퇴직연금 앱의 적립금이나 회사가 알려준 예상퇴직금을 넣으세요. 비우면 월평균임금 × 근속연수 = ${won(i.w*i.p)}로 계산합니다.`;
@@ -223,7 +254,7 @@ function calc(){
  const be=breakeven(i);
  $('be').textContent=be==null?'이 조건에서는 DC가 연 30% 수익을 내도 DB를 넘기 어렵습니다.':
   `손익분기: DC로 옮겨 연 ${(be*100).toFixed(1)}% 이상 꾸준히 벌어야 DB 유지보다 낫습니다.`;
- draw();
+ draw();payout(i,a,b);
 }
 function draw(){
  if(!cur) return;
