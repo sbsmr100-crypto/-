@@ -1,0 +1,206 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<style>.full{position:absolute;inset:0;width:1080px;height:1920px}.dk{color:#1b1b1b}</style>
+<style>
+/* 네이버 클립 세로 1080×1920. UI가 덮는 하단 ~350px·우측 버튼 영역은 비워 둔다. */
+.v { width:1080px; height:1920px; position:relative; overflow:hidden; box-sizing:border-box;
+  font-family:'Noto Sans KR',sans-serif; letter-spacing:-0.03em; }
+.bh { font-family:'Black Han Sans','Noto Sans KR',sans-serif; letter-spacing:-0.01em; }
+.abs { position:absolute; }
+.bgimg { position:absolute; left:0; width:1080px; height:1080px; }
+.redb { background:#e5322d; color:#fff; padding:0 .14em; }
+.wmv { position:absolute; right:40px; top:120px; font:900 36px 'Noto Sans KR'; letter-spacing:0; color:rgba(255,255,255,.85); }
+
+/* ── 영상 스테이지 ── */
+#stage { background:linear-gradient(180deg,#0b1622 0%,#10202f 60%,#0b1622 100%); }
+#stage .layer { position:absolute; inset:0; opacity:0; }
+.cap { position:absolute; left:80px; right:80px; top:250px; color:#fff; font-size:92px; line-height:1.18; }
+.cap .k { color:#5fa0ff; } .cap .g { color:#4ade80; } .cap .r { color:#ff6b6b; } .cap .y { color:#ffc53d; } .cap .o { color:#ff9a3d; }
+.figbox { position:absolute; left:90px; top:520px; width:900px; height:900px; overflow:hidden; border-radius:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6); }
+.figbox img, .figbox .ring { position:absolute; left:0; top:0; transform-origin:0 0; }
+.figbox img { width:1080px; height:1080px; }
+.ring { border:10px solid #ffc53d; border-radius:22px; box-sizing:border-box; box-shadow:0 0 0 9999px rgba(0,0,0,.28); }
+.sub { position:absolute; left:60px; right:60px; top:1470px; text-align:center; }
+.sub span { display:inline-block; background:rgba(0,0,0,.75); color:#fff; font:700 50px/1.35 'Noto Sans KR';
+  padding:14px 30px; border-radius:16px; }
+.sub b { color:#ffc53d; }
+#bar { position:absolute; left:0; top:0; height:10px; background:#4ade80; z-index:5; }
+</style></head><body>
+
+
+
+
+
+
+
+<template id="hsvg"><svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:100%;height:100%">
+  <defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a1c"/><stop offset=".6" stop-color="#0d2e30"/><stop offset="1" stop-color="#12403f"/></linearGradient></defs>
+  <rect width="1080" height="1920" fill="url(#hs)"/>
+  <g opacity=".5"><rect x="560" y="1050" width="460" height="260" fill="#1f5550"/><rect x="600" y="980" width="60" height="80" fill="#1f5550"/><rect x="700" y="1000" width="40" height="60" fill="#1f5550"/><rect x="560" y="1100" width="460" height="10" fill="#63e6be" opacity=".5"/></g>
+  <path d="M60 1250 L300 1110 L470 1170 L700 980 L1000 860" stroke="#63e6be" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <polygon points="1000,830 1040,850 1005,890" fill="#63e6be" opacity=".85"/>
+  <rect x="0" y="1307" width="92" height="483" fill="#183a3a"/><rect x="44" y="1383" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="74" y="1429" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="44" y="1521" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="14" y="1613" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="44" y="1613" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="14" y="1659" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="74" y="1751" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="100" y="1499" width="125" height="291" fill="#183a3a"/><rect x="114" y="1529" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="114" y="1621" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="174" y="1667" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="204" y="1713" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="114" y="1759" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="233" y="1576" width="106" height="214" fill="#183a3a"/><rect x="277" y="1606" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="277" y="1652" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="247" y="1744" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="307" y="1744" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="347" y="1303" width="75" height="487" fill="#183a3a"/><rect x="391" y="1379" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="361" y="1425" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="361" y="1471" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="430" y="1456" width="92" height="334" fill="#183a3a"/><rect x="474" y="1486" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="444" y="1532" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="504" y="1532" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="504" y="1578" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="504" y="1670" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="474" y="1716" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="504" y="1716" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="444" y="1762" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="474" y="1762" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="504" y="1762" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="530" y="1457" width="95" height="333" fill="#183a3a"/><rect x="574" y="1487" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="574" y="1533" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="544" y="1579" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="574" y="1579" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="544" y="1625" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="544" y="1671" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="574" y="1671" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="574" y="1717" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="604" y="1717" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="544" y="1763" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="604" y="1763" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="633" y="1309" width="106" height="481" fill="#183a3a"/><rect x="647" y="1339" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="707" y="1385" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="647" y="1431" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="677" y="1431" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="647" y="1569" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="677" y="1615" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="647" y="1707" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="677" y="1707" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="707" y="1753" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="747" y="1353" width="83" height="437" fill="#183a3a"/><rect x="761" y="1383" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="791" y="1475" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="791" y="1567" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="761" y="1613" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="791" y="1613" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="791" y="1705" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="761" y="1751" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="791" y="1751" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="838" y="1368" width="68" height="422" fill="#183a3a"/><rect x="852" y="1398" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="882" y="1444" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="852" y="1490" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="852" y="1536" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="882" y="1536" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="852" y="1582" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="852" y="1674" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="852" y="1720" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="882" y="1766" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="914" y="1419" width="67" height="371" fill="#183a3a"/><rect x="928" y="1541" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="958" y="1541" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="958" y="1587" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="958" y="1633" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="958" y="1679" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="928" y="1725" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="989" y="1548" width="95" height="242" fill="#183a3a"/><rect x="1033" y="1578" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="1063" y="1624" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="1033" y="1670" width="14" height="20" fill="#ffd43b" opacity="0.8"/><rect x="1063" y="1670" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="1033" y="1762" width="14" height="20" fill="#ffd43b" opacity="0.5"/><rect x="1063" y="1762" width="14" height="20" fill="#ffd43b" opacity="0.5"/>
+  <rect y="1790" width="1080" height="130" fill="#000" fill-opacity=".3"/>
+</svg></template>
+<div class="v hb" data-out="bg_clip.png"></div>
+<div class="v hb" data-out="cover1.png">
+  <div class="abs" style="left:90px;right:90px;top:200px;color:#fff">
+      <div style="font:700 52px 'Noto Sans KR';color:#96d9c8">청주 부동산 · 매물 스터디</div>
+      <div ><div class="bh" style="font-size:156px;line-height:1.1;margin-top:16px">흥덕구</div>
+      <div class="bh" style="font-size:156px;line-height:1.1;color:#ffd43b">테크노폴리스</div></div>
+      <div  class="bh" style="font-size:104px;line-height:1.2;margin-top:30px;transform-origin:0 50%">5억·6억·7억 <span style="color:#63e6be">어디?</span></div>
+    </div>
+</div>
+<div class="v hb" data-out="cover2.png">
+  <div class="abs" style="left:90px;right:90px;top:220px;color:#fff">
+    <div style="font:700 60px 'Noto Sans KR';color:#96d9c8">테크노 34평 방4개</div>
+    <div style="font:700 60px 'Noto Sans KR';margin-top:10px">5.1억 매물, 전세 끼면</div>
+    <div class="bh" style="font-size:230px;line-height:1.05;color:#ffd43b;margin-top:20px">갭 1.7억</div>
+  </div>
+</div>
+<div class="v hb" data-out="cover3.png">
+  <div class="abs" style="left:90px;right:90px;top:240px;color:#fff">
+    <div style="font:700 60px 'Noto Sans KR';color:#ffd43b">교대근무자의 로망</div>
+    <div class="bh" style="font-size:150px;line-height:1.15;margin-top:20px">흥덕구<br><span style="color:#63e6be">똘똘한 한 채</span></div>
+    <div style="display:inline-block;margin-top:40px;background:#e8590c;font:900 56px 'Noto Sans KR';padding:12px 30px;border-radius:16px">청주 테크노 매물 스터디</div>
+  </div>
+</div>
+<div class="v" id="stage">
+  <div id="bar"></div>
+  <div class="layer hb" id="hook">
+    <div class="abs" style="left:90px;right:90px;top:200px;color:#fff">
+      <div style="font:700 52px 'Noto Sans KR';color:#96d9c8">청주 부동산 · 매물 스터디</div>
+      <div id="h1"><div class="bh" style="font-size:156px;line-height:1.1;margin-top:16px">흥덕구</div>
+      <div class="bh" style="font-size:156px;line-height:1.1;color:#ffd43b">테크노폴리스</div></div>
+      <div id="h2" class="bh" style="font-size:104px;line-height:1.2;margin-top:30px;transform-origin:0 50%">5억·6억·7억 <span style="color:#63e6be">어디?</span></div>
+    </div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="layer" id="figs">
+    <div class="cap bh" id="cap"></div>
+    <div class="figbox"><img id="fig"><div class="ring" id="ring"></div></div>
+  </div>
+  <div class="layer" id="ask" style="background:#0b2224">
+    <div class="bh abs" style="left:0;right:0;top:700px;text-align:center;color:#fff;font-size:140px;line-height:1.25">
+      그럼<br><span style="color:#63e6be">내 예산</span>이면<span id="q" style="display:inline-block;color:#ffc53d">?</span></div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="layer" id="outro" style="background:#071a1c">
+    <div class="abs" style="left:90px;right:90px;top:330px;color:#fff">
+      <div style="font:700 56px 'Noto Sans KR';color:#96d9c8">다음 편은 가경동</div>
+      <div class="bh" id="o1" style="font-size:118px;line-height:1.22;margin-top:24px">흥덕구<br><span style="color:#ffd43b">매물 스터디 계속</span></div>
+      <div id="o2" style="margin-top:56px;display:inline-block;background:#ffc53d;color:#111;font:900 56px 'Noto Sans KR';padding:18px 36px;border-radius:18px">👉 매물 분석은 네이버 블로그</div>
+      <div style="margin-top:50px;color:#8a9fa0;font:500 32px/1.5 'Noto Sans KR'">단지 추천이 아닌 개인 의견입니다<br>매물 가격: 네이버부동산 2026.11~12 확인</div>
+    </div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="sub"><span id="sub"></span></div>
+</div>
+<script>
+const T = 42;
+const HK = 3.5;
+const ASK = [22, 23.8];
+const OUT = 37;
+const K = 900 / 1080;
+const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez = x=>{ x=cl(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; };
+const fin = (t,a,d=.3)=>ez((t-a)/d);
+const win = (t,a,b,d=.3)=>Math.min(fin(t,a,d), 1-fin(t,b-d,d));
+
+const FIGS = [
+  { a:3.5, b:9.5, src:'fig1_why.png',
+    caps:[[3.5,'상승의 시작<br><span class="o">하이닉스</span>']],
+    kf:[[3.5,1,540,540],[4.2,1,540,540],[5.0,1.1,540,600],[9.5,1.12,540,600]],
+    rings:[[4.3,6.5,70,320,940,170],[6.5,9.5,70,600,940,180]],
+    subs:[[3.5,6.5,'청주 상승의 시작은<br><b>SK하이닉스</b>'],[6.5,9.5,'직원들이 많이 찾는<br><b>지웰·홍골·테크노</b>']] },
+  { a:9.5, b:15.5, src:'fig2_plus.png',
+    caps:[[9.5,'테크노 호재<br><span class="g">두 가지</span>']],
+    kf:[[9.5,1,540,540],[10.2,1,540,540],[11.0,1.1,540,600],[15.5,1.12,540,600]],
+    rings:[[10.3,13,140,380,640,200],[13,15.5,610,620,350,160]],
+    subs:[[9.5,13,'M15는 완공,<br><b>M17도 짓는 중</b>이에요'],[13,15.5,'<b>스타필드</b>도<br>이미 펜스를 쳤죠']] },
+  { a:15.5, b:22, src:'fig3_line.png',
+    caps:[[15.5,'테크노는<br><span class="k">두 줄</span>']],
+    kf:[[15.5,1,540,540],[16.2,1,540,540],[17.0,1.1,540,600],[22,1.12,540,600]],
+    rings:[[16.3,19,70,310,450,620],[19,22,560,310,450,620]],
+    subs:[[15.5,19,'테크노는 무심천 쪽<br><b>구축 라인</b>과'],[19,22,'<b>골든블럭</b>으로 나뉘고<br>대장은 신지푸센']] },
+  { a:23.8, b:30.5, src:'fig4_budget.png',
+    caps:[[23.8,'예산별로<br><span class="o">고르기</span>']],
+    kf:[[23.8,1,540,540],[24.5,1,540,540],[25.3,1.1,540,600],[30.5,1.12,540,600]],
+    rings:[[24.6,26.4,70,700,290,230],[26.4,28.2,395,540,290,390],[28.2,30.5,720,340,290,590]],
+    subs:[[23.8,26.4,'5억대면<br><b>우방 vs 우미린</b>'],[26.4,28.2,'5.5~6억이면<br><b>테크노푸르지오</b>'],[28.2,30.5,'7억대면 테지푸,<br>아니면 <b>분양권을 기다려요</b>']] },
+  { a:30.5, b:37, src:'fig5_study.png',
+    caps:[[30.5,'직접 해본<br><span class="y">매물 스터디</span>']],
+    kf:[[30.5,1,540,540],[31.2,1,540,540],[32.0,1.1,540,600],[37,1.12,540,600]],
+    rings:[[31.3,33.8,90,330,900,165],[33.8,37,90,730,900,90]],
+    subs:[[30.5,33.8,'우방 5.1억에 전세 끼면<br><b>갭 1.7억</b>'],[33.8,37,'테지푸는 1년 15% 올라<br><b>7.1억부터</b>라 패스']] },
+];
+FIGS.forEach(f=>{ const i=new Image(); i.src=f.src; });
+
+function camAt(kf,t){
+  let i=0; while(i<kf.length-1 && t>kf[i+1][0]) i++;
+  const A=kf[i], B=kf[Math.min(i+1,kf.length-1)];
+  const p = B[0]>A[0] ? ez((t-A[0])/(B[0]-A[0])) : 0;
+  return [1,2,3].map(j=>A[j]+(B[j]-A[j])*p);
+}
+function place(s,cx,cy){
+  const k=K*s, size=1080*k;
+  return {k, tx:cl(450-cx*k,900-size,0), ty:cl(450-cy*k,900-size,0)};
+}
+const $=id=>document.getElementById(id);
+
+window.renderAt = function(t){
+  $('bar').style.width = (cl(t/T)*1080)+'px';
+  let sub='';
+
+  // 훅 0~3
+  $('hook').style.opacity = 1-fin(t,HK-.25,.25);
+  $('h1').style.opacity = fin(t,.3,.25);
+  const s2 = cl((t-1.9)/.35);
+  $('h2').style.opacity = s2>0?1:0;
+  $('h2').style.transform = `scale(${s2>0 ? 1+0.25*(1-ez(s2)) : 1})`;
+  if (t<HK) sub = t<1.9 ? '청주 부동산,' : '<b>흥덕구 테크노</b>를 예산별로 봅니다';
+
+  // 그림 장면 (이어지는 장면끼리는 레이어를 유지하고 그림만 새로 올린다)
+  const f = FIGS.find(f=>t>=f.a && t<f.b) || FIGS.find(f=>t>=f.a-.3 && t<f.b+.3);
+  if (f){
+    const adjIn = FIGS.some(g=>g.b===f.a), adjOut = FIGS.some(g=>g.a===f.b);
+    $('figs').style.opacity = Math.min(adjIn?1:fin(t,f.a), adjOut?1:1-fin(t,f.b-.3));
+    if ($('fig').getAttribute('src')!==f.src) $('fig').setAttribute('src',f.src);
+    const c = [...f.caps].reverse().find(c=>t>=c[0]) || f.caps[0];
+    if ($('cap').innerHTML!==c[1]) $('cap').innerHTML=c[1];
+    const cp = fin(t,c[0],.35);
+    $('cap').style.opacity = cp; $('cap').style.transform = `translateY(${(1-cp)*40}px)`;
+    const fp = fin(t,f.a,.45);
+    $('fig').style.opacity = fp;
+    const [s,cx,cy] = camAt(f.kf,t);
+    const {k,tx,ty} = place(s,cx,cy);
+    $('fig').style.transform = `translate(${tx}px,${ty+(1-fp)*120}px) scale(${k})`;
+    const r = f.rings.find(r=>t>=r[0]-.25 && t<r[1]);
+    const R = $('ring');
+    R.style.opacity = r ? win(t,r[0],r[1],.25)*(0.75+0.25*Math.abs(Math.cos((t-r[0])*3))) : 0;
+    if (r){ R.style.width=r[4]+'px'; R.style.height=r[5]+'px';
+      R.style.transform = `translate(${tx+r[2]*k}px,${ty+r[3]*k+(1-fp)*120}px) scale(${k})`; }
+    const sb = f.subs.find(x=>t>=x[0]&&t<x[1]); if (sb) sub=sb[2];
+  } else $('figs').style.opacity = 0;
+
+  // 반전 질문
+  $('ask').style.opacity = win(t,ASK[0],ASK[1],.2);
+  const qp = cl((t-ASK[0]-.3)/.4);
+  $('q').style.transform = `scale(${1+0.7*Math.sin(qp*Math.PI)}) rotate(${12*Math.sin(qp*Math.PI*3)}deg)`;
+  if (t>=ASK[0] && t<ASK[1]) sub = '';
+
+  // 마무리
+  $('outro').style.opacity = fin(t,OUT,.35);
+  $('o1').style.opacity = fin(t,OUT+.2,.4);
+  const o2 = fin(t,OUT+1.2,.35);
+  $('o2').style.opacity = o2; $('o2').style.transform = `translateY(${(1-o2)*40}px) scale(${1+0.04*Math.sin(Math.max(0,t-OUT-1.6)*4)})`;
+  if (t>=OUT) sub = '';
+
+  $('sub').parentNode.style.top = t<HK ? '1010px' : '1470px';
+  $('sub').innerHTML = sub; $('sub').style.display = sub?'inline-block':'none';
+};
+</script>
+<script>document.querySelectorAll('.hb').forEach(el=>el.insertAdjacentHTML('afterbegin',document.getElementById('hsvg').innerHTML));renderAt(0);</script>
+<script src="../../tools/watermark.js"></script>
+<script>document.querySelectorAll('[data-out="bg_clip.png"] .wm').forEach(e=>e.remove());</script>
+</body></html>
