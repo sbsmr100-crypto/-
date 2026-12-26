@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+.f{width:1080px;height:1080px;position:relative;overflow:hidden;box-sizing:border-box;font-family:'Noto Sans KR';letter-spacing:-.03em}
+.bh{font-family:'Black Han Sans','Noto Sans KR'}
+.src{position:absolute;left:70px;right:150px;bottom:28px;font:500 22px 'Noto Sans KR';color:#8a8f99}
+.ab{position:absolute}
+.t{position:absolute;left:70px;top:60px;font-size:78px;line-height:1.15}
+.ph{position:absolute;background:#fff;padding:14px 14px 60px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.ph img{display:block;width:100%}
+.ph div{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 34px 'Gaegu';color:#333}
+</style></head><body>
+
+<!-- 4. 실제 납입 화면 -->
+<div class="f" data-out="fig4_proof.png" style="background:#e7eef8" data-wm="dark">
+  <div class="t bh" style="color:#1e293b">올해 납입<br><span style="color:#2563eb">실제 화면</span></div>
+  <div class="ph" style="left:80px;top:300px;width:420px;transform:rotate(-3deg)"><img src="cap_kiwoom.png"><div>연금저축 600만 원 ✔</div></div>
+  <div class="ph" style="left:580px;top:250px;width:380px;transform:rotate(2.5deg)"><img src="cap_irp.png"><div>IRP 300만 원 ✔</div></div>
+  <div class="src" style="color:#64748b">NTL 계좌 화면(2026년 납입분)</div>
+</div>
+
+<!-- 5. 먼저 채운 이유 + 조합 -->
+<div class="f" data-out="fig5_order.png" style="background:#fffbea" data-wm="dark">
+  <div class="t bh" style="color:#3b2f0b">연금저축부터<br><span style="color:#ea580c">채운 이유</span></div>
+  <div class="ab" style="left:70px;top:300px;width:940px;height:230px;display:flex;gap:30px">
+    <div style="flex:1;background:#fff;border-radius:24px;padding:26px 30px;box-shadow:0 8px 0 rgba(0,0,0,.06)">
+      <div style="font:900 40px 'Noto Sans KR';color:#ea580c">연금저축펀드</div>
+      <div style="font:700 28px 'Noto Sans KR';color:#78716c;margin-top:4px">위험자산 투자</div>
+      <div class="bh" style="font-size:84px;color:#ea580c;line-height:1.1">100%</div>
+    </div>
+    <div style="flex:1;background:#fff;border-radius:24px;padding:26px 30px;box-shadow:0 8px 0 rgba(0,0,0,.06)">
+      <div style="font:900 40px 'Noto Sans KR';color:#57534e">IRP</div>
+      <div style="font:700 28px 'Noto Sans KR';color:#78716c;margin-top:4px">위험자산 투자</div>
+      <div class="bh" style="font-size:84px;color:#57534e;line-height:1.1">70%</div>
+    </div>
+  </div>
+  <div class="ab" style="left:90px;top:580px;width:900px;height:380px;background:#fff;transform:rotate(-1deg);box-shadow:0 12px 26px rgba(0,0,0,.12);background-image:repeating-linear-gradient(#fff 0 70px,#e5e7eb 70px 72px)">
+    <div class="ab" style="left:46px;top:6px;font:400 60px/72px 'Nanum Pen Script';color:#222;white-space:nowrap">
+      <span style="color:#dc2626">✕</span> 연금저축 900 <span style="font-size:44px;color:#dc2626">(공제는 600까지)</span><br>
+      <span style="color:#16a34a">○</span> <b style="background:#fde68a">연금저축 600 + IRP 300</b> ← 제 선택<br>
+      <span style="color:#16a34a">○</span> 연금저축 300 + IRP 600<br>
+      <span style="color:#16a34a">○</span> IRP 900
+    </div>
+  </div>
+  <div class="src" style="color:#8a7f5a">세액공제 한도: 연금저축 600만 원, IRP 포함 합산 900만 원 · NTL 블로그</div>
+</div>
+<script src="../../tools/watermark.js"></script>
+</body></html>
