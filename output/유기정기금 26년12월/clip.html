@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<style>.full{position:absolute;inset:0;width:1080px;height:1920px}.dk{color:#1b1b1b}</style>
+<style>
+/* 네이버 클립 세로 1080×1920. UI가 덮는 하단 ~350px·우측 버튼 영역은 비워 둔다. */
+.v { width:1080px; height:1920px; position:relative; overflow:hidden; box-sizing:border-box;
+  font-family:'Noto Sans KR',sans-serif; letter-spacing:-0.03em; }
+.bh { font-family:'Black Han Sans','Noto Sans KR',sans-serif; letter-spacing:-0.01em; }
+.abs { position:absolute; }
+.bgimg { position:absolute; left:0; width:1080px; height:1080px; }
+.redb { background:#e5322d; color:#fff; padding:0 .14em; }
+.wmv { position:absolute; right:40px; top:120px; font:900 36px 'Noto Sans KR'; letter-spacing:0; color:rgba(255,255,255,.85); }
+
+/* ── 영상 스테이지 ── */
+#stage { background:linear-gradient(180deg,#0b1622 0%,#10202f 60%,#0b1622 100%); }
+#stage .layer { position:absolute; inset:0; opacity:0; }
+.cap { position:absolute; left:80px; right:80px; top:250px; color:#fff; font-size:92px; line-height:1.18; }
+.cap .k { color:#5fa0ff; } .cap .g { color:#4ade80; } .cap .r { color:#ff6b6b; } .cap .y { color:#ffc53d; } .cap .o { color:#ff9a3d; }
+.figbox { position:absolute; left:90px; top:520px; width:900px; height:900px; overflow:hidden; border-radius:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6); }
+.figbox img, .figbox .ring { position:absolute; left:0; top:0; transform-origin:0 0; }
+.figbox img { width:1080px; height:1080px; }
+.ring { border:10px solid #ffc53d; border-radius:22px; box-sizing:border-box; box-shadow:0 0 0 9999px rgba(0,0,0,.28); }
+.sub { position:absolute; left:60px; right:60px; top:1470px; text-align:center; }
+.sub span { display:inline-block; background:rgba(0,0,0,.75); color:#fff; font:700 50px/1.35 'Noto Sans KR';
+  padding:14px 30px; border-radius:16px; }
+.sub b { color:#ffc53d; }
+#bar { position:absolute; left:0; top:0; height:10px; background:#4ade80; z-index:5; }
+</style></head><body>
+
+
+
+
+
+
+
+<template id="hsvg"><svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:100%;height:100%">
+  <defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1426"/><stop offset=".6" stop-color="#112a3a"/><stop offset="1" stop-color="#143b3f"/></linearGradient>
+  <radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".22"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1920" fill="url(#hs)"/>
+  <circle cx="880" cy="1250" r="330" fill="url(#hg)"/>
+  <line x1="990" y1="1760" x2="990" y2="1060" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1760" x2="1040" y2="1760" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1710" x2="1015" y2="1710" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1660" x2="1015" y2="1660" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1610" x2="1015" y2="1610" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1560" x2="1040" y2="1560" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1510" x2="1015" y2="1510" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1460" x2="1015" y2="1460" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1410" x2="1015" y2="1410" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1360" x2="1040" y2="1360" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1310" x2="1015" y2="1310" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1260" x2="1015" y2="1260" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1210" x2="1015" y2="1210" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1160" x2="1040" y2="1160" stroke="#94a3b8" stroke-width="4"/><line x1="990" y1="1110" x2="1015" y2="1110" stroke="#94a3b8" stroke-width="4"/>
+  <rect x="110" y="1700" width="62" height="60" rx="12" fill="#2dd4bf" opacity="0.35"/><rect x="196" y="1672" width="62" height="88" rx="12" fill="#2dd4bf" opacity="0.41"/><rect x="282" y="1616" width="62" height="144" rx="12" fill="#2dd4bf" opacity="0.48"/><rect x="368" y="1538" width="62" height="222" rx="12" fill="#2dd4bf" opacity="0.54"/><rect x="454" y="1443" width="62" height="317" rx="12" fill="#2dd4bf" opacity="0.61"/><rect x="540" y="1333" width="62" height="427" rx="12" fill="#2dd4bf" opacity="0.68"/><rect x="626" y="1208" width="62" height="552" rx="12" fill="#2dd4bf" opacity="0.74"/><rect x="712" y="1071" width="62" height="689" rx="12" fill="#2dd4bf" opacity="0.80"/><rect x="798" y="920" width="62" height="840" rx="12" fill="#2dd4bf" opacity="0.87"/><rect x="884" y="759" width="62" height="1001" rx="12" fill="#fbbf24" opacity="0.93"/>
+  <path d="M140 1680 C400 1640 650 1480 900 1170" stroke="#fbbf24" stroke-width="10" fill="none" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <text x="905" y="1130" font-size="60" text-anchor="middle">⭐</text>
+  <rect y="1790" width="1080" height="130" fill="#000" fill-opacity=".3"/>
+</svg></template>
+<div class="v hb" data-out="bg_clip.png"></div>
+<div class="v hb" data-out="cover1.png">
+  <div class="abs" style="left:90px;right:90px;top:200px;color:#fff">
+      <div style="font:700 52px 'Noto Sans KR';color:#99c2c6">유기정기금 · 자녀 2명</div>
+      <div ><div class="bh" style="font-size:168px;line-height:1.08;margin-top:16px">매달</div>
+      <div class="bh" style="font-size:168px;line-height:1.08;color:#fbbf24">20만 원</div></div>
+      <div  class="bh" style="font-size:112px;line-height:1.2;margin-top:30px;transform-origin:0 50%">스무 살엔 <span style="color:#2dd4bf">1억?</span></div>
+    </div>
+</div>
+<div class="v hb" data-out="cover2.png">
+  <div class="abs" style="left:90px;right:90px;top:220px;color:#fff">
+    <div style="font:700 60px 'Noto Sans KR';color:#99c2c6">아이 계좌에 넣은 원금</div>
+    <div class="bh" style="font-size:150px;line-height:1.05;margin-top:10px">2,400만</div>
+    <div class="bh" style="font-size:90px;line-height:1;color:#99c2c6;margin:20px 0">↓ 20년 뒤</div>
+    <div class="bh" style="font-size:190px;line-height:1.05;color:#fbbf24">1억?</div>
+  </div>
+</div>
+<div class="v hb" data-out="cover3.png">
+  <div class="abs" style="left:90px;right:90px;top:240px;color:#fff">
+    <div style="font:700 60px 'Noto Sans KR';color:#2dd4bf">자녀 계좌 공개</div>
+    <div class="bh" style="font-size:140px;line-height:1.18;margin-top:20px">마이너스여도<br><span style="color:#fbbf24">3주 더</span><br>샀습니다</div>
+    <div style="display:inline-block;margin-top:40px;background:#e11d48;font:900 54px 'Noto Sans KR';padding:12px 30px;border-radius:16px">매달 20만 원 유기정기금</div>
+  </div>
+</div>
+<div class="v" id="stage">
+  <div id="bar"></div>
+  <div class="layer hb" id="hook">
+    <div class="abs" style="left:90px;right:90px;top:200px;color:#fff">
+      <div style="font:700 52px 'Noto Sans KR';color:#99c2c6">유기정기금 · 자녀 2명</div>
+      <div id="h1"><div class="bh" style="font-size:168px;line-height:1.08;margin-top:16px">매달</div>
+      <div class="bh" style="font-size:168px;line-height:1.08;color:#fbbf24">20만 원</div></div>
+      <div id="h2" class="bh" style="font-size:112px;line-height:1.2;margin-top:30px;transform-origin:0 50%">스무 살엔 <span style="color:#2dd4bf">1억?</span></div>
+    </div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="layer" id="figs">
+    <div class="cap bh" id="cap"></div>
+    <div class="figbox"><img id="fig"><div class="ring" id="ring"></div></div>
+  </div>
+  <div class="layer" id="ask" style="background:#0c1426">
+    <div class="bh abs" style="left:0;right:0;top:700px;text-align:center;color:#fff;font-size:130px;line-height:1.25">
+      그런데<br>지금 <span style="color:#f87171">마이너스</span>라면<span id="q" style="display:inline-block;color:#ffc53d">?</span></div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="layer" id="outro" style="background:#0c1426">
+    <div class="abs" style="left:90px;right:90px;top:330px;color:#fff">
+      <div style="font:700 56px 'Noto Sans KR';color:#99c2c6">매달 기록하고 있어요</div>
+      <div class="bh" id="o1" style="font-size:118px;line-height:1.22;margin-top:24px">자녀 매매일지가<br><span style="color:#fbbf24">궁금하다면?</span></div>
+      <div id="o2" style="margin-top:56px;display:inline-block;background:#ffc53d;color:#111;font:900 56px 'Noto Sans KR';padding:18px 36px;border-radius:18px">👉 네이버 블로그 방문</div>
+      <div style="margin-top:50px;color:#8aa3ad;font:500 32px/1.5 'Noto Sans KR'">미래 금액은 가정 수익률로 단순 계산한 예시<br>투자 권유가 아닌 개인 기록입니다</div>
+    </div>
+    <div class="wmv">@NTL</div>
+  </div>
+  <div class="sub"><span id="sub"></span></div>
+</div>
+<script>
+const T = 43;
+const HK = 3.5;
+const ASK = [17.5, 19.3];
+const OUT = 38;
+const K = 900 / 1080;
+const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez = x=>{ x=cl(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; };
+const fin = (t,a,d=.3)=>ez((t-a)/d);
+const win = (t,a,b,d=.3)=>Math.min(fin(t,a,d), 1-fin(t,b-d,d));
+
+const FIGS = [
+  { a:3.5, b:9.5, src:'fig1_now.png',
+    caps:[[3.5,'지금까지<br><span class="o">쌓인 돈</span>']],
+    kf:[[3.5,1,540,540],[4.2,1,540,540],[5.0,1.1,540,600],[9.5,1.12,540,600]],
+    rings:[[4.3,6.8,70,320,940,250],[6.8,9.5,70,580,940,250]],
+    subs:[[3.5,6.8,'첫째 계좌엔 벌써<br><b>620만 원</b>'],[6.8,9.5,'둘째는<br><b>180만 원</b>이 쌓였어요']] },
+  { a:9.5, b:17.5, src:'fig2_flow.png',
+    caps:[[9.5,'월급날<br><span class="k">딱 3단계</span>']],
+    kf:[[9.5,1,540,540],[10.2,1,540,540],[11.0,1.1,540,600],[17.5,1.12,540,600]],
+    rings:[[10.3,12.7,70,320,940,170],[12.7,15,70,516,940,170],[15,17.5,70,712,940,170]],
+    subs:[[9.5,12.7,'월급날 아이 계좌로<br><b>20만 원</b> 보내고'],[12.7,15,'<b>달러로 바꿔서</b>'],[15,17.5,'QLD와 SCHD를<br><b>8:2</b>로 사요']] },
+  { a:19.3, b:25.5, src:'fig3_account.png',
+    caps:[[19.3,'첫째 계좌<br><span class="r">실제 화면</span>']],
+    kf:[[19.3,1,540,540],[20.0,1,540,540],[20.8,1.1,540,600],[25.5,1.12,540,600]],
+    rings:[[20.1,22.8,90,290,470,610],[22.8,25.5,610,330,400,600]],
+    subs:[[19.3,22.8,'첫째 계좌는 지금<br><b>-2%</b>예요'],[22.8,25.5,'QLD가 -11%에서 -5%로 오를 때<br><b>3주 더</b> 샀어요']] },
+  { a:25.5, b:33, src:'fig4_future.png',
+    caps:[[25.5,'스무 살엔<br><span class="g">얼마?</span>']],
+    kf:[[25.5,1,540,540],[26.2,1,540,540],[27.0,1.1,540,600],[33,1.12,540,600]],
+    rings:[[26.3,29.5,425,450,230,460],[29.5,33,720,250,270,660]],
+    subs:[[25.5,29.5,'10년 넣고 10년 두면<br>연 7% 가정 <b>약 6,800만 원</b>'],[29.5,33,'연 10%면<br><b>1억</b>이 넘어요']] },
+  { a:33, b:38, src:'fig5_use.png',
+    caps:[[33,'쌓인 돈은<br><span class="g">어디에?</span>']],
+    kf:[[33,1,540,540],[33.7,1,540,540],[34.5,1.1,540,600],[38,1.12,540,600]],
+    rings:[[33.8,35.8,70,320,940,570],[35.8,38,553,616,457,270]],
+    subs:[[33,35.8,'집, 청약, 재개발'],[35.8,38,'대학 가면<br><b>자취방 보증금</b>까지']] },
+];
+FIGS.forEach(f=>{ const i=new Image(); i.src=f.src; });
+
+function camAt(kf,t){
+  let i=0; while(i<kf.length-1 && t>kf[i+1][0]) i++;
+  const A=kf[i], B=kf[Math.min(i+1,kf.length-1)];
+  const p = B[0]>A[0] ? ez((t-A[0])/(B[0]-A[0])) : 0;
+  return [1,2,3].map(j=>A[j]+(B[j]-A[j])*p);
+}
+function place(s,cx,cy){
+  const k=K*s, size=1080*k;
+  return {k, tx:cl(450-cx*k,900-size,0), ty:cl(450-cy*k,900-size,0)};
+}
+const $=id=>document.getElementById(id);
+
+window.renderAt = function(t){
+  $('bar').style.width = (cl(t/T)*1080)+'px';
+  let sub='';
+
+  // 훅 0~3
+  $('hook').style.opacity = 1-fin(t,HK-.25,.25);
+  $('h1').style.opacity = fin(t,.3,.25);
+  const s2 = cl((t-1.9)/.35);
+  $('h2').style.opacity = s2>0?1:0;
+  $('h2').style.transform = `scale(${s2>0 ? 1+0.25*(1-ez(s2)) : 1})`;
+  if (t<HK) sub = t<1.9 ? '매달 20만 원씩 아이 계좌에 넣으면' : '스무 살엔 <b>얼마</b>가 될까요?';
+
+  // 그림 장면 (이어지는 장면끼리는 레이어를 유지하고 그림만 새로 올린다)
+  const f = FIGS.find(f=>t>=f.a && t<f.b) || FIGS.find(f=>t>=f.a-.3 && t<f.b+.3);
+  if (f){
+    const adjIn = FIGS.some(g=>g.b===f.a), adjOut = FIGS.some(g=>g.a===f.b);
+    $('figs').style.opacity = Math.min(adjIn?1:fin(t,f.a), adjOut?1:1-fin(t,f.b-.3));
+    if ($('fig').getAttribute('src')!==f.src) $('fig').setAttribute('src',f.src);
+    const c = [...f.caps].reverse().find(c=>t>=c[0]) || f.caps[0];
+    if ($('cap').innerHTML!==c[1]) $('cap').innerHTML=c[1];
+    const cp = fin(t,c[0],.35);
+    $('cap').style.opacity = cp; $('cap').style.transform = `translateY(${(1-cp)*40}px)`;
+    const fp = fin(t,f.a,.45);
+    $('fig').style.opacity = fp;
+    const [s,cx,cy] = camAt(f.kf,t);
+    const {k,tx,ty} = place(s,cx,cy);
+    $('fig').style.transform = `translate(${tx}px,${ty+(1-fp)*120}px) scale(${k})`;
+    const r = f.rings.find(r=>t>=r[0]-.25 && t<r[1]);
+    const R = $('ring');
+    R.style.opacity = r ? win(t,r[0],r[1],.25)*(0.75+0.25*Math.abs(Math.cos((t-r[0])*3))) : 0;
+    if (r){ R.style.width=r[4]+'px'; R.style.height=r[5]+'px';
+      R.style.transform = `translate(${tx+r[2]*k}px,${ty+r[3]*k+(1-fp)*120}px) scale(${k})`; }
+    const sb = f.subs.find(x=>t>=x[0]&&t<x[1]); if (sb) sub=sb[2];
+  } else $('figs').style.opacity = 0;
+
+  // 반전 질문
+  $('ask').style.opacity = win(t,ASK[0],ASK[1],.2);
+  const qp = cl((t-ASK[0]-.3)/.4);
+  $('q').style.transform = `scale(${1+0.7*Math.sin(qp*Math.PI)}) rotate(${12*Math.sin(qp*Math.PI*3)}deg)`;
+  if (t>=ASK[0] && t<ASK[1]) sub = '';
+
+  // 마무리
+  $('outro').style.opacity = fin(t,OUT,.35);
+  $('o1').style.opacity = fin(t,OUT+.2,.4);
+  const o2 = fin(t,OUT+1.2,.35);
+  $('o2').style.opacity = o2; $('o2').style.transform = `translateY(${(1-o2)*40}px) scale(${1+0.04*Math.sin(Math.max(0,t-OUT-1.6)*4)})`;
+  if (t>=OUT) sub = '';
+
+  $('sub').parentNode.style.top = t<HK ? '1010px' : '1470px';
+  $('sub').innerHTML = sub; $('sub').style.display = sub?'inline-block':'none';
+};
+</script>
+<script>document.querySelectorAll('.hb').forEach(el=>el.insertAdjacentHTML('afterbegin',document.getElementById('hsvg').innerHTML));renderAt(0);</script>
+<script src="../../tools/watermark.js"></script>
+<script>document.querySelectorAll('[data-out="bg_clip.png"] .wm').forEach(e=>e.remove());</script>
+</body></html>
