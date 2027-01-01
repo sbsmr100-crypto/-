@@ -50,22 +50,23 @@
       <div style="font:700 52px 'Noto Sans KR';color:#99c2c6">유기정기금 · 자녀 2명</div>
       <div ><div class="bh" style="font-size:168px;line-height:1.08;margin-top:16px">매달</div>
       <div class="bh" style="font-size:168px;line-height:1.08;color:#fbbf24">20만 원</div></div>
-      <div  class="bh" style="font-size:112px;line-height:1.2;margin-top:30px;transform-origin:0 50%">스무 살엔 <span style="color:#2dd4bf">1억?</span></div>
+      <div  style="margin-top:40px;transform-origin:0 50%;display:inline-block;background:#2dd4bf;color:#0c1426;border-radius:24px;padding:10px 40px"><span class="bh" style="font-size:120px;line-height:1.15">26년 12월</span></div>
     </div>
 </div>
 <div class="v hb" data-out="cover2.png">
   <div class="abs" style="left:90px;right:90px;top:220px;color:#fff">
-    <div style="font:700 60px 'Noto Sans KR';color:#99c2c6">아이 계좌에 넣은 원금</div>
-    <div class="bh" style="font-size:150px;line-height:1.05;margin-top:10px">2,400만</div>
-    <div class="bh" style="font-size:90px;line-height:1;color:#99c2c6;margin:20px 0">↓ 20년 뒤</div>
-    <div class="bh" style="font-size:190px;line-height:1.05;color:#fbbf24">1억?</div>
+    <div style="font:700 60px 'Noto Sans KR';color:#99c2c6">26년 12월 · 매달 20만 원</div>
+    <div style="font:700 64px 'Noto Sans KR';margin-top:40px">👧 첫째</div>
+    <div class="bh" style="font-size:190px;line-height:1.05;color:#fbbf24">620만</div>
+    <div style="font:700 64px 'Noto Sans KR';margin-top:30px">👦 둘째</div>
+    <div class="bh" style="font-size:150px;line-height:1.05;color:#2dd4bf">180만</div>
   </div>
 </div>
 <div class="v hb" data-out="cover3.png">
   <div class="abs" style="left:90px;right:90px;top:240px;color:#fff">
     <div style="font:700 60px 'Noto Sans KR';color:#2dd4bf">자녀 계좌 공개</div>
     <div class="bh" style="font-size:140px;line-height:1.18;margin-top:20px">마이너스여도<br><span style="color:#fbbf24">3주 더</span><br>샀습니다</div>
-    <div style="display:inline-block;margin-top:40px;background:#e11d48;font:900 54px 'Noto Sans KR';padding:12px 30px;border-radius:16px">매달 20만 원 유기정기금</div>
+    <div style="display:inline-block;margin-top:40px;background:#e11d48;font:900 54px 'Noto Sans KR';padding:12px 30px;border-radius:16px">26년 12월 유기정기금</div>
   </div>
 </div>
 <div class="v" id="stage">
@@ -75,7 +76,7 @@
       <div style="font:700 52px 'Noto Sans KR';color:#99c2c6">유기정기금 · 자녀 2명</div>
       <div id="h1"><div class="bh" style="font-size:168px;line-height:1.08;margin-top:16px">매달</div>
       <div class="bh" style="font-size:168px;line-height:1.08;color:#fbbf24">20만 원</div></div>
-      <div id="h2" class="bh" style="font-size:112px;line-height:1.2;margin-top:30px;transform-origin:0 50%">스무 살엔 <span style="color:#2dd4bf">1억?</span></div>
+      <div id="h2" style="margin-top:40px;transform-origin:0 50%;display:inline-block;background:#2dd4bf;color:#0c1426;border-radius:24px;padding:10px 40px"><span class="bh" style="font-size:120px;line-height:1.15">26년 12월</span></div>
     </div>
     <div class="wmv">@NTL</div>
   </div>
@@ -93,17 +94,17 @@
       <div style="font:700 56px 'Noto Sans KR';color:#99c2c6">매달 기록하고 있어요</div>
       <div class="bh" id="o1" style="font-size:118px;line-height:1.22;margin-top:24px">자녀 매매일지가<br><span style="color:#fbbf24">궁금하다면?</span></div>
       <div id="o2" style="margin-top:56px;display:inline-block;background:#ffc53d;color:#111;font:900 56px 'Noto Sans KR';padding:18px 36px;border-radius:18px">👉 네이버 블로그 방문</div>
-      <div style="margin-top:50px;color:#8aa3ad;font:500 32px/1.5 'Noto Sans KR'">미래 금액은 가정 수익률로 단순 계산한 예시<br>투자 권유가 아닌 개인 기록입니다</div>
+      <div style="margin-top:50px;color:#8aa3ad;font:500 32px/1.5 'Noto Sans KR'">종목은 개인 선택이며<br>투자 권유가 아닌 개인 기록입니다</div>
     </div>
     <div class="wmv">@NTL</div>
   </div>
   <div class="sub"><span id="sub"></span></div>
 </div>
 <script>
-const T = 43;
+const T = 35.5;
 const HK = 3.5;
 const ASK = [17.5, 19.3];
-const OUT = 38;
+const OUT = 30.5;
 const K = 900 / 1080;
 const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ez = x=>{ x=cl(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; };
@@ -126,16 +127,11 @@ const FIGS = [
     kf:[[19.3,1,540,540],[20.0,1,540,540],[20.8,1.1,540,600],[25.5,1.12,540,600]],
     rings:[[20.1,22.8,90,290,470,610],[22.8,25.5,610,330,400,600]],
     subs:[[19.3,22.8,'첫째 계좌는 지금<br><b>-2%</b>예요'],[22.8,25.5,'QLD가 -11%에서 -5%로 오를 때<br><b>3주 더</b> 샀어요']] },
-  { a:25.5, b:33, src:'fig4_future.png',
-    caps:[[25.5,'스무 살엔<br><span class="g">얼마?</span>']],
-    kf:[[25.5,1,540,540],[26.2,1,540,540],[27.0,1.1,540,600],[33,1.12,540,600]],
-    rings:[[26.3,29.5,425,450,230,460],[29.5,33,720,250,270,660]],
-    subs:[[25.5,29.5,'10년 넣고 10년 두면<br>연 7% 가정 <b>약 6,800만 원</b>'],[29.5,33,'연 10%면<br><b>1억</b>이 넘어요']] },
-  { a:33, b:38, src:'fig5_use.png',
-    caps:[[33,'쌓인 돈은<br><span class="g">어디에?</span>']],
-    kf:[[33,1,540,540],[33.7,1,540,540],[34.5,1.1,540,600],[38,1.12,540,600]],
-    rings:[[33.8,35.8,70,320,940,570],[35.8,38,553,616,457,270]],
-    subs:[[33,35.8,'집, 청약, 재개발'],[35.8,38,'대학 가면<br><b>자취방 보증금</b>까지']] },
+  { a:25.5, b:30.5, src:'fig5_use.png',
+    caps:[[25.5,'쌓인 돈은<br><span class="g">어디에?</span>']],
+    kf:[[25.5,1,540,540],[26.2,1,540,540],[27.0,1.1,540,600],[30.5,1.12,540,600]],
+    rings:[[26.3,28.3,70,320,940,570],[28.3,30.5,553,616,457,270]],
+    subs:[[25.5,28.3,'쌓인 돈은 집, 청약, 재개발'],[28.3,30.5,'대학 가면<br><b>자취방 보증금</b>까지']] },
 ];
 FIGS.forEach(f=>{ const i=new Image(); i.src=f.src; });
 
@@ -158,10 +154,10 @@ window.renderAt = function(t){
   // 훅 0~3
   $('hook').style.opacity = 1-fin(t,HK-.25,.25);
   $('h1').style.opacity = fin(t,.3,.25);
-  const s2 = cl((t-1.9)/.35);
+  const s2 = cl((t-0.8)/.35);
   $('h2').style.opacity = s2>0?1:0;
   $('h2').style.transform = `scale(${s2>0 ? 1+0.25*(1-ez(s2)) : 1})`;
-  if (t<HK) sub = t<1.9 ? '매달 20만 원씩 아이 계좌에 넣으면' : '스무 살엔 <b>얼마</b>가 될까요?';
+  if (t<HK) sub = t<1.9 ? '매달 20만 원, 아이 계좌 증여' : '<b>26년 12월</b> 기록입니다';
 
   // 그림 장면 (이어지는 장면끼리는 레이어를 유지하고 그림만 새로 올린다)
   const f = FIGS.find(f=>t>=f.a && t<f.b) || FIGS.find(f=>t>=f.a-.3 && t<f.b+.3);
