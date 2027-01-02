@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/ntl_frame.css"></head><body>
+<!-- NTL 확정 틀: 칩·발행 월·제목(<b>는 강조 한 단어)·보조 문구·data-scene 만 바꾼다. 장면은 tools/ntl_scenes.js -->
+<div class="nt" data-out="thumb1.png"><div class="band t"></div><div class="band b"></div><div class="win" data-scene="payslip"></div><div class="chip">주제명</div><div class="date">2027.01</div>
+  <div class="head">숫자형 첫 줄<br>둘째 줄 <b>강조</b></div><div class="sub">보조 한 줄</div><div class="stamp">NTL</div></div>
+<div class="nt" data-out="thumb2.png"><div class="band t"></div><div class="band b"></div><div class="win" data-scene="coin_stairs"></div><div class="chip">주제명</div><div class="date">2027.01</div>
+  <div class="head">질문형 첫 줄<br><b>강조</b> 둘째 줄?</div><div class="sub">보조 한 줄</div><div class="stamp">NTL</div></div>
+<div class="nt" data-out="thumb3.png"><div class="band t"></div><div class="band b"></div><div class="win" data-scene="cal_envelope"></div><div class="chip">주제명</div><div class="date">2027.01</div>
+  <div class="head">감정형 첫 줄<br>둘째 줄 <b>강조</b></div><div class="sub">보조 한 줄</div><div class="stamp">NTL</div></div>
+<!-- 빈 판(글자 없음): 장면 이름을 위와 같게 -->
+<div class="nt" data-out="bg1.png"><div class="band t"></div><div class="band b"></div><div class="win" data-scene="payslip"></div><div class="stamp">NTL</div></div>
+<div class="nt" data-out="bg2.png"><div class="band t"></div><div class="band b"></div><div class="win" data-scene="coin_stairs"></div><div class="stamp">NTL</div></div>
+<div class="nt" data-out="bg3.png"><div class="band t"></div><div class="band b"></div><div class="win" data-scene="cal_envelope"></div><div class="stamp">NTL</div></div>
+<script src="../../tools/ntl_scenes.js"></script><script>document.querySelectorAll('[data-scene]').forEach(e=>e.innerHTML=ntlScene(e.dataset.scene))</script>
+</body></html>
