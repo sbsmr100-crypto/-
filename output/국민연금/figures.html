@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+.fig{width:1080px;height:1080px;position:relative;box-sizing:border-box;padding:80px;color:#1d3557;font-family:'Noto Sans KR',sans-serif;letter-spacing:-.02em;
+ background:#f7f7f2;background-image:linear-gradient(#e6e6dc 1px,transparent 1px),linear-gradient(90deg,#e6e6dc 1px,transparent 1px);background-size:40px 40px}
+.t{font-family:'Black Han Sans';font-size:76px;line-height:1.15}
+.num{font-family:'Nanum Gothic Coding',monospace;font-weight:700}
+.c{color:#e76f51}.m{color:#2a9d8f}.s{color:#6c757d}
+.src{position:absolute;left:80px;right:80px;bottom:70px;font-size:22px;color:#6c757d;background:#f7f7f2;padding-top:12px;border-top:2px solid #1d3557}
+.card{background:#fff;border:3px solid #1d3557;border-radius:12px;padding:24px 28px}
+.hand{font-family:'Gaegu';font-weight:700;letter-spacing:-.04em}
+</style></head><body>
+
+<!-- b1 계단 -->
+<div class="fig" data-out="b1_rate.png" data-wm="dark">
+  <div class="t">보험료율,<br><span class="c">2033년까지 매년 +0.5%p</span></div>
+  <svg id="steps" width="920" height="520" style="position:absolute;left:80px;top:330px" font-family="Noto Sans KR"></svg>
+  <div class="src">출처: 국민연금법(2025 개정), 보건복지부 2026.12.30 · 막대는 7%부터 표시</div>
+</div>
+
+<!-- b2 명세서 표 -->
+<div class="fig" data-out="b2_salary.png" style="background:#fff;background-image:none" data-wm="dark">
+  <div class="t">내 월급이면<br><span class="c">얼마 더 빠질까</span></div>
+  <div class="card" style="position:absolute;left:80px;right:80px;top:330px;padding:0;overflow:hidden;border-width:3px">
+    <table style="width:100%;border-collapse:collapse;font-size:29px;text-align:right">
+      <tr style="background:#1d3557;color:#fff;font-size:24px"><th style="text-align:left;padding:16px 20px">월 소득</th><th>2026 (4.75%)</th><th>2027 (5%)</th><th>월 ↑</th><th style="padding-right:20px">연 ↑</th></tr>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="hand c" style="position:absolute;left:90px;top:885px;font-size:34px">지역가입자(319만 원): 30만 3,050원 → 31만 9,000원 (월 +1만 5,950원)</div>
+  <div class="src">본인 부담 = 기준소득월액 × 본인 몫(단순 계산) · 319만 원은 정부 예시 · 상한 659만 원</div>
+</div>
+
+<!-- b3 크레딧 -->
+<div class="fig" data-out="b3_credit.png" data-wm="dark">
+  <div class="t">군대·둘째 출산,<br><span class="m">연금이 더 붙는다</span></div>
+  <div style="position:absolute;left:80px;right:80px;top:330px;display:grid;gap:40px">
+    <div><div style="font-size:34px;font-weight:900">군복무 크레딧 <span class="s" style="font-size:26px;font-weight:500">12개월 → 복무 기간 전체</span></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:12px"><div style="width:290px;height:54px;background:#adb5bd;border-radius:6px"></div><span class="num s" style="font-size:32px">25,740원</span></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px"><div style="width:435px;height:54px;background:#2a9d8f;border-radius:6px"></div><span class="num m" style="font-size:38px">38,620원</span></div></div>
+    <div><div style="font-size:34px;font-weight:900">둘째 출산 크레딧 <span class="s" style="font-size:26px;font-weight:500">12개월 → 15개월</span></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:12px"><div style="width:520px;height:54px;background:#adb5bd;border-radius:6px"></div><span class="num s" style="font-size:32px">68,660원</span></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px"><div style="width:585px;height:54px;background:#2a9d8f;border-radius:6px"></div><span class="num m" style="font-size:38px">77,240원</span></div></div>
+  </div>
+  <div class="hand s" style="position:absolute;left:90px;top:860px;font-size:34px">회색 = 기존, 초록 = 2027년부터 · 늘어나는 월 연금액(정부 계산)</div>
+  <div class="src">출처: 보건복지부 2026.12.30 '2027년 달라지는 국민연금'(뉴시스 보도) · 적용 대상 세부는 공단 확인</div>
+</div>
+
+<!-- b4 지원 -->
+<div class="fig" data-out="b4_support.png" data-wm="dark">
+  <div class="t">청년·저소득층<br><span class="m">보험료 지원도 넓어졌다</span></div>
+  <div style="position:absolute;left:80px;right:80px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div class="card"><div style="font-size:28px;font-weight:900">만 18세 첫 보험료</div><div class="num m" style="font-size:86px;line-height:1.2">1개월</div><div style="font-size:26px">국가가 대신 납부<br>첫 대상 <b>2009년생</b></div><div class="s" style="font-size:24px;margin-top:10px">사전 신청 14만 130명</div></div>
+    <div class="card"><div style="font-size:28px;font-weight:900">저소득 지역가입자</div><div class="num c" style="font-size:72px;line-height:1.3">49,950원</div><div style="font-size:26px">월 최대 보험료 지원</div><div class="s" style="font-size:24px;margin-top:10px">대상: 기준소득 80만 → <b style="color:#1d3557">100만 원 미만</b></div></div>
+  </div>
+  <div class="hand" style="position:absolute;left:90px;top:780px;font-size:38px">+ 2026년 이후 가입기간부터 소득대체율 <span class="c">43%</span></div>
+  <div class="src">출처: 보건복지부 2026.12.30 발표(뉴시스) · 지원 요건(사업·금융소득 기준)은 공단 확인</div>
+</div>
+
+<!-- b5 인상액 -->
+<div class="fig" data-out="b5_raise.png" style="background:#fff;background-image:none" data-wm="dark">
+  <div class="t">받는 사람은<br><span class="m">물가 2.7%만큼 ↑</span></div>
+  <div id="raise" style="position:absolute;left:80px;right:80px;top:340px;display:grid;gap:26px"></div>
+  <div class="hand s" style="position:absolute;left:90px;top:860px;font-size:34px">연금액 × 2.7% 단순 계산 · 정확한 조정률은 공단 고지 확인</div>
+  <div class="src">근거: 2026년 소비자물가 상승률 2.7%(국가데이터처 2026.12.31) · 연금액은 전년도 물가만큼 조정</div>
+</div>
+
+<!-- b6 조기수령 -->
+<div class="fig" data-out="b6_early.png" data-wm="dark">
+  <div class="t">일찍 받으면<br><span class="c">평생 깎인다</span></div>
+  <div style="position:absolute;left:80px;width:480px;top:330px">
+    <div style="font-size:30px;font-weight:900;margin-bottom:12px">당긴 기간별 받는 비율</div>
+    <div id="early" style="display:grid;gap:12px"></div>
+  </div>
+  <div class="card" style="position:absolute;left:610px;right:80px;top:330px">
+    <div style="font-size:28px;font-weight:900;margin-bottom:12px">출생연도별 수령 나이</div>
+    <table style="width:100%;font-size:28px;border-collapse:collapse">
+      <tr><td style="padding:10px 0">1957~60년생</td><td class="num" style="text-align:right">62세</td></tr>
+      <tr style="background:#fdf0eb"><td style="padding:10px 0">1961~64년생</td><td class="num c" style="text-align:right">63세</td></tr>
+      <tr><td style="padding:10px 0">1965~68년생</td><td class="num" style="text-align:right">64세</td></tr>
+      <tr><td style="padding:10px 0">1969년생~</td><td class="num" style="text-align:right">65세</td></tr>
+    </table>
+    <div class="hand c" style="font-size:30px;margin-top:10px">1964년생, 올해부터 수령!</div>
+  </div>
+  <div class="src">근거: 국민연금법 조기노령연금(1년당 6% 감액, 최대 5년) · 노령연금 수급개시연령</div>
+</div>
+
+<script>
+// b1 계단
+const R=[2025,9.0],Y=[[2025,9],[2026,9.5],[2027,10],[2028,10.5],[2029,11],[2030,11.5],[2031,12],[2032,12.5],[2033,13]];
+let g='';Y.forEach(([y,r],i)=>{const h=(r-7)*70,x=i*102,yy=460-h;g+=`<rect x="${x}" y="${yy}" width="86" height="${h}" rx="6" fill="${y==2027?'#e76f51':y<2027?'#adb5bd':'#1d3557'}" opacity="${y>2027?.55:1}"/><text x="${x+43}" y="${yy-12}" text-anchor="middle" font-size="${y==2027?34:26}" font-weight="900" fill="${y==2027?'#e76f51':'#1d3557'}">${r}%</text><text x="${x+43}" y="500" text-anchor="middle" font-size="22" fill="#6c757d">${y}</text>`});
+g+='<text x="306" y="40" font-size="30" font-weight="900" fill="#e76f51" text-anchor="middle">▼ 올해</text>';
+document.getElementById('steps').innerHTML=g;
+// b2 표
+const f=n=>n.toLocaleString('ko-KR');
+const S=[[200,95000,100000],[300,142500,150000],[319,151520,159500],[400,190000,200000],[500,237500,250000],[659,313025,329500]];
+document.getElementById('rows').innerHTML=S.map(([m,a,b],i)=>`<tr style="border-top:2px solid #e9ecef;${m==319?'background:#fdf0eb':''}"><td style="text-align:left;padding:16px 20px;font-weight:900">${m}만 원${m==659?' <span style="font-size:20px;color:#6c757d">(상한)</span>':''}</td><td class="num" style="color:#6c757d">${f(a)}</td><td class="num">${f(b)}</td><td class="num" style="color:#e76f51">+${f(b-a)}</td><td class="num" style="padding-right:20px">+${f((b-a)*12)}</td></tr>`).join('');
+// b5
+const P=[[60,16200],[100,27000],[150,40500],[200,54000]];
+document.getElementById('raise').innerHTML=P.map(([m,r])=>`<div style="display:flex;align-items:center;gap:20px"><div style="width:190px;font-size:32px;font-weight:900">월 ${m}만 원</div><div style="height:60px;width:${r/54000*470}px;background:#2a9d8f;border-radius:6px"></div><div class="num m" style="font-size:40px">+${f(r)}원</div></div>`).join('');
+// b6
+document.getElementById('early').innerHTML=[[0,100],[1,94],[2,88],[3,82],[4,76],[5,70]].map(([y,p])=>`<div style="display:flex;align-items:center;gap:12px"><div style="width:110px;font-size:26px">${y?y+'년 당김':'제때'}</div><div style="height:44px;width:${p*2.7}px;background:${y?'#e76f51':'#1d3557'};opacity:${y?1-(y*0.08):1};border-radius:5px"></div><div class="num" style="font-size:30px">${p}%</div></div>`).join('');
+</script>
+<script src="../../tools/watermark.js"></script>
+</body></html>
