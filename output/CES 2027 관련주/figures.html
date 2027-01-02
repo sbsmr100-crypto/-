@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/thumb_base.css">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet">
+<style>
+.fig{width:1080px;height:1080px;position:relative;box-sizing:border-box;padding:70px 72px;color:#14213d;font-family:'Noto Sans KR',sans-serif;letter-spacing:-.02em;background:#fffdf5}
+.k{display:inline-block;background:#ffd23f;border-radius:999px;padding:8px 22px;font-size:26px;font-weight:900}
+.t{font-family:'Jua';font-size:66px;line-height:1.2;margin-top:16px}
+.d{font-size:28px;color:#5b6475;margin-top:10px;font-weight:500}
+.src{position:absolute;left:72px;right:150px;bottom:34px;font-size:21px;line-height:1.4;color:#5b6475}
+.b{position:absolute;left:72px;right:72px}
+.hand{font-family:'Gaegu';font-weight:700}
+table{width:100%;border-collapse:separate;border-spacing:8px;table-layout:fixed}
+th{font-size:25px;font-weight:700;color:#5b6475;line-height:1.3;padding-bottom:4px}
+td{text-align:center;border-radius:12px;height:96px;font-size:38px;font-weight:900}
+td.n{text-align:left;font-size:32px}
+td small{display:block;font-size:21px;font-weight:500;color:#5b6475}
+</style></head><body>
+
+<div class="fig" data-out="fig1_schedule.png" data-wm="dark"><span class="k">한국 시간 일정</span><div class="t">개막보다 먼저 볼 발표 3개</div>
+<div class="b" id="tl" style="top:270px"></div>
+<div class="src">자료: LG전자·기아 발표, 언론 보도(2026.12) · 현지 시각 + 17시간</div></div>
+
+<div class="fig" data-out="fig2_stocks.png" data-wm="dark"><span class="k">관련주 5</span><div class="t">누가 무엇을 들고 나가나</div>
+<div class="b" id="cards" style="top:236px;display:grid;gap:16px"></div>
+<div class="src">자료: 각 사 발표·언론 보도(2026.12) · 삼성전자 휴머노이드는 보도 단계<br>주가는 2026.12.30 종가</div></div>
+
+<div class="fig" data-out="fig3_window.png" data-wm="dark" style="background:#fff7d6"><span class="k" style="background:#14213d;color:#ffd23f">계산 방법 메모</span>
+<div class="hand" style="font-size:78px;line-height:1.15;margin-top:20px">세 구간으로 잘라서 봤어요</div>
+<svg class="b" style="left:72px;top:290px" width="936" height="600" font-family="Gaegu" font-weight="700" fill="#14213d">
+<path d="M40 190 H896" stroke="#14213d" stroke-width="5"/>
+<g id="seg"></g>
+<path d="M60 400 q-34 90 30 128" fill="none" stroke="#14213d" stroke-width="4"/>
+<text x="110" y="465" font-size="42">작년도 올해도 1월 6일 개막!</text><text x="110" y="522" font-size="42">그래서 출발점이 둘 다 '12월 30일 폐장 종가'</text></svg>
+<div class="src">모두 종가 기준 · 개막일 등락은 '행사 기간'에 포함</div></div>
+
+<div class="fig" data-out="fig4_return.png" data-wm="dark"><span class="k">CES 2026 수익률</span><div class="t">행사보다 끝난 뒤가 더 올랐다</div>
+<div class="d">빨강 = 상승, 파랑 = 하락 · 색이 진할수록 폭이 큼</div><div class="b" id="heat" style="top:290px"></div>
+<div class="src">자료: 네이버페이 증권 종가(수정주가)로 직접 계산 · 2025.12.30~2026.1.16<br>합계는 첫날 종가와 마지막 날 종가를 바로 비교한 값</div></div>
+
+<div class="fig" data-out="fig5_market.png" data-wm="dark"><span class="k">시장과 비교</span><div class="t">코스피도 14.9% 올랐던 시기</div>
+<div class="d">2025.12.30 → 2026.1.16 누적 수익률</div><svg class="b" id="bars" style="left:72px;top:300px" width="936" height="620" font-family="Noto Sans KR"></svg>
+<div class="src">자료: 네이버페이 증권 종가로 직접 계산 · 로보티즈는 코스닥 종목<br>(같은 기간 코스닥 +3.1%)</div></div>
+
+<div class="fig" data-out="fig6_target.png" data-wm="dark"><span class="k">작년 수익률 대입</span><div class="t">올해 똑같이 움직인다면</div>
+<div class="d">12월 30일 종가 × (1 + 작년 누적 수익률)</div><div class="b" id="target" style="top:300px"></div>
+<div class="src">100원 단위 반올림 · 예측이 아니라 단순 대입값입니다<br>자료: 네이버페이 증권 종가로 직접 계산</div></div>
+
+<div class="fig" data-out="fig7_3years.png" data-wm="dark"><span class="k">3년 검산</span><div class="t">같은 CES, 해마다 달랐다</div>
+<div class="d">개막 일주일 전 → 폐막 일주일 후 누적 수익률</div><div class="b" id="y3" style="top:290px"></div>
+<div class="src">자료: 네이버페이 증권 종가로 직접 계산 · 2024년은 1/2→1/19,<br>2025년은 2024.12.30→1/17, 2026년은 2025.12.30→1/16</div></div>
+
+<script>
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString('ko-KR'),s=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
+// 0 = 회색, 상승 빨강·하락 파랑. 20%에서 가장 진함
+const mix=(v,m=20)=>{const k=Math.min(1,Math.abs(v)/m)*.62+(Math.abs(v)<.05?0:.06),a=[238,238,236],b=v>=0?[226,62,52]:[38,104,200];return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k))})`};
+$('tl').innerHTML=[['1/5 (화)','낮 12:00','삼성전자 더 퍼스트 룩','장중에 발표 → 당일 주가에 바로 반영'],['1/6 (수)','새벽 1:00','LG전자 월드 프리미어','두 발로 걷는 클로이드 첫 공개'],['1/6 (수)','오전 6:00','기아 미디어데이','PBV 콘셉트카 4종, 새 물류 로봇'],['1/7 (목)','새벽','CES 2027 전시 개막','현지 1월 6~9일, 라스베이거스']].map(([d,h,a,b],i)=>`<div style="display:flex;gap:28px;height:178px"><div style="width:190px;text-align:right"><div style="font-size:36px;font-weight:900">${d}</div><div style="font-size:28px;color:#5b6475">${h}</div></div><div style="position:relative;width:34px"><div style="position:absolute;left:14px;top:20px;bottom:${i==3?'120px':'-20px'};width:5px;background:#14213d"></div><div style="position:absolute;left:1px;top:10px;width:22px;height:22px;border-radius:50%;background:${i==3?'#14213d':'#ffd23f'};border:5px solid #14213d"></div></div><div><div style="font-size:40px;font-weight:900">${a}</div><div style="font-size:28px;color:#5b6475">${b}</div></div></div>`).join('');
+$('cards').innerHTML=[['삼성전자',176500,'완성 로봇','자체 개발 휴머노이드 2종 공개(보도)'],['LG전자',169000,'완성 로봇','두 발로 걷는 집안일 로봇 클로이드'],['기아',108600,'물류 로봇','아틀라스 활용 배송, PBV 콘셉트카 4종'],['현대모비스',464000,'로봇 부품','로봇 관절(액추에이터)과 로봇 손'],['로보티즈',289000,'로봇 전문','첫 단독 부스, 휴머노이드 AI 사피엔스']].map(([n,p,k,w])=>`<div style="display:grid;grid-template-columns:230px 1fr;align-items:center;background:#fff;border:3px solid #14213d;border-radius:18px;padding:16px 26px;height:94px"><div><div style="font-size:36px;font-weight:900">${n}</div><div style="font-size:24px;color:#5b6475">${f(p)}원</div></div><div><span style="font-size:22px;font-weight:900;background:#ffd23f;border-radius:8px;padding:3px 12px">${k}</span><div style="font-size:30px;font-weight:700;margin-top:6px">${w}</div></div></div>`).join('');
+$('seg').innerHTML=[[60,'12/30'],[330,'1/5'],[610,'1/9'],[880,'1/16']].map(([x,d])=>`<circle cx="${x}" cy="190" r="15" fill="#ffd23f" stroke="#14213d" stroke-width="5"/><text x="${x}" y="245" text-anchor="middle" font-size="42">${d}</text>`).join('')+[[195,'① 개막 전 1주','기대감'],[470,'② 행사 기간','발표'],[745,'③ 폐막 후 1주','평가']].map(([x,a,b])=>`<text x="${x}" y="105" text-anchor="middle" font-size="42">${a}</text><text x="${x}" y="152" text-anchor="middle" font-size="34" fill="#5b6475">${b}</text>`).join('')+`<text x="470" y="320" text-anchor="middle" font-size="34" fill="#5b6475">올해는 1/5 · 1/8 · 1/15 종가로 확인하면 돼요</text>`;
+const P={'삼성전자':[15.2,15.9,24.2],'LG전자':[1.2,-3.0,7.1],'기아':[.7,9.4,24.1],'현대모비스':[-.3,7.1,15.5],'로보티즈':[.6,-7.3,-1.3]};
+const H=[['삼성전자',15.2,.7,7.1,24.2],['LG전자',1.2,-4.2,10.4,7.1],['기아',.7,8.6,13.4,24.1],['현대모비스',-.3,7.4,7.9,15.5],['로보티즈',.6,-7.8,6.4,-1.3]];
+const tb=(h,r,hl)=>`<table><colgroup><col style="width:200px"></colgroup><tr>${h.map((x,i)=>`<th style="${i?'':'text-align:left'}">${x}</th>`).join('')}</tr>${r.map(x=>`<tr><td class="n">${x[0]}</td>${x.slice(1).map((v,i)=>`<td style="background:${mix(v)};${i==hl?'outline:4px solid #14213d;outline-offset:-4px':''}">${s(v)}</td>`).join('')}</tr>`).join('')}</table>`;
+$('heat').innerHTML=tb(['','개막 전<br>1주','행사<br>기간','폐막 후<br>1주','합계'],H,3);
+$('y3').innerHTML=tb(['','CES<br>2024','CES<br>2025','CES<br>2026'],[['삼성전자',-6.2,.9,24.2],['LG전자',-9.5,.2,7.1],['기아',-10.2,.8,24.1],['현대모비스',-15.4,6.8,15.5],['로보티즈',-.2,51.6,-1.3]],-1);
+let g='';const X=v=>260+v*20;[['삼성전자',24.2],['기아',24.1],['현대모비스',15.5],['LG전자',7.1],['로보티즈',-1.3]].forEach(([n,v],i)=>{const y=70+i*106,w=Math.abs(v)*20;g+=`<text x="0" y="${y+40}" font-size="34" font-weight="900" fill="#14213d">${n}</text><rect x="${v<0?X(v):X(0)}" y="${y}" width="${w}" height="56" rx="5" fill="${v>14.9?'#e23e34':v>0?'#eea69f':'#2668c8'}"/><text x="${v<0?X(0)+14:X(v)+14}" y="${y+41}" font-size="34" font-weight="900" fill="#14213d" ${v>15&&v<16?'':''}>${s(v)}</text>`});
+g+=`<path d="M${X(0)} 50 V590" stroke="#14213d" stroke-width="3"/><path d="M${X(14.9)} 50 V590" stroke="#14213d" stroke-width="4" stroke-dasharray="10 8"/><text x="${X(14.9)}" y="32" text-anchor="middle" font-size="30" font-weight="900" fill="#14213d">코스피 +14.9%</text>`;$('bars').innerHTML=g;
+$('target').innerHTML=`<table><colgroup><col style="width:190px"></colgroup><tr><th></th><th>지금<br>12/30</th><th>개막 직전<br>1/5</th><th>폐막 무렵<br>1/8</th><th style="color:#14213d;font-weight:900">일주일 뒤<br>1/15</th></tr>${[['삼성전자',176500,203300,204600,219200],['LG전자',169000,171000,163900,181000],['기아',108600,109300,118800,134700],['현대모비스',464000,462800,497000,536200],['로보티즈',289000,290700,268000,285100]].map(r=>`<tr><td class="n">${r[0]}</td>${r.slice(1).map((v,i)=>`<td style="font-size:31px;background:${i==3?'#ffd23f':i?'#f3efe0':'#fff'}">${f(v)}${i?`<small style="${i==3?'color:#14213d':''}">${s(P[r[0]][i-1])}</small>`:'<small>원</small>'}</td>`).join('')}</tr>`).join('')}</table>`;
+</script><script src="../../tools/watermark.js"></script></body></html>

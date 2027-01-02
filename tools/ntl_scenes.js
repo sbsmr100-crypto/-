@@ -11,6 +11,7 @@ const defs=`<defs>
  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d4a017"/></linearGradient>
 </defs>`;
 const coin=(x,y,r=34)=>`<g filter="url(#sh)"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#gold)"/><circle cx="${x}" cy="${y}" r="${r*.72}" fill="none" stroke="#c48f10" stroke-width="4"/></g>`;
+const robotHand=(x,y,k)=>`<g filter="url(#sh)" transform="translate(${x},${y}) scale(${k}) rotate(8)">${[[-72,-104,-10,1],[-26,-128,-3,1.1],[22,-124,4,1.06],[68,-98,11,.9]].map(([a,b,r,l])=>`<g transform="translate(${a},-50) rotate(${r}) scale(1,${l})"><rect x="-18" y="-64" width="36" height="66" rx="14" fill="#f4f6f8" stroke="#14213d" stroke-width="5"/><rect x="-16" y="-122" width="32" height="56" rx="14" fill="#f4f6f8" stroke="#14213d" stroke-width="5"/><circle cy="-64" r="10" fill="#ffd23f" stroke="#14213d" stroke-width="4"/></g>`).join('')}<g transform="translate(-92,40) rotate(-52)"><rect x="-18" y="-74" width="36" height="78" rx="15" fill="#f4f6f8" stroke="#14213d" stroke-width="5"/><circle cy="0" r="12" fill="#ffd23f" stroke="#14213d" stroke-width="4"/></g><rect x="-96" y="-54" width="190" height="160" rx="34" fill="#f4f6f8" stroke="#14213d" stroke-width="6"/><circle cy="24" r="36" fill="#14213d"/><circle cy="24" r="19" fill="#4cc9f0"/><rect x="-54" y="106" width="108" height="34" fill="#8d99ae" stroke="#14213d" stroke-width="5"/><rect x="-66" y="138" width="132" height="190" rx="16" fill="#f4f6f8" stroke="#14213d" stroke-width="6"/></g>`;
 const S={};
 S.card_basket=()=>{let g=`<rect width="${W}" height="${H}" fill="url(#linen)"/>`;
  // 장바구니(천 가방)
@@ -56,6 +57,26 @@ S.dogtag_book=()=>{let g=`<rect width="${W}" height="${H}" fill="#e9eddc"/>`;
  g+=`<path d="M120 60 Q260 220 330 300" fill="none" stroke="#8d99ae" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/>`;
  g+=`<g filter="url(#sh)" transform="translate(220,260) rotate(-16)"><rect width="250" height="150" rx="44" fill="#b8c0c8" stroke="#6c757d" stroke-width="6"/><circle cx="36" cy="75" r="13" fill="#e9eddc" stroke="#6c757d" stroke-width="4"/>${[44,70,96].map(y=>`<rect x="76" y="${y}" width="${R(110,140)}" height="12" rx="4" fill="#6c757d"/>`).join('')}</g>`;
  g+=`<g filter="url(#sh)" transform="translate(150,360) rotate(10)"><rect width="250" height="150" rx="44" fill="#ced4da" stroke="#6c757d" stroke-width="6"/><circle cx="36" cy="75" r="13" fill="#e9eddc" stroke="#6c757d" stroke-width="4"/>${[50,80].map(y=>`<rect x="76" y="${y}" width="${R(100,140)}" height="12" rx="4" fill="#6c757d"/>`).join('')}</g>`;
+ return g};
+S.robot_chart=()=>{let g=`<rect width="${W}" height="${H}" fill="#dfe6ec"/>`;
+ // 캔들 차트 출력물 + 로봇 손
+ g+=`<g filter="url(#sh)" transform="translate(70,110) rotate(-4)"><rect width="520" height="400" rx="8" fill="#fff"/>${[90,160,230,300].map(y=>`<path d="M30 ${y}h460" stroke="#e6eaee" stroke-width="3"/>`).join('')}
+  ${[[300,40,1],[285,34,1],[290,30,0],[262,46,1],[250,34,1],[256,30,0],[214,56,1],[190,44,1],[150,60,1],[112,56,1]].map(([y,h,u],i)=>`<path d="M${62+i*45} ${y-16}v${h+32}" stroke="${u?'#e23e34':'#2668c8'}" stroke-width="5"/><rect x="${48+i*45}" y="${y}" width="28" height="${h}" rx="3" fill="${u?'#e23e34':'#2668c8'}"/>`).join('')}</g>`;
+ g+=robotHand(765,410,.9);
+ return g};
+S.robot_parts=()=>{let g=`<rect width="${W}" height="${H}" fill="#2c3e50"/>`;
+ // 분해해 늘어놓은 로봇 부품
+ const gear=(x,y,r,c)=>`<g filter="url(#sh)" transform="translate(${x},${y})">${Array.from({length:12},(_,i)=>`<rect x="-11" y="${-r-14}" width="22" height="30" rx="4" fill="${c}" transform="rotate(${i*30})"/>`).join('')}<circle r="${r}" fill="${c}"/><circle r="${r*.62}" fill="#2c3e50" opacity=".25"/><circle r="${r*.3}" fill="#2c3e50"/></g>`;
+ g+=gear(150,390,74,'#ffd23f')+gear(300,250,48,'#ced4da')+gear(330,450,40,'#e9a23b');
+ g+=robotHand(560,340,1);
+ g+=`<g filter="url(#sh)" transform="translate(740,180) rotate(12)"><rect width="170" height="110" rx="20" fill="#ced4da"/><rect x="170" y="36" width="46" height="38" rx="6" fill="#8d99ae"/><rect x="24" y="22" width="122" height="12" rx="6" fill="#8d99ae"/><rect x="24" y="46" width="122" height="12" rx="6" fill="#8d99ae"/><rect x="24" y="70" width="122" height="12" rx="6" fill="#8d99ae"/></g>`;
+ g+=`<g filter="url(#sh)" transform="translate(770,360) rotate(-8)"><rect width="150" height="130" rx="12" fill="#1f7a5c"/><rect x="45" y="35" width="60" height="60" rx="6" fill="#14213d"/>${[20,45,70,95].map(k=>`<rect x="10" y="${k}" width="24" height="9" fill="#ffd23f"/><rect x="116" y="${k}" width="24" height="9" fill="#ffd23f"/>`).join('')}</g>`;
+ return g};
+S.expo_pass=()=>{let g=`<rect width="${W}" height="${H}" fill="url(#oak)"/>`;
+ // 전시회 목걸이 출입증 + 탁상시계(정오) + 탑승권
+ g+=`<g filter="url(#sh)" transform="translate(350,150) rotate(-7)"><path d="M130 30 C60 -120 -120 -60 -60 90" fill="none" stroke="#e23e34" stroke-width="18"/><path d="M150 30 C220 -140 330 -80 300 20" fill="none" stroke="#e23e34" stroke-width="18"/><rect width="280" height="350" rx="20" fill="#fffdf5"/><rect width="280" height="96" rx="20" fill="#14213d"/><rect y="70" width="280" height="26" fill="#14213d"/><rect x="110" y="18" width="60" height="14" rx="7" fill="#fffdf5"/><circle cx="140" cy="170" r="46" fill="#c9d3dc"/><path d="M70 270 q70 -80 140 0z" fill="#c9d3dc"/><rect x="50" y="296" width="180" height="18" rx="9" fill="#ffd23f"/></g>`;
+ g+=`<g filter="url(#sh)"><circle cx="810" cy="340" r="130" fill="#14213d"/><circle cx="810" cy="340" r="108" fill="#fffdf5"/>${Array.from({length:12},(_,i)=>`<rect x="806" y="242" width="8" height="${i%3?12:22}" fill="#14213d" transform="rotate(${i*30} 810 340)"/>`).join('')}<path d="M810 340V282" stroke="#14213d" stroke-width="13" stroke-linecap="round"/><path d="M810 340V262" stroke="#e23e34" stroke-width="6" stroke-linecap="round"/><circle cx="810" cy="340" r="11" fill="#14213d"/></g>`;
+ g+=`<g filter="url(#sh)" transform="translate(50,300) rotate(9)"><rect width="270" height="150" rx="14" fill="#fff"/><rect width="270" height="40" rx="14" fill="#2668c8"/><rect y="26" width="270" height="14" fill="#2668c8"/><path d="M196 44v102" stroke="#b8c0c8" stroke-width="4" stroke-dasharray="8 7"/><rect x="20" y="62" width="130" height="16" fill="#14213d"/><rect x="20" y="92" width="90" height="10" fill="#c9d3dc"/><rect x="20" y="114" width="110" height="10" fill="#c9d3dc"/><rect x="212" y="62" width="40" height="66" fill="#14213d"/></g>`;
  return g};
 window.ntlScene=n=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${defs}${S[n]()}</svg>`;
 })();
